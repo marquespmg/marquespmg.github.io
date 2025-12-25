@@ -1,0 +1,1 @@
+const produto = { useRouter }; export default produto;

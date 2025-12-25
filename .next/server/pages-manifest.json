@@ -1,0 +1,7 @@
+{
+  "/_app": "pages/_app.js",
+  "/_error": "pages/_error.js",
+  "/_document": "pages/_document.js",
+  "/prospectar-clientes": "pages/prospectar-clientes.js",
+  "/api/buscar-cnpj-avancado": "pages/api/buscar-cnpj-avancado.js"
+}
