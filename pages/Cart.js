@@ -37,7 +37,7 @@ const OFERTA_RELAMPAGO_CART = {
 };
 
 // ✅ Array com IDs dos produtos em oferta
-const PRODUTOS_EM_OFERTA = [3131, 3143, 3148, 3149, 3150, 3157, 3159, 3160, 3163, 3164];
+const PRODUTOS_EM_OFERTA = [877, 914, 917, 1202, 2737, 1246, 1302, 1352, 15, 17];
 
 // ⭐ NOVO: Array com IDs da Oferta Relâmpago
 const PRODUTOS_OFERTA_RELAMPAGO = OFERTA_RELAMPAGO_CART.ids;
