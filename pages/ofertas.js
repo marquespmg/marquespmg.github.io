@@ -142,16 +142,16 @@ sp: {
 
 // ========== PRODUTOS EM OFERTA ========== //
 const featuredProducts = [
-  { id: 3131, name: 'COPA ITALIANA FATIADA PRIETO 70 G', category: 'Ofertas', price: 30.34, image: 'https://www.marquesvendaspmg.shop/images/copa-italiana-fatiada-prieto-70-g-cx-12-pct.webp', gtin: '7898700741261' },
-  { id: 3143, name: 'LOMBO APIMENTADO DEFUMADO FATIADO PRIETO 80 G', category: 'Ofertas', price: 11.33, image: 'https://www.marquesvendaspmg.shop/images/lombo-apimentado-defumado-fatiado-prieto-80-g-cx-14-pct.webp', gtin: '7897053006232' },
-  { id: 3148, name: 'PANCETA SUÍNA DEFUMADA FATIADA PRIETO 80 G', category: 'Ofertas', price: 12.54, image: 'https://www.marquesvendaspmg.shop/images/panceta-suina-defumada-fatiada-prieto-80-g-cx-14-pct.webp', gtin: '7897053009929' },
-  { id: 3149, name: 'PARMA PRESUNTO CRU FATIADO ITALIANO PRIETO 70 G', category: 'Ofertas', price: 23.01, image: 'https://www.marquesvendaspmg.shop/images/parma-presunto-cru-fatiado-italiano-prieto-70-g-cx-12-pct.webp', gtin: '7898700741247' },
-  { id: 3150, name: 'PARMA PRESUNTO CRU FATIADO SERRANO ESPANHOL PRIETO 70 G', category: 'Ofertas', price: 24.11, image: 'https://www.marquesvendaspmg.shop/images/parma-presunto-cru-fatiado-serrano-espanhol-prieto-70-g-cx-12-pct.webp', gtin: '7898700741308' },
-  { id: 3157, name: 'PEPPERONI FATIADO PRIETO 500 G', category: 'Ofertas', price: 30.26, image: 'https://www.marquesvendaspmg.shop/images/pepperoni-fatiado-prieto-500-g-cx-12-pct.webp', gtin: '7897053013759' },
-  { id: 3159, name: 'PRESUNTO DEFUMADO FATIADO PRIETO 80 G', category: 'Ofertas', price: 8.05, image: 'https://www.marquesvendaspmg.shop/images/presunto-defumado-fatiado-prieto-80-g-cx-14-pct.webp', gtin: '7897053005716' },
-  { id: 3160, name: 'PRESUNTO REAL FATIADO PRIETO 80 G', category: 'Ofertas', price: 10.41, image: 'https://www.marquesvendaspmg.shop/images/presunto-real-fatiado-prieto-80-g-cx-14-pct.webp', gtin: '7897053006577' },
-  { id: 3163, name: 'SALAME MILANO FATIADO PRIETO 70 G', category: 'Ofertas', price: 22.82, image: 'https://www.marquesvendaspmg.shop/images/salame-milano-fatiado-prieto-70-g-cx-12-pct.webp', gtin: '7898700741254' },
-  { id: 3164, name: 'SUCO DE LARANJA INTEGRAL TUTTY 3 L', category: 'Ofertas', price: 27.98, image: 'https://www.marquesvendaspmg.shop/images/suco-de-laranja-integral-tutty-3-l-pct-4-un.webp', gtin: '7898945930512' },
+  { id: 877, name: 'REQUEIJÃO CATUPIRY SEM AMIDO 1,5 KILO', category: 'Ofertas', price: 55.15, image: 'https://www.marquesvendaspmg.shop/images/requeijao-catupiry-sem-amido-15-kilo-pmg-atacadista.jpg', gtin: '7896353301207' },
+  { id: 914, name: 'REQUEIJÃO SCALA SEM AMIDO 1,5 KILO', category: 'Ofertas', price: 47.60, image: 'https://www.marquesvendaspmg.shop/images/requeijao-scala-sem-amido-15-kilo-pmg-atacadista.jpg', gtin: '7898039680774' },
+  { id: 917, name: 'REQUEIJÃO TIROLEZ SEM AMIDO 1,5 KILO', category: 'Ofertas', price: 41.99, image: 'https://www.marquesvendaspmg.shop/images/requeijao-tirolez-sem-amido-15-kilo-pmg-atacadista.jpg', gtin: '7896030521362' },
+  { id: 1202, name: 'BATATA PALITO CONGELADA PRÉ FRITA 9 MM CORTE TRADICIONAL MAIS BATATA BEM BRASIL 2 KILO (CX 7 PCT)', category: 'Ofertas', price: 138.55, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-9-mm-corte-tradicional-mais-batata-bem-brasil-2-kilo-cx-7-pct-pmg-atacadista.jpg', gtin: '7898921567121' },
+  { id: 2737, name: 'BATATA PALITO CONGELADA PRÉ FRITA 9 MM CORTE TRADICIONAL COOLMIND CRISTAL SIMPLOT 2 KILO (CX 6 PCT)', category: 'Ofertas', price: 117.99, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-9-mm-corte-tradicional-coolmind-cristal-simplot-2-kg-cx-6-pct.webp', gtin: '0071179054866' },
+  { id: 1246, name: 'CATCHUP SACHÊ HEINZ 7 G (CX 144 UN)', category: 'Ofertas', price: 18.99, image: 'https://www.marquesvendaspmg.shop/images/catchup-sache-heinz-7-g-cx-144-un-pmg-atacadista.jpg', gtin: '17896102503453' },
+  { id: 1302, name: 'MAIONESE SACHÊ HEINZ 7 G (CX 144 UN)', category: 'Ofertas', price: 18.99, image: 'https://www.marquesvendaspmg.shop/images/maionese-sache-heinz-7-g-cx-144-un-pmg-atacadista.jpg', gtin: '17896102503460' },
+  { id: 1352, name: 'MOSTARDA SACHÊ HEINZ 5 G (CX 144 UN)', category: 'Ofertas', price: 18.99, image: 'https://www.marquesvendaspmg.shop/images/mostarda-sache-heinz-5-g-cx-144-un-pmg-atacadista.jpg', gtin: '17896102503484' },
+  { id: 15, name: 'BAÚ MOCHILA PRATA LAMINADO PARA PIZZA MIL ROTAS (UN)', category: 'Ofertas', price: 208.00, image: 'https://www.marquesvendaspmg.shop/images/bau-mochila-prata-laminado-para-pizza-mil-rotas-un-pmg-atacadista.jpg', gtin: '0741559481086' },
+  { id: 17, name: 'BAÚ MOCHILA VERMELHO LAMINADO COM BOLSÃO PARA PIZZA MIL ROTAS (UN)', category: 'Ofertas', price: 222.00, image: 'https://www.marquesvendaspmg.shop/images/bau-mochila-vermelho-laminado-com-bolsao-para-pizza-mil-rotas-un-pmg-atacadista.jpg', gtin: '0741559481208' },
 ];
 
 // ========== BANNERS ========== //
