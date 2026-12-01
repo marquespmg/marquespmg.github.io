@@ -18,10 +18,11 @@ export default function AppPage() {
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
-  // INFORMAÇÕES DO APP (peguei do seu tema)
+  // INFORMAÇÕES DO APP (Android + iOS)
   const appInfo = {
     nome: 'App Marques Vendas PMG',
-    link: 'https://play.google.com/store/apps/details?id=com.marquesantonio.marquesvendaspmg',
+    linkAndroid: 'https://play.google.com/store/apps/details?id=com.marquesantonio.marquesvendaspmg',
+    linkIOS: 'https://apps.apple.com/br/app/marques-vendas-pmg/id6826622545',
     qrCode: '/qrcodeapp.png',
     googlePlayBadge: '/google-play-badge.png',
     appStoreBadge: '/app-store-badge.png',
@@ -36,16 +37,16 @@ export default function AppPage() {
   return (
     <>
       <Head>
-        <title>App Marques Vendas PMG - Baixar Aplicativo para Food Service | Atacadista</title>
-        <meta name="description" content="Baixe o App Marques Vendas PMG para restaurantes, pizzarias e lanchonetes. Peça alimentos do PMG Atacadista com entrega rápida. Baixe agora!" />
-        <meta name="keywords" content="app marques vendas pmg, aplicativo pmg atacadista, baixar app pmg atacadista, app para restaurantes, aplicativo para food service, app para pizzarias, app para lanchonetes, pmg atacadista app, baixar aplicativo pmg" />
+        <title>App Marques Vendas PMG - Baixar para Android e iOS | PMG Atacadista</title>
+        <meta name="description" content="Baixe o App Marques Vendas PMG para Android e iOS. Restaurantes, pizzarias e lanchonetes compram alimentos do PMG Atacadista com entrega rápida. Baixe agora!" />
+        <meta name="keywords" content="app marques vendas pmg, aplicativo pmg atacadista, baixar app pmg atacadista, app pmg ios, app pmg android, aplicativo para restaurantes, app para pizzarias, app para lanchonetes, pmg atacadista app, baixar aplicativo pmg, app store pmg, google play pmg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
         <meta charSet="utf-8" />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.marquesvendaspmg.shop/app" />
         
-        <meta property="og:title" content="App Marques Vendas PMG - Baixe o Aplicativo para Food Service" />
-        <meta property="og:description" content="Aplicativo para restaurantes, pizzarias e lanchonetes. Peça alimentos do PMG Atacadista direto do seu celular." />
+        <meta property="og:title" content="App Marques Vendas PMG - Baixe para Android e iOS" />
+        <meta property="og:description" content="Aplicativo para restaurantes, pizzarias e lanchonetes. Peça alimentos do PMG Atacadista direto do seu celular. Disponível para Android e iOS." />
         <meta property="og:image" content="https://i.imgur.com/pBH5WpZ.png" />
         <meta property="og:url" content="https://www.marquesvendaspmg.shop/app" />
         <meta property="og:type" content="website" />
@@ -53,19 +54,28 @@ export default function AppPage() {
         <meta property="og:locale" content="pt_BR" />
         
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="App Marques Vendas PMG - Baixar Aplicativo" />
-        <meta name="twitter:description" content="Aplicativo para food service. Peça alimentos do PMG Atacadista direto do celular." />
+        <meta name="twitter:title" content="App Marques Vendas PMG - Android e iOS" />
+        <meta name="twitter:description" content="Aplicativo para food service. Peça alimentos do PMG Atacadista direto do celular. Android e iOS." />
         <meta name="twitter:image" content="https://i.imgur.com/pBH5WpZ.png" />
         
+        {/* Schema.org SoftwareApplication - Android + iOS */}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             "name": "App Marques Vendas PMG",
-            "operatingSystem": "Android",
+            "operatingSystem": "Android, iOS",
             "applicationCategory": "BusinessApplication",
-            "description": "Aplicativo para restaurantes, pizzarias e lanchonetes comprarem alimentos do PMG Atacadista.",
-            "url": appInfo.link,
+            "description": "Aplicativo para restaurantes, pizzarias e lanchonetes comprarem alimentos do PMG Atacadista. Disponível para Android e iOS.",
+            "downloadUrl": [
+              appInfo.linkAndroid,
+              appInfo.linkIOS
+            ],
+            "installUrl": [
+              appInfo.linkAndroid,
+              appInfo.linkIOS
+            ],
+            "url": "https://www.marquesvendaspmg.shop/app",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -74,10 +84,16 @@ export default function AppPage() {
             "author": {
               "@type": "Organization",
               "name": "Marques Vendas PMG"
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.8",
+              "ratingCount": "127"
             }
           })}
         </script>
 
+        {/* Schema.org FAQPage */}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -88,7 +104,15 @@ export default function AppPage() {
                 "name": "Como baixar o App Marques Vendas PMG?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Baixe o App Marques Vendas PMG gratuitamente na Play Store ou escaneie o QR Code."
+                  "text": "O App Marques Vendas PMG está disponível gratuitamente para Android na Google Play e para iOS na App Store. Você também pode escanear o QR Code na página."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O App Marques Vendas PMG tem versão para iPhone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim! O App Marques Vendas PMG já está disponível para iOS na App Store, compatível com iPhone e iPad."
                 }
               },
               {
@@ -146,7 +170,7 @@ export default function AppPage() {
             fontSize: isMobile ? '0.8rem' : '0.9rem',
             fontWeight: '600'
           }}>
-            📱 App Oficial - PMG Atacadista
+            📱 App Oficial - PMG Atacadista · Android e iOS
           </div>
           
           <img 
@@ -178,7 +202,9 @@ export default function AppPage() {
           }}>
             Seu atacadista food service na palma da mão. 
             <br />
-            <strong>Peça para seu restaurante, pizzaria ou lanchonete!</strong>
+            <strong>Disponível para Android e iOS!</strong>
+            <br />
+            Peça para seu restaurante, pizzaria ou lanchonete.
           </p>
         </header>
 
@@ -195,7 +221,7 @@ export default function AppPage() {
           margin: isMobile ? '20px 0' : '40px 0',
           boxShadow: '0 4px 20px rgba(0,0,0,0.08)'
         }}>
-          {/* QR Code */}
+          {/* QR Code - mantendo proporção 1440x1080 (4:3) */}
           <div style={{
             display: 'flex',
             flexDirection: 'column',
@@ -206,14 +232,18 @@ export default function AppPage() {
               backgroundColor: 'white',
               padding: '15px',
               borderRadius: '12px',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
+              boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+              width: isMobile ? '260px' : '320px',
+              maxWidth: '100%'
             }}>
               <img 
                 src={appInfo.qrCode}
-                alt="QR Code para baixar o App Marques Vendas PMG" 
+                alt="QR Code para baixar o App Marques Vendas PMG para Android e iOS" 
                 style={{
-                  width: isMobile ? '200px' : '250px',
-                  height: isMobile ? '200px' : '250px',
+                  width: '100%',
+                  height: 'auto',
+                  aspectRatio: '4 / 3',
+                  objectFit: 'contain',
                   display: 'block'
                 }}
               />
@@ -236,7 +266,7 @@ export default function AppPage() {
             }} />
           )}
 
-          {/* Botões de Download */}
+          {/* Botões de Download - Android + iOS */}
           <div style={{
             display: 'flex',
             flexDirection: 'column',
@@ -261,24 +291,25 @@ export default function AppPage() {
               lineHeight: '1.5',
               margin: 0
             }}>
-              Faça seu pedido em 1 minuto! Com o App PMG, você faz seu pedido rápido, sem filas e sem espera.
+              Faça seu pedido em 1 minuto! Com o App PMG, você faz seu pedido rápido, sem filas e sem espera. Disponível para Android e iOS.
             </p>
 
             {/* Google Play */}
             <a 
-              href={appInfo.link}
+              href={appInfo.linkAndroid}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Baixar na Google Play"
               style={{
                 display: 'inline-block',
                 width: isMobile ? '200px' : '220px',
                 transition: 'transform 0.3s ease'
               }}
               onMouseOver={(e) => {
-                e.target.style.transform = 'scale(1.05)';
+                e.currentTarget.style.transform = 'scale(1.05)';
               }}
               onMouseOut={(e) => {
-                e.target.style.transform = 'scale(1)';
+                e.currentTarget.style.transform = 'scale(1)';
               }}
             >
               <img 
@@ -291,29 +322,33 @@ export default function AppPage() {
               />
             </a>
 
-            {/* App Store (em breve) */}
-            <div style={{
-              opacity: 0.5,
-              cursor: 'not-allowed',
-              width: isMobile ? '200px' : '220px'
-            }}>
+            {/* App Store - AGORA DISPONÍVEL */}
+            <a 
+              href={appInfo.linkIOS}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Baixar na App Store"
+              style={{
+                display: 'inline-block',
+                width: isMobile ? '200px' : '220px',
+                transition: 'transform 0.3s ease'
+              }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.transform = 'scale(1.05)';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.transform = 'scale(1)';
+              }}
+            >
               <img 
                 src={appInfo.appStoreBadge}
-                alt="Em breve na App Store" 
+                alt="Baixar na App Store" 
                 style={{
                   width: '100%',
                   height: 'auto'
                 }}
               />
-              <p style={{
-                fontSize: '0.7rem',
-                color: '#999',
-                marginTop: '5px',
-                textAlign: 'center'
-              }}>
-                🚀 Em breve para iOS
-              </p>
-            </div>
+            </a>
           </div>
         </section>
 
@@ -342,7 +377,7 @@ export default function AppPage() {
               borderRadius: '12px',
               textAlign: 'center'
             }}>
-              <div style={{ fontSize: '3rem', marginBottom: '15px' }}>🍕</div>
+              <div style={{ fontSize: '3rem', marginBottom: '15px' }}>🍽️</div>
               <h3 style={{ color: appInfo.cores.verde, fontSize: '1.2rem', marginBottom: '10px' }}>
                 Para Restaurantes
               </h3>
@@ -410,7 +445,7 @@ export default function AppPage() {
               '📦 Catálogo completo de produtos',
               '🚚 Entrega rápida na sua região',
               '💰 Preços competitivos de atacado',
-              '📱 Pedidos direto do celular',
+              '📱 Pedidos direto do celular (Android e iOS)',
               '🛡️ Produtos com garantia de qualidade',
               '👨‍💼 Atendimento personalizado'
             ].map((item, index) => (
@@ -521,11 +556,15 @@ export default function AppPage() {
             {[
               {
                 q: "Como baixar o App Marques Vendas PMG?",
-                a: "Baixe gratuitamente na Play Store ou escaneie o QR Code acima."
+                a: "Baixe gratuitamente para Android na Google Play ou para iOS na App Store. Você também pode escanear o QR Code acima."
+              },
+              {
+                q: "O App PMG tem versão para iOS (iPhone)?",
+                a: "Sim! O App Marques Vendas PMG já está disponível para iOS na App Store, compatível com iPhone e iPad."
               },
               {
                 q: "O app é gratuito?",
-                a: "Sim! O download e uso são totalmente gratuitos."
+                a: "Sim! O download e uso são totalmente gratuitos para Android e iOS."
               },
               {
                 q: "Quem pode usar o app?",
@@ -539,9 +578,9 @@ export default function AppPage() {
                 q: "O app entrega em toda a região?",
                 a: "Sim! Atendemos Grande SP, Sul de MG e Sul do RJ."
               }
-            ].map((faq, index) => (
+            ].map((faq, index, arr) => (
               <div key={index} style={{
-                borderBottom: index < 4 ? '1px solid #e0e0e0' : 'none',
+                borderBottom: index < arr.length - 1 ? '1px solid #e0e0e0' : 'none',
                 padding: '20px 0'
               }}>
                 <h3 style={{
@@ -587,7 +626,7 @@ export default function AppPage() {
             marginLeft: 'auto',
             marginRight: 'auto'
           }}>
-            Seu negócio merece agilidade e qualidade. Comece hoje mesmo!
+            Seu negócio merece agilidade e qualidade. Disponível para Android e iOS. Comece hoje mesmo!
           </p>
           
           <div style={{
@@ -601,14 +640,18 @@ export default function AppPage() {
               backgroundColor: 'white',
               padding: '10px',
               borderRadius: '8px',
-              display: 'inline-block'
+              display: 'inline-block',
+              maxWidth: isMobile ? '160px' : '200px'
             }}>
               <img 
                 src={appInfo.qrCode}
-                alt="QR Code App PMG" 
+                alt="QR Code App PMG para Android e iOS" 
                 style={{
-                  width: isMobile ? '100px' : '120px',
-                  height: isMobile ? '100px' : '120px'
+                  width: '100%',
+                  height: 'auto',
+                  aspectRatio: '4 / 3',
+                  objectFit: 'contain',
+                  display: 'block'
                 }}
               />
             </div>
@@ -619,31 +662,63 @@ export default function AppPage() {
               alignItems: 'center',
               gap: '15px'
             }}>
-              <a 
-                href={appInfo.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-block',
-                  padding: isMobile ? '16px 35px' : '18px 45px',
-                  backgroundColor: '#fff',
-                  color: appInfo.cores.verde,
-                  borderRadius: '50px',
-                  fontSize: isMobile ? '1.1rem' : '1.3rem',
-                  fontWeight: '700',
-                  textDecoration: 'none',
-                  boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
-                  transition: 'all 0.3s ease'
-                }}
-                onMouseOver={(e) => {
-                  e.target.style.transform = 'scale(1.05)';
-                }}
-                onMouseOut={(e) => {
-                  e.target.style.transform = 'scale(1)';
-                }}
-              >
-                📲 Baixar na Play Store
-              </a>
+              <div style={{
+                display: 'flex',
+                flexDirection: isMobile ? 'column' : 'row',
+                gap: '15px',
+                alignItems: 'center'
+              }}>
+                <a 
+                  href={appInfo.linkAndroid}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-block',
+                    padding: isMobile ? '16px 35px' : '18px 45px',
+                    backgroundColor: '#fff',
+                    color: appInfo.cores.verde,
+                    borderRadius: '50px',
+                    fontSize: isMobile ? '1.1rem' : '1.3rem',
+                    fontWeight: '700',
+                    textDecoration: 'none',
+                    boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
+                    transition: 'all 0.3s ease'
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.transform = 'scale(1.05)';
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.transform = 'scale(1)';
+                  }}
+                >
+                  🤖 Android
+                </a>
+                <a 
+                  href={appInfo.linkIOS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-block',
+                    padding: isMobile ? '16px 35px' : '18px 45px',
+                    backgroundColor: '#fff',
+                    color: appInfo.cores.verde,
+                    borderRadius: '50px',
+                    fontSize: isMobile ? '1.1rem' : '1.3rem',
+                    fontWeight: '700',
+                    textDecoration: 'none',
+                    boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
+                    transition: 'all 0.3s ease'
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.transform = 'scale(1.05)';
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.transform = 'scale(1)';
+                  }}
+                >
+                  🍎 iOS
+                </a>
+              </div>
               <p style={{
                 color: 'rgba(255,255,255,0.7)',
                 fontSize: '0.8rem',
