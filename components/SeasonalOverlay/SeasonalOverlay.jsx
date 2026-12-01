@@ -22,10 +22,10 @@ const getThemeAtivo = () => {
 // ========== DETECTAR SE ESTÁ RODANDO NO APP ==========
 const isRunningInApp = () => {
   if (typeof window === 'undefined') return false;
-  
+
   const ua = navigator.userAgent.toLowerCase();
   const platform = (navigator.platform || '').toLowerCase();
-  
+
   // ===== DETECÇÃO APPLE (iOS / iPadOS / macOS) =====
   // iPhone, iPod
   const isIPhone = /iphone|ipod/.test(ua);
@@ -33,10 +33,10 @@ const isRunningInApp = () => {
   const isIPad = /ipad/.test(ua) || (platform === 'macintel' && navigator.maxTouchPoints > 1);
   // Mac desktop
   const isMac = /macintosh|mac os x/.test(ua) && !isIPad;
-  
+
   // Safari no iOS (inclui Chrome/Firefox/Edge iOS, que usam WebKit)
   const isIOS = isIPhone || isIPad;
-  
+
   // Navegadores no macOS (Safari, Chrome, Firefox, Edge, etc.)
   const isMacBrowser = isMac && (
     /safari/.test(ua) ||
@@ -44,15 +44,15 @@ const isRunningInApp = () => {
     /firefox/.test(ua) ||
     /edg/.test(ua)
   );
-  
+
   // ===== DETECÇÃO ANDROID / OUTROS =====
   const isWebView = ua.includes('wv') || ua.includes('androidwebview');
-  const isPWA = window.matchMedia('(display-mode: standalone)').matches || 
+  const isPWA = window.matchMedia('(display-mode: standalone)').matches ||
                 window.navigator.standalone === true;
-  
+
   // Bloqueia em QUALQUER dispositivo/navegador Apple
   if (isIOS || isMacBrowser) return true;
-  
+
   // Bloqueia WebView e PWA (Android e outros)
   return isWebView || isPWA;
 };
@@ -66,7 +66,7 @@ const SeasonalOverlay = () => {
   const [emojiPosition, setEmojiPosition] = useState({});
   const [currentEmoji, setCurrentEmoji] = useState({});
   const [currentMessage, setCurrentMessage] = useState('');
-  
+
   // Verifica se está no app (para não mostrar nada)
   const isApp = isRunningInApp();
 
@@ -114,11 +114,14 @@ const SeasonalOverlay = () => {
   // Define a cor principal do tema
   const corPrincipal = theme.cores.vermelho || theme.cores.rosa || theme.cores.verdeEscuro || theme.cores.roxo;
 
+  // Link do iOS (fallback para o link Android caso não exista)
+  const linkIOS = theme.modal.appLinkIOS || theme.modal.appLink;
+
   // Controla modal
   useEffect(() => {
     const today = new Date().toDateString();
     const lastShown = localStorage.getItem('modalLastShown');
-    
+
     if (lastShown !== today) {
       setShowModal(true);
       localStorage.setItem('modalLastShown', today);
@@ -133,57 +136,57 @@ const SeasonalOverlay = () => {
         Math.floor(Math.random() * theme.emojis.length)
       ];
       setCurrentEmoji(randomEmoji);
-      
+
       // Escolhe uma mensagem aleatória NORMAL (sem a mensagem especial)
       const randomMessage = theme.mensagens[
         Math.floor(Math.random() * theme.mensagens.length)
       ];
       setCurrentMessage(randomMessage);
-      
+
       // Posições possíveis (sempre nos cantos/bordas)
       const positions = [
         // Cantos superiores
         { top: '30px', left: '30px' },
         { top: '30px', right: '30px' },
-        
+
         // Cantos inferiores (acima do chat e outros elementos)
         { bottom: '80px', left: '30px' },
         { bottom: '130px', right: '30px' },
-        
+
         // Laterais (meio da tela)
         { top: '40%', left: '25px' },
         { top: '40%', right: '25px' },
-        
+
         // Topo (próximo ao centro mas não no meio exato)
         { top: '30px', left: '45%' },
         { top: '30px', right: '45%' }
       ];
-      
+
       // Escolhe posição aleatória
       const randomPosition = positions[
         Math.floor(Math.random() * positions.length)
       ];
       setEmojiPosition(randomPosition);
-      
+
       // Mostra o emoji
       setShowEmoji(true);
-      
+
       // Esconde após 5 segundos
       setTimeout(() => {
         setShowEmoji(false);
       }, theme.config.duracao);
     };
-    
+
     // Mostra primeiro emoji após 2 segundos
     const initialTimer = setTimeout(() => {
       showRandomEmoji();
     }, 2000);
-    
+
     // Configura intervalo (a cada 15 segundos)
     const interval = setInterval(() => {
       showRandomEmoji();
     }, theme.config.intervalo);
-    
+
     return () => {
       clearTimeout(initialTimer);
       clearInterval(interval);
@@ -227,7 +230,7 @@ const SeasonalOverlay = () => {
             }}>
               {isDiaEspecial ? `🔥 ${mensagemEspecial?.split('!')[0]}! 🔥` : theme.modal.titulo}
             </h2>
-            
+
             {/* MENSAGEM */}
             <p style={{
               fontSize: '18px',
@@ -237,107 +240,98 @@ const SeasonalOverlay = () => {
             }}>
               {isDiaEspecial ? mensagemEspecial : theme.modal.mensagem}
             </p>
-            
-{/* QR CODE - Centralizado com LINK e SELOS */}
-{theme.modal.qrCodeImage && (
-  <div style={{
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    margin: '20px 0'
-  }}>
-    <div style={{
-      padding: '16px',
-      backgroundColor: '#f8f9fa',
-      borderRadius: '16px'
-    }}>
-      <img 
-        src={theme.modal.qrCodeImage} 
-        alt="QR Code App PMG" 
-        className="qr-code-image"
-        style={{
-          width: '200px',
-          height: '200px',
-          borderRadius: '12px',
-          border: '4px solid #e9ecef',
-          backgroundColor: 'white'
-        }}
-      />
-    </div>
-    
-    {/* LINK DO APP - Entre o QR Code e os selos */}
-    {theme.modal.appLink && (
-      <div style={{
-        marginTop: '12px',
-        marginBottom: '8px'
-      }}>
-        <a 
-          href={theme.modal.appLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            color: theme.cores.vermelho,
-            fontSize: '14px',
-            fontWeight: '500',
-            textDecoration: 'underline',
-            wordBreak: 'break-all'
-          }}
-        >
-          🔗 Clique aqui para baixar
-        </a>
-      </div>
-    )}
-    
-    {/* SELOS DAS LOJAS - Abaixo do link */}
-    <div style={{
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      gap: '16px',
-      marginTop: '8px',
-      flexWrap: 'wrap'
-    }}>
-      {/* Google Play - Disponível */}
-      {theme.modal.googlePlayImage && (
-        <a 
-          href={theme.modal.appLink}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img 
-            src={theme.modal.googlePlayImage} 
-            alt="Disponível na Google Play" 
-            className="store-badge"
-            style={{
-              height: '55px',
-              width: 'auto',
-              borderRadius: '8px',
-              cursor: 'pointer'
-            }}
-          />
-        </a>
-      )}
-      
-      {/* App Store - Em breve */}
-      {theme.modal.appStoreImage && (
-        <div>
-          <img 
-            src={theme.modal.appStoreImage} 
-            alt="Em breve na App Store" 
-            className="store-badge"
-            style={{
-              height: '55px',
-              width: 'auto',
-              borderRadius: '8px',
-              opacity: '0.7'
-            }}
-          />
-        </div>
-      )}
-    </div>
-  </div>
-)}
-            
+
+            {/* QR CODE - Centralizado com SELOS CLICÁVEIS */}
+            {theme.modal.qrCodeImage && (
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                margin: '20px 0'
+              }}>
+                <div style={{
+                  padding: '12px',
+                  backgroundColor: '#f8f9fa',
+                  borderRadius: '16px',
+                  width: '100%',
+                  maxWidth: '340px',
+                  boxSizing: 'border-box'
+                }}>
+                  <img
+                    src={theme.modal.qrCodeImage}
+                    alt="QR Code App PMG"
+                    className="qr-code-image"
+                    style={{
+                      width: '100%',
+                      height: 'auto',
+                      aspectRatio: '4 / 3',
+                      objectFit: 'contain',
+                      borderRadius: '12px',
+                      border: '4px solid #e9ecef',
+                      backgroundColor: 'white',
+                      display: 'block'
+                    }}
+                  />
+                </div>
+
+                {/* SELOS DAS LOJAS - AMBOS CLICÁVEIS */}
+                <div style={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  gap: '16px',
+                  marginTop: '16px',
+                  flexWrap: 'wrap'
+                }}>
+                  {/* Google Play - Disponível */}
+                  {theme.modal.googlePlayImage && (
+                    <a
+                      href={theme.modal.appLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Baixar na Google Play"
+                    >
+                      <img
+                        src={theme.modal.googlePlayImage}
+                        alt="Disponível na Google Play"
+                        className="store-badge"
+                        style={{
+                          height: '55px',
+                          width: 'auto',
+                          borderRadius: '8px',
+                          cursor: 'pointer',
+                          display: 'block'
+                        }}
+                      />
+                    </a>
+                  )}
+
+                  {/* App Store - Disponível */}
+                  {theme.modal.appStoreImage && (
+                    <a
+                      href={linkIOS}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Baixar na App Store"
+                    >
+                      <img
+                        src={theme.modal.appStoreImage}
+                        alt="Disponível na App Store"
+                        className="store-badge"
+                        style={{
+                          height: '55px',
+                          width: 'auto',
+                          borderRadius: '8px',
+                          cursor: 'pointer',
+                          display: 'block'
+                        }}
+                      />
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
+
             {/* SUBTÍTULO / OFERTA */}
             <p style={{
               fontSize: '14px',
@@ -348,7 +342,7 @@ const SeasonalOverlay = () => {
             }}>
               {isDiaEspecial ? ofertaEspecial : theme.modal.subtitulo}
             </p>
-            
+
             <button
               onClick={() => setShowModal(false)}
               style={{
@@ -373,7 +367,7 @@ const SeasonalOverlay = () => {
             >
               {theme.modal.botao}
             </button>
-            
+
             {/* Emoji decorativo no modal */}
             <div style={{
               position: 'absolute',
@@ -388,7 +382,7 @@ const SeasonalOverlay = () => {
           </div>
         </div>
       )}
-      
+
       {/* EMOJI FLUTUANTE ALEATÓRIO */}
       {showEmoji && currentEmoji.emoji && (
         <div
@@ -415,7 +409,7 @@ const SeasonalOverlay = () => {
             }}>
               {currentEmoji.emoji}
             </div>
-            
+
             {/* Balão de mensagem */}
             {currentMessage && (
               <div style={{
@@ -434,7 +428,7 @@ const SeasonalOverlay = () => {
                 border: `1px solid ${corPrincipal}20`
               }}>
                 {currentMessage}
-                
+
                 {/* Ponta do balão */}
                 <div style={{
                   position: 'absolute',
@@ -452,14 +446,14 @@ const SeasonalOverlay = () => {
           </div>
         </div>
       )}
-      
+
       {/* Estilos de animação */}
       <style jsx global>{`
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
         }
-        
+
         @keyframes slideUp {
           from {
             opacity: 0;
@@ -470,7 +464,7 @@ const SeasonalOverlay = () => {
             transform: translateY(0);
           }
         }
-        
+
         @keyframes emojiFloat {
           0% {
             opacity: 0;
@@ -489,7 +483,7 @@ const SeasonalOverlay = () => {
             transform: translateY(-20px) scale(0.8);
           }
         }
-        
+
         @keyframes emojiBounce {
           0%, 100% {
             transform: translateY(0) rotate(0deg);
@@ -504,7 +498,7 @@ const SeasonalOverlay = () => {
             transform: translateY(-5px) rotate(5deg);
           }
         }
-        
+
         @keyframes bounce {
           0%, 100% {
             transform: translateX(-50%) translateY(0);
@@ -513,7 +507,7 @@ const SeasonalOverlay = () => {
             transform: translateX(-50%) translateY(-10px);
           }
         }
-        
+
         @keyframes messageFloat {
           0% {
             opacity: 0;
@@ -532,53 +526,51 @@ const SeasonalOverlay = () => {
             transform: translateY(-10px) scale(0.9);
           }
         }
-        
+
         /* Responsividade */
         @media (max-width: 768px) {
           .emoji-floating {
             font-size: 28px !important;
           }
-          
+
           .emoji-message {
             font-size: 11px !important;
             max-width: 130px !important;
             padding: 6px 10px !important;
           }
-          
+
           .modal-content {
             padding: 20px !important;
           }
-          
+
           .modal-title {
             font-size: 24px !important;
           }
-          
+
           .qr-code-image {
-            width: 150px !important;
-            height: 150px !important;
+            /* Sem largura/altura fixa: mantém proporção 4:3 */
           }
-          
+
           .store-badge {
             height: 45px !important;
           }
         }
-        
+
         @media (max-width: 480px) {
           .emoji-floating {
             font-size: 24px !important;
           }
-          
+
           .emoji-message {
             font-size: 10px !important;
             max-width: 110px !important;
             white-space: normal !important;
           }
-          
+
           .qr-code-image {
-            width: 120px !important;
-            height: 120px !important;
+            /* Sem largura/altura fixa: mantém proporção 4:3 */
           }
-          
+
           .store-badge {
             height: 38px !important;
           }
