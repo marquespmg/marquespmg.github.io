@@ -17,17 +17,21 @@ const appQrCodeTheme = {
   modal: {
     titulo: ' Baixe nosso app!',
     mensagem: '📱 Faça seu pedido em 1 minuto! Com o App PMG, você faz seu pedido rápido, sem filas e sem espera.',
-    subtitulo: 'Marques Vendas PMG - Trazendo facilidade pra você\nDisponível para Android (em breve iOS)',
+    subtitulo: 'Marques Vendas PMG - Trazendo facilidade pra você\nDisponível para Android e iOS',
     botao: 'Continuar para o site',
     mostrar: true,
     qrCodeImage: '/qrcodeapp.png',
-    // NOVAS IMAGENS DOS SELOS
+    // IMAGENS DOS SELOS (nomes mantidos)
     googlePlayImage: '/google-play-badge.png',
     appStoreImage: '/app-store-badge.png',
     // Emoji decorativo do modal
     emojiDecorativo: '✨',
-    // LINK DO APP NA GOOGLE PLAY
-    appLink: 'https://play.google.com/store/apps/details?id=com.marquesantonio.marquesvendaspmg'
+    // LINKS DOS APPS
+    appLink: 'https://play.google.com/store/apps/details?id=com.marquesantonio.marquesvendaspmg',
+    appLinkIOS: 'https://apps.apple.com/br/app/marques-vendas-pmg/id6826622545',
+    // Ajuste da imagem do QR (1440x1080) para não esticar
+    qrCodeImageAspect: '4 / 3', // mantém proporção 1440x1080
+    qrCodeImageObjectFit: 'contain' // ou 'cover' se preferir preencher
   },
   
   // Emojis temáticos do App
@@ -53,7 +57,7 @@ const appQrCodeTheme = {
     '💪 Marques Vendas!',
     '🎯 Escaneie e baixe!',
     '📥 Rápido e fácil!',
-    '✅ Android já!',
+    '✅ Android e iOS!',
     '🔗 QR Code abaixo!',
     '📱 Facilidade pra você!'
   ],
