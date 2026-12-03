@@ -14,18 +14,14 @@ import { useEstoque } from '../hook/useEstoque';
 // 🎁 CONFIGURAÇÃO DAS CAMPANHAS "COMPRE E GANHE"
 // ==============================================
 
-// ⭐ CAMPANHA 1: SCALA (5 produtos)
-const CAMPANHA_SCALA_CART = {
-  ativa: false,
-  ids: [795, 813, 818, 830, 853, 870, 909, 914, 915, 1534, 2468, 2657, 2659, 2680],
+// ⭐ CAMPANHA McCAIN (Super Campanha Dezembro 2026)
+const CAMPANHA_MCCAIN_CART = {
+  ativa: true,
+  ids: [
+    1098, 1170, 1171, 1174, 1176, 1177, 1178, 1195, 1203,
+    1204, 1208, 1213, 1215, 1895, 2158, 2162, 2164, 2423
+  ],
   minimo: 5
-};
-
-// ⭐ CAMPANHA 2: SUPREMA BUNGE (2 produtos)
-const CAMPANHA_SUPREMA_CART = {
-  ativa: false,
-  ids: [1720, 1753, 1752],
-  minimo: 2
 };
 
 // ==============================================
@@ -37,7 +33,7 @@ const OFERTA_RELAMPAGO_CART = {
 };
 
 // ✅ Array com IDs dos produtos em oferta
-const PRODUTOS_EM_OFERTA = [877, 914, 917, 1202, 2737, 1246, 1302, 1352, 15, 17];
+const PRODUTOS_EM_OFERTA = [877, 914, 917, 1246, 1302, 1352, 15, 17];
 
 // ⭐ NOVO: Array com IDs da Oferta Relâmpago
 const PRODUTOS_OFERTA_RELAMPAGO = OFERTA_RELAMPAGO_CART.ids;
@@ -103,40 +99,24 @@ const filtrarProdutosZerados = (cartItems, temEstoque) => {
 };
 
 // ==============================================
-// ✅ FUNÇÃO PARA VERIFICAR CAMPANHA (VERSÃO DUAS CAMPANHAS)
+// ✅ FUNÇÃO PARA VERIFICAR CAMPANHA (McCAIN)
 // ==============================================
 const verificarCampanha = (cartItems) => {
-  // Verifica SCALA
-  const scalaCount = cartItems
-    .filter(item => CAMPANHA_SCALA_CART.ids.includes(item.id) && !isOfertaRelampago(item.id))
+  const mccainCount = cartItems
+    .filter(item => CAMPANHA_MCCAIN_CART.ids.includes(item.id) && !isOfertaRelampago(item.id))
     .reduce((sum, item) => sum + (item.quantity || 1), 0);
-  const scalaQualificada = CAMPANHA_SCALA_CART.ativa && scalaCount >= CAMPANHA_SCALA_CART.minimo;
 
-  // Verifica SUPREMA BUNGE
-  const supremaCount = cartItems
-    .filter(item => CAMPANHA_SUPREMA_CART.ids.includes(item.id) && !isOfertaRelampago(item.id))
-    .reduce((sum, item) => sum + (item.quantity || 1), 0);
-  const supremaQualificada = CAMPANHA_SUPREMA_CART.ativa && supremaCount >= CAMPANHA_SUPREMA_CART.minimo;
-
-  // Qualificada se QUALQUER UMA for atingida
-  const qualificada = scalaQualificada || supremaQualificada;
-
-  // Nome da campanha ativada (para exibir)
-  let nomeCampanhaAtiva = '';
-  if (scalaQualificada && supremaQualificada) {
-    nomeCampanhaAtiva = 'SCALA + Suprema Bunge';
-  } else if (scalaQualificada) {
-    nomeCampanhaAtiva = 'SCALA';
-  } else if (supremaQualificada) {
-    nomeCampanhaAtiva = 'Suprema Bunge';
-  }
+  const qualificada = CAMPANHA_MCCAIN_CART.ativa && mccainCount >= CAMPANHA_MCCAIN_CART.minimo;
 
   return {
     qualificada,
     desconto: qualificada ? 2 : 0,
-    nomeCampanhaAtiva,
-    scala: { count: scalaCount, minimo: CAMPANHA_SCALA_CART.minimo, qualificada: scalaQualificada },
-    suprema: { count: supremaCount, minimo: CAMPANHA_SUPREMA_CART.minimo, qualificada: supremaQualificada }
+    nomeCampanhaAtiva: qualificada ? 'McCain' : '',
+    mccain: {
+      count: mccainCount,
+      minimo: CAMPANHA_MCCAIN_CART.minimo,
+      qualificada
+    }
   };
 };
 
@@ -683,8 +663,7 @@ const handleQuantityChange = (productId, newQuantity) => {
         total_amount: totalComDesconto,
         payment_method: paymentMethod,
         cupom_applied: cupomAplicado?.nome || null,
-        campanha_applied: campanhaAtiva ? (dadosDesconto?.nomeCampanha || 'SCALA ou Suprema Bunge') : null,
-        discount_amount: cupomAplicado?.desconto || (campanhaAtiva ? 2 : 0),
+        campanha_applied: campanhaAtiva ? (dadosDesconto?.nomeCampanha || 'McCain') : null,        discount_amount: cupomAplicado?.desconto || (campanhaAtiva ? 2 : 0),
         status: 'completed'
       };
 
@@ -1067,8 +1046,8 @@ const handleQuantityChange = (productId, newQuantity) => {
       : '';
 
     const campanhaText = campanhaAtiva
-      ? `\n *Campanha aplicada: ${dadosDesconto?.nomeCampanha || 'SCALA ou Suprema Bunge'} (2% de desconto)*\n`
-      : '';
+  ? `\n *Campanha aplicada: ${dadosDesconto?.nomeCampanha || 'McCain'} (2% de desconto)*\n`
+  : '';
 
     const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     
@@ -1672,7 +1651,7 @@ const handleQuantityChange = (productId, newQuantity) => {
             </div>
 
             {/* ⭐ AVISO DA CAMPANHA ATIVA */}
-            {CAMPANHA_SCALA_CART.ativa && campanhaAtiva && (
+            {CAMPANHA_MCCAIN_CART.ativa && campanhaAtiva && (
               <div style={{
                 backgroundColor: '#E8F5E8',
                 padding: '12px',
@@ -1686,7 +1665,7 @@ const handleQuantityChange = (productId, newQuantity) => {
                   Parabéns! Você ganhou 2% de desconto!
                 </p>
                 <p style={{ margin: '5px 0 0', color: '#2E7D32', fontSize: '12px' }}>
-                  Campanha ativada: {dadosDesconto?.nomeCampanha || 'SCALA ou Suprema Bunge'}
+                  Campanha ativada: {dadosDesconto?.nomeCampanha || 'McCain'}
                   <br />
                   Desconto distribuído entre os itens elegíveis
                   <br />
@@ -1761,7 +1740,7 @@ const handleQuantityChange = (productId, newQuantity) => {
             </div>
 
             {/* ✅ SEÇÃO DE CUPOM */}
-            {(!CAMPANHA_SCALA_CART.ativa || !campanhaAtiva) && (
+            {(!CAMPANHA_MCCAIN_CART.ativa || !campanhaAtiva) && (
               <div style={{
                 backgroundColor: '#F8F9FA',
                 borderRadius: '10px',
@@ -1951,7 +1930,7 @@ const handleQuantityChange = (productId, newQuantity) => {
             )}
 
             {/* ✅ AVISO QUANDO CAMPANHA ESTÁ ATIVA E QUALIFICADA (CUPONS BLOQUEADOS) */}
-            {CAMPANHA_SCALA_CART.ativa && campanhaAtiva && (
+            {CAMPANHA_MCCAIN_CART.ativa && campanhaAtiva && (
               <div style={{
                 padding: '10px',
                 backgroundColor: '#FFF3E0',
