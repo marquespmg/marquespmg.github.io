@@ -142,14 +142,16 @@ sp: {
 
 // ========== PRODUTOS EM OFERTA ========== //
 const featuredProducts = [
-  { id: 877, name: 'REQUEIJÃO CATUPIRY SEM AMIDO 1,5 KILO', category: 'Ofertas', price: 55.15, image: 'https://www.marquesvendaspmg.shop/images/requeijao-catupiry-sem-amido-15-kilo-pmg-atacadista.jpg', gtin: '7896353301207' },
-  { id: 914, name: 'REQUEIJÃO SCALA SEM AMIDO 1,5 KILO', category: 'Ofertas', price: 47.60, image: 'https://www.marquesvendaspmg.shop/images/requeijao-scala-sem-amido-15-kilo-pmg-atacadista.jpg', gtin: '7898039680774' },
-  { id: 917, name: 'REQUEIJÃO TIROLEZ SEM AMIDO 1,5 KILO', category: 'Ofertas', price: 41.99, image: 'https://www.marquesvendaspmg.shop/images/requeijao-tirolez-sem-amido-15-kilo-pmg-atacadista.jpg', gtin: '7896030521362' },
-  { id: 1246, name: 'CATCHUP SACHÊ HEINZ 7 G (CX 144 UN)', category: 'Ofertas', price: 18.99, image: 'https://www.marquesvendaspmg.shop/images/catchup-sache-heinz-7-g-cx-144-un-pmg-atacadista.jpg', gtin: '17896102503453' },
-  { id: 1302, name: 'MAIONESE SACHÊ HEINZ 7 G (CX 144 UN)', category: 'Ofertas', price: 18.99, image: 'https://www.marquesvendaspmg.shop/images/maionese-sache-heinz-7-g-cx-144-un-pmg-atacadista.jpg', gtin: '17896102503460' },
-  { id: 1352, name: 'MOSTARDA SACHÊ HEINZ 5 G (CX 144 UN)', category: 'Ofertas', price: 18.99, image: 'https://www.marquesvendaspmg.shop/images/mostarda-sache-heinz-5-g-cx-144-un-pmg-atacadista.jpg', gtin: '17896102503484' },
-  { id: 15, name: 'BAÚ MOCHILA PRATA LAMINADO PARA PIZZA MIL ROTAS (UN)', category: 'Ofertas', price: 208.00, image: 'https://www.marquesvendaspmg.shop/images/bau-mochila-prata-laminado-para-pizza-mil-rotas-un-pmg-atacadista.jpg', gtin: '0741559481086' },
-  { id: 17, name: 'BAÚ MOCHILA VERMELHO LAMINADO COM BOLSÃO PARA PIZZA MIL ROTAS (UN)', category: 'Ofertas', price: 222.00, image: 'https://www.marquesvendaspmg.shop/images/bau-mochila-vermelho-laminado-com-bolsao-para-pizza-mil-rotas-un-pmg-atacadista.jpg', gtin: '0741559481208' },
+  { id: 3242, name: 'POLPA DE ABACAXI COM HORTELÃ CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 71.51, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-abacaxi-com-hortela-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772255' },
+  { id: 3243, name: 'POLPA DE ABACAXI CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 68.38, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-abacaxi-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772019' },
+  { id: 3244, name: 'POLPA DE ACEROLA CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 71.51, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-acerola-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772026' },
+  { id: 3245, name: 'POLPA DE MANGA CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 60.61, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-manga-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772071' },
+  { id: 3246, name: 'POLPA DE MARACUJÁ CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 119.87, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-maracuja-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772095' },
+  { id: 3247, name: 'POLPA DE MORANGO CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 119.87, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-morango-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772101' },
+  { id: 3231, name: 'EMMENTAL FATIADO PROCESSADO 184 FATIAS SCHREIBER 2,27 KILO', category: 'Ofertas', price: 107.11, image: 'https://www.marquesvendaspmg.shop/images/emmental-fatiado-processado-184-fatias-schreiber-227-kg-cx-8-pct.webp', gtin: '7898258813069' },
+  { id: 3249, name: 'PROVOLONE FATIADO PROCESSADO 184 FATIAS SCHREIBER 2,27 KILO', category: 'Ofertas', price: 111.41, image: 'https://www.marquesvendaspmg.shop/images/provolone-fatiado-processado-184-fatias-schreiber-227-kg-cx-8-pct.webp', gtin: '7898258813076' },
+  { id: 3230, name: 'DOCE DE LEITE FORNEÁVEL CAMPONESA 4,6 KILO', category: 'Ofertas', price: 98.28, image: 'https://www.marquesvendaspmg.shop/images/doce-de-leite-forneavel-camponesa-46-kg-cx-4-bd.webp', gtin: '7896259426363' },
+  { id: 3232, name: 'LEITE CONDENSADO INTEGRAL CAMPONESA 5 KILO', category: 'Ofertas', price: 79.37, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-integral-camponesa-5-kg-cx-2-bag.webp', gtin: '7896259417408' },
 ];
 
 // ========== BANNERS ========== //
