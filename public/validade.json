@@ -5,18 +5,18 @@
     "success": true
   },
   "4": {
-    "validade": "07/04/2027",
+    "validade": "02/05/2027",
     "lote": null,
     "success": true
   },
   "5": {
     "validade": "04/02/2027",
-    "lote": "52",
+    "lote": null,
     "success": true
   },
   "6": {
     "validade": "30/01/2027",
-    "lote": "16",
+    "lote": "26",
     "success": true
   },
   "7": {
@@ -26,7 +26,7 @@
   },
   "8": {
     "validade": "16/02/2027",
-    "lote": "1710",
+    "lote": "19",
     "success": true
   },
   "10": {
@@ -36,12 +36,12 @@
   },
   "11": {
     "validade": "07/03/2027",
-    "lote": "50",
+    "lote": null,
     "success": true
   },
   "12": {
     "validade": "22/04/2027",
-    "lote": "1615",
+    "lote": "11",
     "success": true
   },
   "13": {
@@ -60,18 +60,18 @@
     "success": true
   },
   "18": {
-    "validade": "14/03/2027",
-    "lote": "18",
+    "validade": "01/03/2027",
+    "lote": null,
     "success": true
   },
   "19": {
-    "validade": "07/04/2027",
+    "validade": "20/03/2027",
     "lote": null,
     "success": true
   },
   "20": {
-    "validade": "18/06/2027",
-    "lote": "26",
+    "validade": "02/06/2027",
+    "lote": null,
     "success": true
   },
   "21": {
@@ -141,12 +141,12 @@
   },
   "42": {
     "validade": "26/02/2027",
-    "lote": "2910",
+    "lote": "627",
     "success": true
   },
   "43": {
     "validade": "07/02/2027",
-    "lote": "101126",
+    "lote": "01",
     "success": true
   },
   "48": {
@@ -185,13 +185,13 @@
     "success": true
   },
   "68": {
-    "validade": "06/06/2027",
-    "lote": "261009",
+    "validade": "24/06/2027",
+    "lote": "0658",
     "success": true
   },
   "69": {
-    "validade": "16/01/2027",
-    "lote": "78",
+    "validade": "27/01/2027",
+    "lote": "281126",
     "success": true
   },
   "77": {
@@ -235,8 +235,8 @@
     "success": true
   },
   "101": {
-    "validade": "23/04/2027",
-    "lote": "2411",
+    "validade": "24/04/2027",
+    "lote": "2511",
     "success": true
   },
   "103": {
@@ -265,8 +265,8 @@
     "success": true
   },
   "113": {
-    "validade": "10/03/2027",
-    "lote": "03",
+    "validade": "12/02/2027",
+    "lote": "01",
     "success": true
   },
   "117": {
@@ -285,12 +285,12 @@
     "success": true
   },
   "130": {
-    "validade": "03/02/2027",
-    "lote": "031126",
+    "validade": "25/01/2027",
+    "lote": "0528102602",
     "success": true
   },
   "133": {
-    "validade": "26/12/2026",
+    "validade": "31/12/2026",
     "lote": "08",
     "success": true
   },
@@ -325,8 +325,8 @@
     "success": true
   },
   "145": {
-    "validade": "16/01/2027",
-    "lote": "307",
+    "validade": "18/02/2027",
+    "lote": "211026",
     "success": true
   },
   "150": {
@@ -350,8 +350,8 @@
     "success": true
   },
   "163": {
-    "validade": "02/01/2027",
-    "lote": "261103",
+    "validade": "12/01/2027",
+    "lote": "131126",
     "success": true
   },
   "164": {
@@ -365,13 +365,13 @@
     "success": true
   },
   "166": {
-    "validade": "06/03/2027",
-    "lote": "0611",
+    "validade": "20/02/2027",
+    "lote": "04",
     "success": true
   },
   "167": {
-    "validade": "10/02/2027",
-    "lote": "031126",
+    "validade": "03/03/2027",
+    "lote": "2411",
     "success": true
   },
   "168": {
@@ -390,13 +390,13 @@
     "success": true
   },
   "173": {
-    "validade": "17/07/2027",
-    "lote": "1126",
+    "validade": "24/07/2027",
+    "lote": "63",
     "success": true
   },
   "174": {
     "validade": "01/05/2027",
-    "lote": "01",
+    "lote": "29",
     "success": true
   },
   "175": {
@@ -421,7 +421,7 @@
   },
   "186": {
     "validade": "24/02/2027",
-    "lote": "231",
+    "lote": "321",
     "success": true
   },
   "191": {
@@ -520,8 +520,8 @@
     "success": true
   },
   "241": {
-    "validade": "05/05/2027",
-    "lote": "1707112601",
+    "validade": "31/03/2027",
+    "lote": "0710",
     "success": true
   },
   "242": {
@@ -646,7 +646,7 @@
   },
   "310": {
     "validade": "27/05/2027",
-    "lote": null,
+    "lote": "52",
     "success": true
   },
   "311": {
@@ -771,7 +771,7 @@
   },
   "375": {
     "validade": null,
-    "lote": null,
+    "lote": "123",
     "success": true
   },
   "377": {
@@ -796,12 +796,12 @@
   },
   "383": {
     "validade": null,
-    "lote": "3010",
+    "lote": "41226",
     "success": true
   },
   "384": {
     "validade": null,
-    "lote": "3010",
+    "lote": "41226",
     "success": true
   },
   "385": {
@@ -811,7 +811,7 @@
   },
   "387": {
     "validade": null,
-    "lote": null,
+    "lote": "123",
     "success": true
   },
   "389": {
@@ -846,7 +846,7 @@
   },
   "417": {
     "validade": "22/09/2027",
-    "lote": null,
+    "lote": "0706",
     "success": true
   },
   "419": {
@@ -1040,8 +1040,8 @@
     "success": true
   },
   "529": {
-    "validade": "30/05/2028",
-    "lote": "26",
+    "validade": "30/04/2028",
+    "lote": null,
     "success": true
   },
   "531": {
@@ -1081,7 +1081,7 @@
   },
   "542": {
     "validade": "20/03/2027",
-    "lote": "2161",
+    "lote": "2011",
     "success": true
   },
   "555": {
@@ -1095,8 +1095,8 @@
     "success": true
   },
   "568": {
-    "validade": "09/11/2027",
-    "lote": "12024",
+    "validade": "27/11/2027",
+    "lote": null,
     "success": true
   },
   "583": {
@@ -1110,8 +1110,8 @@
     "success": true
   },
   "586": {
-    "validade": "23/12/2026",
-    "lote": "014",
+    "validade": "26/12/2026",
+    "lote": "13",
     "success": true
   },
   "587": {
@@ -1155,8 +1155,8 @@
     "success": true
   },
   "655": {
-    "validade": "22/02/2027",
-    "lote": "2510",
+    "validade": "14/05/2027",
+    "lote": null,
     "success": true
   },
   "667": {
@@ -1165,8 +1165,8 @@
     "success": true
   },
   "686": {
-    "validade": "31/10/2027",
-    "lote": "3226304",
+    "validade": "02/11/2027",
+    "lote": "261102",
     "success": true
   },
   "688": {
@@ -1186,7 +1186,7 @@
   },
   "699": {
     "validade": "08/07/2027",
-    "lote": null,
+    "lote": "46618",
     "success": true
   },
   "701": {
@@ -1260,8 +1260,8 @@
     "success": true
   },
   "759": {
-    "validade": "30/12/2027",
-    "lote": "231445",
+    "validade": "30/11/2027",
+    "lote": "0627",
     "success": true
   },
   "786": {
@@ -1295,8 +1295,8 @@
     "success": true
   },
   "804": {
-    "validade": "30/12/2027",
-    "lote": "300626",
+    "validade": "01/06/2027",
+    "lote": "26",
     "success": true
   },
   "805": {
@@ -1370,17 +1370,17 @@
     "success": true
   },
   "867": {
-    "validade": "05/06/2027",
-    "lote": "3880",
+    "validade": "24/03/2027",
+    "lote": "3900",
     "success": true
   },
   "873": {
-    "validade": "02/06/2027",
-    "lote": "2641222",
+    "validade": "03/06/2027",
+    "lote": "5641335",
     "success": true
   },
   "877": {
-    "validade": "18/05/2027",
+    "validade": "31/05/2027",
     "lote": null,
     "success": true
   },
@@ -1395,8 +1395,8 @@
     "success": true
   },
   "882": {
-    "validade": "28/02/2027",
-    "lote": "001",
+    "validade": "05/03/2027",
+    "lote": "26",
     "success": true
   },
   "883": {
@@ -1465,8 +1465,8 @@
     "success": true
   },
   "918": {
-    "validade": "03/08/2029",
-    "lote": "4262416061",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "920": {
@@ -1536,7 +1536,7 @@
   },
   "951": {
     "validade": "26/07/2027",
-    "lote": "07",
+    "lote": "10",
     "success": true
   },
   "953": {
@@ -1550,8 +1550,8 @@
     "success": true
   },
   "967": {
-    "validade": "11/01/2027",
-    "lote": "2711",
+    "validade": "12/01/2027",
+    "lote": "3430660",
     "success": true
   },
   "977": {
@@ -1566,7 +1566,7 @@
   },
   "983": {
     "validade": "01/10/2027",
-    "lote": "2607",
+    "lote": "830",
     "success": true
   },
   "986": {
@@ -1660,8 +1660,8 @@
     "success": true
   },
   "1019": {
-    "validade": "01/10/2027",
-    "lote": "47671",
+    "validade": "22/10/2027",
+    "lote": "47869",
     "success": true
   },
   "1021": {
@@ -1765,8 +1765,8 @@
     "success": true
   },
   "1102": {
-    "validade": "13/10/2027",
-    "lote": null,
+    "validade": "12/06/2027",
+    "lote": "151026",
     "success": true
   },
   "1113": {
@@ -1810,8 +1810,8 @@
     "success": true
   },
   "1162": {
-    "validade": "14/02/2027",
-    "lote": "260917",
+    "validade": "16/03/2027",
+    "lote": "527",
     "success": true
   },
   "1166": {
@@ -1960,8 +1960,8 @@
     "success": true
   },
   "1279": {
-    "validade": "31/10/2027",
-    "lote": "3006304",
+    "validade": "06/12/2026",
+    "lote": "3006280",
     "success": true
   },
   "1280": {
@@ -1971,22 +1971,22 @@
   },
   "1282": {
     "validade": null,
-    "lote": "301026",
+    "lote": "123",
     "success": true
   },
   "1283": {
     "validade": null,
-    "lote": "301026",
+    "lote": "123",
     "success": true
   },
   "1286": {
     "validade": null,
-    "lote": "0000",
+    "lote": "123",
     "success": true
   },
   "1287": {
     "validade": null,
-    "lote": "25",
+    "lote": "123",
     "success": true
   },
   "1291": {
@@ -2010,8 +2010,8 @@
     "success": true
   },
   "1305": {
-    "validade": "27/12/2026",
-    "lote": "261028",
+    "validade": "30/12/2026",
+    "lote": "22303",
     "success": true
   },
   "1308": {
@@ -2040,8 +2040,8 @@
     "success": true
   },
   "1331": {
-    "validade": "19/07/2027",
-    "lote": "60",
+    "validade": "27/07/2027",
+    "lote": "2026",
     "success": true
   },
   "1332": {
@@ -2080,8 +2080,8 @@
     "success": true
   },
   "1350": {
-    "validade": "19/07/2036",
-    "lote": "073",
+    "validade": "04/12/2028",
+    "lote": "10",
     "success": true
   },
   "1351": {
@@ -2100,8 +2100,8 @@
     "success": true
   },
   "1354": {
-    "validade": "30/05/2030",
-    "lote": "142",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "1370": {
@@ -2166,7 +2166,7 @@
   },
   "1416": {
     "validade": null,
-    "lote": "140726",
+    "lote": null,
     "success": true
   },
   "1419": {
@@ -2220,8 +2220,8 @@
     "success": true
   },
   "1474": {
-    "validade": "23/11/2036",
-    "lote": "231126",
+    "validade": "04/11/2036",
+    "lote": "261104",
     "success": true
   },
   "1477": {
@@ -2281,7 +2281,7 @@
   },
   "1531": {
     "validade": null,
-    "lote": "26474011",
+    "lote": "261104",
     "success": true
   },
   "1532": {
@@ -2375,8 +2375,8 @@
     "success": true
   },
   "1571": {
-    "validade": "26/11/2029",
-    "lote": "3588",
+    "validade": "04/12/2028",
+    "lote": "3599",
     "success": true
   },
   "1578": {
@@ -2385,8 +2385,8 @@
     "success": true
   },
   "1579": {
-    "validade": "01/08/2027",
-    "lote": "6309076",
+    "validade": "08/08/2027",
+    "lote": "Ja15",
     "success": true
   },
   "1583": {
@@ -2410,8 +2410,8 @@
     "success": true
   },
   "1612": {
-    "validade": "13/07/2027",
-    "lote": "26",
+    "validade": "14/07/2027",
+    "lote": "020326",
     "success": true
   },
   "1617": {
@@ -2441,7 +2441,7 @@
   },
   "1625": {
     "validade": null,
-    "lote": null,
+    "lote": "260321",
     "success": true
   },
   "1628": {
@@ -2456,17 +2456,17 @@
   },
   "1633": {
     "validade": null,
-    "lote": "2808",
+    "lote": "10",
     "success": true
   },
   "1634": {
     "validade": null,
-    "lote": "3010",
+    "lote": null,
     "success": true
   },
   "1643": {
     "validade": null,
-    "lote": "2026",
+    "lote": null,
     "success": true
   },
   "1646": {
@@ -2490,8 +2490,8 @@
     "success": true
   },
   "1659": {
-    "validade": "29/10/2027",
-    "lote": "261029",
+    "validade": "30/10/2027",
+    "lote": "1726103022",
     "success": true
   },
   "1660": {
@@ -2511,7 +2511,7 @@
   },
   "1673": {
     "validade": null,
-    "lote": "16826237",
+    "lote": "10",
     "success": true
   },
   "1674": {
@@ -2530,13 +2530,13 @@
     "success": true
   },
   "1683": {
-    "validade": "03/07/2027",
-    "lote": null,
+    "validade": "08/07/2027",
+    "lote": "60",
     "success": true
   },
   "1684": {
     "validade": null,
-    "lote": "100850",
+    "lote": "260513",
     "success": true
   },
   "1685": {
@@ -2556,7 +2556,7 @@
   },
   "1689": {
     "validade": null,
-    "lote": "2411",
+    "lote": null,
     "success": true
   },
   "1690": {
@@ -2635,13 +2635,13 @@
     "success": true
   },
   "1713": {
-    "validade": "07/04/2027",
+    "validade": "08/04/2027",
     "lote": null,
     "success": true
   },
   "1714": {
-    "validade": "04/05/2027",
-    "lote": "051126",
+    "validade": "05/05/2027",
+    "lote": "261106",
     "success": true
   },
   "1715": {
@@ -2675,8 +2675,8 @@
     "success": true
   },
   "1730": {
-    "validade": "24/04/2027",
-    "lote": "060907",
+    "validade": "28/04/2027",
+    "lote": "6273076T6",
     "success": true
   },
   "1732": {
@@ -2690,8 +2690,8 @@
     "success": true
   },
   "1766": {
-    "validade": "19/09/2027",
-    "lote": "3930",
+    "validade": "18/09/2027",
+    "lote": "041226",
     "success": true
   },
   "1777": {
@@ -2720,8 +2720,8 @@
     "success": true
   },
   "1813": {
-    "validade": "08/02/2027",
-    "lote": null,
+    "validade": "23/03/2027",
+    "lote": "2311",
     "success": true
   },
   "1815": {
@@ -2730,8 +2730,8 @@
     "success": true
   },
   "1818": {
-    "validade": "23/08/2027",
-    "lote": "387",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "1833": {
@@ -2750,13 +2750,13 @@
     "success": true
   },
   "1843": {
-    "validade": "26/03/2027",
-    "lote": null,
+    "validade": "19/04/2027",
+    "lote": "20",
     "success": true
   },
   "1845": {
-    "validade": "09/08/2027",
-    "lote": "2587567",
+    "validade": "07/02/2028",
+    "lote": "2509454",
     "success": true
   },
   "1846": {
@@ -2815,8 +2815,8 @@
     "success": true
   },
   "2888": {
-    "validade": null,
-    "lote": null,
+    "validade": "04/12/2028",
+    "lote": "10",
     "success": true
   },
   "2897": {
@@ -2895,8 +2895,8 @@
     "success": true
   },
   "2939": {
-    "validade": "05/01/2027",
-    "lote": "01",
+    "validade": "29/12/2026",
+    "lote": "181126",
     "success": true
   },
   "2940": {
@@ -2980,13 +2980,13 @@
     "success": true
   },
   "2998": {
-    "validade": "29/10/2027",
-    "lote": "01",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "3002": {
-    "validade": "24/09/2027",
-    "lote": "236",
+    "validade": "18/09/2027",
+    "lote": "261",
     "success": true
   },
   "3016": {
@@ -3045,8 +3045,8 @@
     "success": true
   },
   "3062": {
-    "validade": null,
-    "lote": null,
+    "validade": "14/02/2027",
+    "lote": "320",
     "success": true
   },
   "3068": {
@@ -3080,8 +3080,8 @@
     "success": true
   },
   "3084": {
-    "validade": "21/04/2027",
-    "lote": "2410",
+    "validade": "19/04/2027",
+    "lote": "1722102601",
     "success": true
   },
   "3094": {
@@ -3091,7 +3091,7 @@
   },
   "3095": {
     "validade": "16/05/2028",
-    "lote": "85",
+    "lote": "70",
     "success": true
   },
   "3100": {
@@ -3125,8 +3125,8 @@
     "success": true
   },
   "3114": {
-    "validade": "10/03/2027",
-    "lote": "22",
+    "validade": "28/03/2027",
+    "lote": "25",
     "success": true
   },
   "3117": {
@@ -3165,8 +3165,8 @@
     "success": true
   },
   "3147": {
-    "validade": "13/12/2026",
-    "lote": "01",
+    "validade": "16/12/2026",
+    "lote": "02",
     "success": true
   },
   "3163": {
@@ -3215,8 +3215,8 @@
     "success": true
   },
   "3197": {
-    "validade": "16/06/2027",
-    "lote": "58",
+    "validade": "04/05/2027",
+    "lote": "26",
     "success": true
   },
   "3201": {
@@ -3295,8 +3295,8 @@
     "success": true
   },
   "3260": {
-    "validade": "28/02/2027",
-    "lote": "261021",
+    "validade": "09/03/2027",
+    "lote": "11",
     "success": true
   },
   "3262": {
@@ -3330,8 +3330,8 @@
     "success": true
   },
   "3299": {
-    "validade": "05/03/2027",
-    "lote": "299",
+    "validade": "07/03/2027",
+    "lote": "300",
     "success": true
   },
   "3300": {
@@ -3370,8 +3370,8 @@
     "success": true
   },
   "3327": {
-    "validade": "31/03/2027",
-    "lote": "26",
+    "validade": "30/03/2027",
+    "lote": "2708",
     "success": true
   },
   "3329": {
@@ -3515,13 +3515,18 @@
     "success": true
   },
   "3414": {
-    "validade": null,
-    "lote": null,
+    "validade": "30/11/2027",
+    "lote": "301126",
     "success": true
   },
   "3415": {
     "validade": "15/10/2027",
     "lote": "6910",
+    "success": true
+  },
+  "3416": {
+    "validade": "16/01/2027",
+    "lote": "1711",
     "success": true
   },
   "3421": {
@@ -3555,8 +3560,8 @@
     "success": true
   },
   "3439": {
-    "validade": "31/10/2028",
-    "lote": "26",
+    "validade": "28/07/2028",
+    "lote": "280726",
     "success": true
   },
   "3442": {
@@ -3576,7 +3581,7 @@
   },
   "3457": {
     "validade": "29/02/2028",
-    "lote": "26",
+    "lote": "3009",
     "success": true
   },
   "3484": {
@@ -3601,11 +3606,11 @@
   },
   "3502": {
     "validade": "26/01/2027",
-    "lote": "30",
+    "lote": null,
     "success": true
   },
   "3508": {
-    "validade": "31/05/2027",
+    "validade": "22/06/2027",
     "lote": null,
     "success": true
   },
@@ -3650,7 +3655,7 @@
     "success": true
   },
   "3527": {
-    "validade": "09/05/2027",
+    "validade": "27/06/2027",
     "lote": null,
     "success": true
   },
@@ -3695,8 +3700,8 @@
     "success": true
   },
   "3572": {
-    "validade": "30/03/2027",
-    "lote": "26",
+    "validade": "28/03/2027",
+    "lote": "273",
     "success": true
   },
   "3576": {
@@ -3765,8 +3770,8 @@
     "success": true
   },
   "3647": {
-    "validade": "04/11/2027",
-    "lote": "041126",
+    "validade": "20/09/2027",
+    "lote": "2809",
     "success": true
   },
   "3670": {
@@ -3791,7 +3796,7 @@
   },
   "3686": {
     "validade": "19/07/2027",
-    "lote": "2007",
+    "lote": "010726",
     "success": true
   },
   "3687": {
@@ -3810,8 +3815,8 @@
     "success": true
   },
   "3710": {
-    "validade": "02/09/2027",
-    "lote": "020926",
+    "validade": "03/09/2027",
+    "lote": "030926",
     "success": true
   },
   "3711": {
@@ -3831,7 +3836,7 @@
   },
   "3729": {
     "validade": "12/05/2028",
-    "lote": "316126",
+    "lote": "316226",
     "success": true
   },
   "3735": {
@@ -3865,8 +3870,8 @@
     "success": true
   },
   "3745": {
-    "validade": "04/06/2027",
-    "lote": "071026",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "3753": {
@@ -3946,7 +3951,7 @@
   },
   "3793": {
     "validade": "07/09/2027",
-    "lote": "1026",
+    "lote": "0908",
     "success": true
   },
   "3808": {
@@ -4015,8 +4020,8 @@
     "success": true
   },
   "3841": {
-    "validade": "27/07/2027",
-    "lote": "3646303",
+    "validade": "31/07/2027",
+    "lote": null,
     "success": true
   },
   "3842": {
@@ -4026,7 +4031,7 @@
   },
   "3844": {
     "validade": "12/05/2030",
-    "lote": "01",
+    "lote": "132",
     "success": true
   },
   "3846": {
@@ -4040,8 +4045,8 @@
     "success": true
   },
   "3849": {
-    "validade": "30/10/2036",
-    "lote": "25",
+    "validade": "04/12/2030",
+    "lote": "041226",
     "success": true
   },
   "3850": {
@@ -4055,8 +4060,8 @@
     "success": true
   },
   "3853": {
-    "validade": "30/05/2027",
-    "lote": "60",
+    "validade": "19/06/2027",
+    "lote": "26",
     "success": true
   },
   "3856": {
@@ -4065,8 +4070,8 @@
     "success": true
   },
   "3860": {
-    "validade": null,
-    "lote": null,
+    "validade": "30/05/2028",
+    "lote": "18",
     "success": true
   },
   "3861": {
@@ -4125,7 +4130,7 @@
     "success": true
   },
   "3987": {
-    "validade": "28/02/2027",
+    "validade": null,
     "lote": null,
     "success": true
   },
@@ -4135,7 +4140,7 @@
     "success": true
   },
   "3997": {
-    "validade": "17/05/2027",
+    "validade": "29/05/2027",
     "lote": null,
     "success": true
   },
@@ -4150,7 +4155,7 @@
     "success": true
   },
   "4019": {
-    "validade": "24/11/2027",
+    "validade": null,
     "lote": null,
     "success": true
   },
@@ -4235,8 +4240,8 @@
     "success": true
   },
   "4106": {
-    "validade": "27/12/2027",
-    "lote": "0928",
+    "validade": "26/01/2027",
+    "lote": "1028",
     "success": true
   },
   "4110": {
@@ -4276,7 +4281,7 @@
   },
   "4130": {
     "validade": "23/10/2027",
-    "lote": "425",
+    "lote": "303425",
     "success": true
   },
   "4134": {
@@ -4285,8 +4290,8 @@
     "success": true
   },
   "4135": {
-    "validade": "10/12/2027",
-    "lote": null,
+    "validade": "28/03/2027",
+    "lote": "404",
     "success": true
   },
   "4138": {
@@ -4351,7 +4356,7 @@
   },
   "4237": {
     "validade": "14/04/2028",
-    "lote": "140426",
+    "lote": "125",
     "success": true
   },
   "4242": {
@@ -4510,8 +4515,8 @@
     "success": true
   },
   "4376": {
-    "validade": "07/04/2027",
-    "lote": "1026",
+    "validade": "26/05/2027",
+    "lote": "435",
     "success": true
   },
   "4377": {
@@ -4526,7 +4531,7 @@
   },
   "4380": {
     "validade": "11/11/2027",
-    "lote": "315",
+    "lote": "261111",
     "success": true
   },
   "4385": {
@@ -4670,8 +4675,8 @@
     "success": true
   },
   "4560": {
-    "validade": "04/07/2027",
-    "lote": "32",
+    "validade": "01/08/2027",
+    "lote": "22",
     "success": true
   },
   "4561": {
@@ -4710,8 +4715,8 @@
     "success": true
   },
   "4597": {
-    "validade": "18/02/2027",
-    "lote": null,
+    "validade": "04/03/2027",
+    "lote": "041126",
     "success": true
   },
   "4606": {
@@ -4755,13 +4760,18 @@
     "success": true
   },
   "4659": {
-    "validade": "06/02/2027",
-    "lote": "282",
+    "validade": "07/02/2027",
+    "lote": "283",
     "success": true
   },
   "4660": {
     "validade": null,
     "lote": null,
+    "success": true
+  },
+  "4661": {
+    "validade": "29/03/2027",
+    "lote": "332",
     "success": true
   },
   "4663": {
@@ -4796,7 +4806,7 @@
   },
   "4699": {
     "validade": "04/01/2027",
-    "lote": "0512",
+    "lote": "261105",
     "success": true
   },
   "4701": {
@@ -4821,7 +4831,7 @@
   },
   "4721": {
     "validade": "16/03/2027",
-    "lote": "310",
+    "lote": "308",
     "success": true
   },
   "4722": {
@@ -4955,8 +4965,8 @@
     "success": true
   },
   "4845": {
-    "validade": "01/02/2027",
-    "lote": "10",
+    "validade": "06/02/2027",
+    "lote": null,
     "success": true
   },
   "4853": {
@@ -5031,7 +5041,7 @@
   },
   "4888": {
     "validade": "16/02/2027",
-    "lote": "76762",
+    "lote": "1126",
     "success": true
   },
   "4893": {
@@ -5040,8 +5050,8 @@
     "success": true
   },
   "4900": {
-    "validade": "11/08/2027",
-    "lote": "026",
+    "validade": "30/06/2027",
+    "lote": "041226",
     "success": true
   },
   "4901": {
@@ -5050,8 +5060,8 @@
     "success": true
   },
   "4902": {
-    "validade": "03/06/2027",
-    "lote": "026",
+    "validade": "14/04/2027",
+    "lote": "041226",
     "success": true
   },
   "4903": {
@@ -5075,8 +5085,8 @@
     "success": true
   },
   "4919": {
-    "validade": "02/04/2027",
-    "lote": "296",
+    "validade": "23/03/2027",
+    "lote": "269",
     "success": true
   },
   "4937": {
@@ -5125,7 +5135,7 @@
     "success": true
   },
   "4968": {
-    "validade": "11/08/2027",
+    "validade": "27/07/2027",
     "lote": null,
     "success": true
   },
@@ -5211,7 +5221,7 @@
   },
   "5002": {
     "validade": "30/05/2028",
-    "lote": "1166",
+    "lote": null,
     "success": true
   },
   "5003": {
@@ -5335,8 +5345,8 @@
     "success": true
   },
   "5075": {
-    "validade": "12/04/2027",
-    "lote": "26",
+    "validade": "09/03/2027",
+    "lote": "100926",
     "success": true
   },
   "5090": {
@@ -5389,6 +5399,11 @@
     "lote": "061126",
     "success": true
   },
+  "5126": {
+    "validade": "17/11/2027",
+    "lote": "18112026",
+    "success": true
+  },
   "5128": {
     "validade": null,
     "lote": "060826",
@@ -5426,7 +5441,7 @@
   },
   "5146": {
     "validade": "02/04/2028",
-    "lote": "10",
+    "lote": "26",
     "success": true
   },
   "5156": {
@@ -5495,8 +5510,8 @@
     "success": true
   },
   "5211": {
-    "validade": "16/10/2027",
-    "lote": "67",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "5212": {
@@ -5630,8 +5645,8 @@
     "success": true
   },
   "5336": {
-    "validade": "30/05/2028",
-    "lote": "6139h5292",
+    "validade": "31/05/2028",
+    "lote": "5292",
     "success": true
   },
   "5337": {
@@ -5695,8 +5710,8 @@
     "success": true
   },
   "5383": {
-    "validade": "30/09/2028",
-    "lote": null,
+    "validade": "30/10/2028",
+    "lote": "1028",
     "success": true
   },
   "5384": {
@@ -5755,8 +5770,8 @@
     "success": true
   },
   "5425": {
-    "validade": "18/02/2027",
-    "lote": "0924",
+    "validade": "09/03/2027",
+    "lote": "0313",
     "success": true
   },
   "5429": {
@@ -5776,7 +5791,7 @@
   },
   "5433": {
     "validade": "30/06/2030",
-    "lote": null,
+    "lote": "08",
     "success": true
   },
   "5437": {
@@ -5830,8 +5845,8 @@
     "success": true
   },
   "5469": {
-    "validade": "20/04/2027",
-    "lote": "26",
+    "validade": "22/05/2027",
+    "lote": "23",
     "success": true
   },
   "5470": {
@@ -5850,8 +5865,8 @@
     "success": true
   },
   "5483": {
-    "validade": "25/12/2026",
-    "lote": "4092",
+    "validade": "11/12/2026",
+    "lote": "03112026",
     "success": true
   },
   "5484": {
@@ -5961,12 +5976,12 @@
   },
   "5578": {
     "validade": null,
-    "lote": "52",
+    "lote": null,
     "success": true
   },
   "5583": {
     "validade": "22/04/2028",
-    "lote": "2310261501",
+    "lote": "2310261502",
     "success": true
   },
   "5585": {
@@ -5985,8 +6000,8 @@
     "success": true
   },
   "5619": {
-    "validade": "01/05/2027",
-    "lote": "6305",
+    "validade": "10/05/2027",
+    "lote": "100526",
     "success": true
   },
   "5629": {
@@ -6005,8 +6020,8 @@
     "success": true
   },
   "5651": {
-    "validade": "26/08/2027",
-    "lote": "013141",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "5656": {
@@ -6066,12 +6081,12 @@
   },
   "5697": {
     "validade": "19/01/2027",
-    "lote": "120",
+    "lote": null,
     "success": true
   },
   "5712": {
-    "validade": null,
-    "lote": null,
+    "validade": "03/06/2027",
+    "lote": "041226",
     "success": true
   },
   "5723": {
@@ -6086,7 +6101,7 @@
   },
   "5726": {
     "validade": "09/02/2027",
-    "lote": "521781",
+    "lote": null,
     "success": true
   },
   "5727": {
@@ -6130,8 +6145,8 @@
     "success": true
   },
   "5761": {
-    "validade": "30/12/2026",
-    "lote": "3110",
+    "validade": "12/01/2027",
+    "lote": "311",
     "success": true
   },
   "5770": {
@@ -6141,7 +6156,7 @@
   },
   "5774": {
     "validade": null,
-    "lote": "261020",
+    "lote": "3010",
     "success": true
   },
   "5788": {
@@ -6161,7 +6176,7 @@
   },
   "5814": {
     "validade": "11/10/2027",
-    "lote": "26",
+    "lote": null,
     "success": true
   },
   "5815": {
@@ -6191,7 +6206,7 @@
   },
   "5838": {
     "validade": "16/07/2028",
-    "lote": "501",
+    "lote": "01",
     "success": true
   },
   "5842": {
@@ -6200,7 +6215,7 @@
     "success": true
   },
   "5845": {
-    "validade": "15/12/2026",
+    "validade": "26/12/2026",
     "lote": "261031",
     "success": true
   },
@@ -6331,7 +6346,7 @@
   },
   "5962": {
     "validade": "26/09/2028",
-    "lote": null,
+    "lote": "2626",
     "success": true
   },
   "5963": {
@@ -6416,7 +6431,7 @@
   },
   "6027": {
     "validade": "09/10/2027",
-    "lote": "6776",
+    "lote": "2699",
     "success": true
   },
   "6030": {
@@ -6451,7 +6466,7 @@
   },
   "6055": {
     "validade": "20/11/2027",
-    "lote": "26",
+    "lote": "201126",
     "success": true
   },
   "6066": {
@@ -6465,8 +6480,8 @@
     "success": true
   },
   "6077": {
-    "validade": "18/04/2028",
-    "lote": "2026",
+    "validade": "19/10/2028",
+    "lote": "011062431",
     "success": true
   },
   "6080": {
@@ -6571,7 +6586,7 @@
   },
   "6163": {
     "validade": "26/05/2029",
-    "lote": "262026",
+    "lote": null,
     "success": true
   },
   "6166": {
@@ -6581,7 +6596,7 @@
   },
   "6169": {
     "validade": "10/07/2028",
-    "lote": "2026",
+    "lote": "10",
     "success": true
   },
   "6175": {
@@ -6606,7 +6621,7 @@
   },
   "6188": {
     "validade": "26/08/2027",
-    "lote": "26",
+    "lote": null,
     "success": true
   },
   "6189": {
@@ -6720,8 +6735,8 @@
     "success": true
   },
   "6281": {
-    "validade": "09/02/2027",
-    "lote": "31426391",
+    "validade": "08/02/2027",
+    "lote": "391",
     "success": true
   },
   "6286": {
@@ -6740,8 +6755,8 @@
     "success": true
   },
   "6292": {
-    "validade": "27/06/2027",
-    "lote": "301026",
+    "validade": "18/06/2027",
+    "lote": "122",
     "success": true
   },
   "6294": {
@@ -6760,8 +6775,8 @@
     "success": true
   },
   "6307": {
-    "validade": "11/08/2027",
-    "lote": "026",
+    "validade": "09/08/2027",
+    "lote": "041226",
     "success": true
   },
   "6309": {
@@ -6820,8 +6835,8 @@
     "success": true
   },
   "6362": {
-    "validade": "18/01/2027",
-    "lote": "1911",
+    "validade": "12/01/2027",
+    "lote": "09307",
     "success": true
   },
   "6363": {
@@ -6925,8 +6940,8 @@
     "success": true
   },
   "6421": {
-    "validade": "02/05/2027",
-    "lote": "22",
+    "validade": "03/05/2027",
+    "lote": "11",
     "success": true
   },
   "6422": {
@@ -6960,8 +6975,8 @@
     "success": true
   },
   "6448": {
-    "validade": "30/01/2028",
-    "lote": null,
+    "validade": "31/01/2028",
+    "lote": "01",
     "success": true
   },
   "6451": {
@@ -6990,8 +7005,8 @@
     "success": true
   },
   "6475": {
-    "validade": "18/11/2027",
-    "lote": "2608",
+    "validade": "09/01/2028",
+    "lote": null,
     "success": true
   },
   "6476": {
@@ -7045,8 +7060,8 @@
     "success": true
   },
   "6511": {
-    "validade": "14/03/2027",
-    "lote": "124",
+    "validade": "21/02/2027",
+    "lote": "20261103",
     "success": true
   },
   "6513": {
@@ -7256,7 +7271,7 @@
   },
   "6760": {
     "validade": "15/12/2027",
-    "lote": "170627",
+    "lote": "1776",
     "success": true
   },
   "6761": {
@@ -7275,8 +7290,8 @@
     "success": true
   },
   "6767": {
-    "validade": "23/02/2027",
-    "lote": "299",
+    "validade": "06/03/2027",
+    "lote": "310",
     "success": true
   },
   "6773": {
@@ -7335,8 +7350,8 @@
     "success": true
   },
   "6816": {
-    "validade": "16/02/2027",
-    "lote": "126",
+    "validade": "02/02/2027",
+    "lote": "848041126",
     "success": true
   },
   "6824": {
@@ -7451,7 +7466,7 @@
   },
   "6925": {
     "validade": "13/01/2027",
-    "lote": "73",
+    "lote": "226073",
     "success": true
   },
   "6934": {
@@ -7521,7 +7536,7 @@
   },
   "7008": {
     "validade": "01/09/2027",
-    "lote": "0209",
+    "lote": "01",
     "success": true
   },
   "7011": {
@@ -7580,8 +7595,8 @@
     "success": true
   },
   "7064": {
-    "validade": null,
-    "lote": null,
+    "validade": "27/12/2026",
+    "lote": "1126",
     "success": true
   },
   "7065": {
@@ -7616,7 +7631,7 @@
   },
   "7082": {
     "validade": "22/08/2027",
-    "lote": "50053",
+    "lote": "2026",
     "success": true
   },
   "7083": {
@@ -7655,8 +7670,8 @@
     "success": true
   },
   "7102": {
-    "validade": "16/05/2027",
-    "lote": "1126",
+    "validade": "25/05/2027",
+    "lote": "14",
     "success": true
   },
   "7105": {
@@ -7665,7 +7680,7 @@
     "success": true
   },
   "7108": {
-    "validade": "22/07/2027",
+    "validade": null,
     "lote": null,
     "success": true
   },
@@ -7730,8 +7745,8 @@
     "success": true
   },
   "7139": {
-    "validade": "15/03/2027",
-    "lote": "003",
+    "validade": "27/03/2027",
+    "lote": "015",
     "success": true
   },
   "7142": {
@@ -7765,8 +7780,8 @@
     "success": true
   },
   "7191": {
-    "validade": "12/11/2027",
-    "lote": "01",
+    "validade": "03/02/2027",
+    "lote": "051226",
     "success": true
   },
   "7192": {
@@ -7775,8 +7790,8 @@
     "success": true
   },
   "7193": {
-    "validade": "23/03/2028",
-    "lote": "6666",
+    "validade": "16/05/2028",
+    "lote": "7206",
     "success": true
   },
   "7195": {
@@ -7802,6 +7817,11 @@
   "7200": {
     "validade": null,
     "lote": null,
+    "success": true
+  },
+  "7204": {
+    "validade": "05/08/2028",
+    "lote": "2410226",
     "success": true
   },
   "7209": {
@@ -7841,7 +7861,7 @@
   },
   "7235": {
     "validade": "06/02/2027",
-    "lote": "091026",
+    "lote": "01",
     "success": true
   },
   "7238": {
@@ -7905,8 +7925,8 @@
     "success": true
   },
   "7263": {
-    "validade": "11/01/2027",
-    "lote": "350121126",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "7270": {
@@ -8035,8 +8055,8 @@
     "success": true
   },
   "7354": {
-    "validade": "30/12/2026",
-    "lote": "208",
+    "validade": "01/01/2027",
+    "lote": "126210",
     "success": true
   },
   "7358": {
@@ -8092,6 +8112,11 @@
   "7399": {
     "validade": null,
     "lote": null,
+    "success": true
+  },
+  "7401": {
+    "validade": "31/01/2027",
+    "lote": "0212",
     "success": true
   },
   "7418": {
@@ -8169,9 +8194,14 @@
     "lote": "5811",
     "success": true
   },
+  "7536": {
+    "validade": "10/03/2027",
+    "lote": "1226",
+    "success": true
+  },
   "7538": {
-    "validade": "08/11/2027",
-    "lote": "318",
+    "validade": "01/11/2027",
+    "lote": "311",
     "success": true
   },
   "7544": {
@@ -8255,8 +8285,8 @@
     "success": true
   },
   "7590": {
-    "validade": "11/09/2027",
-    "lote": "25426",
+    "validade": "16/10/2027",
+    "lote": "28926",
     "success": true
   },
   "7593": {
@@ -8266,7 +8296,7 @@
   },
   "7597": {
     "validade": "06/10/2027",
-    "lote": "12024",
+    "lote": null,
     "success": true
   },
   "7598": {
@@ -8290,8 +8320,8 @@
     "success": true
   },
   "7617": {
-    "validade": null,
-    "lote": null,
+    "validade": "31/01/2027",
+    "lote": "0212",
     "success": true
   },
   "7619": {
@@ -8300,7 +8330,7 @@
     "success": true
   },
   "7621": {
-    "validade": "16/01/2027",
+    "validade": null,
     "lote": null,
     "success": true
   },
@@ -8360,8 +8390,8 @@
     "success": true
   },
   "7668": {
-    "validade": "12/01/2031",
-    "lote": "2628",
+    "validade": "10/08/2031",
+    "lote": "220226",
     "success": true
   },
   "7669": {
@@ -8416,7 +8446,7 @@
   },
   "7687": {
     "validade": "22/10/2027",
-    "lote": "0001",
+    "lote": "2611",
     "success": true
   },
   "7696": {
@@ -8551,7 +8581,7 @@
   },
   "7736": {
     "validade": "30/04/2027",
-    "lote": "30042026",
+    "lote": "0426",
     "success": true
   },
   "7737": {
@@ -8590,8 +8620,8 @@
     "success": true
   },
   "7746": {
-    "validade": "18/03/2027",
-    "lote": "605",
+    "validade": "30/03/2027",
+    "lote": "111",
     "success": true
   },
   "7748": {
@@ -8695,8 +8725,8 @@
     "success": true
   },
   "7850": {
-    "validade": "30/04/2027",
-    "lote": "cc21526353",
+    "validade": "21/06/2027",
+    "lote": "26126352",
     "success": true
   },
   "7853": {
@@ -8760,13 +8790,13 @@
     "success": true
   },
   "7887": {
-    "validade": null,
-    "lote": null,
+    "validade": "18/11/2027",
+    "lote": "261119",
     "success": true
   },
   "7888": {
-    "validade": "23/02/2027",
-    "lote": "02",
+    "validade": "25/02/2027",
+    "lote": "03",
     "success": true
   },
   "7889": {
@@ -8790,8 +8820,8 @@
     "success": true
   },
   "7897": {
-    "validade": "15/02/2027",
-    "lote": "311t2603",
+    "validade": "21/02/2027",
+    "lote": "311",
     "success": true
   },
   "7898": {
@@ -8801,7 +8831,7 @@
   },
   "7899": {
     "validade": "16/03/2027",
-    "lote": "331T1238",
+    "lote": "331",
     "success": true
   },
   "7900": {
@@ -8841,7 +8871,7 @@
   },
   "7919": {
     "validade": "23/03/2027",
-    "lote": "18",
+    "lote": "23",
     "success": true
   },
   "7921": {
@@ -8890,8 +8920,8 @@
     "success": true
   },
   "7953": {
-    "validade": null,
-    "lote": null,
+    "validade": "27/11/2027",
+    "lote": "271126",
     "success": true
   },
   "7954": {
@@ -8911,7 +8941,7 @@
   },
   "7962": {
     "validade": "12/09/2028",
-    "lote": "52",
+    "lote": "85",
     "success": true
   },
   "7963": {
@@ -8976,7 +9006,7 @@
   },
   "8024": {
     "validade": "04/02/2028",
-    "lote": "017",
+    "lote": "232110",
     "success": true
   },
   "8034": {
@@ -9045,8 +9075,8 @@
     "success": true
   },
   "8140": {
-    "validade": "30/05/2028",
-    "lote": "40",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "8141": {
@@ -9081,7 +9111,7 @@
   },
   "8157": {
     "validade": "08/03/2027",
-    "lote": "1138",
+    "lote": null,
     "success": true
   },
   "8161": {
@@ -9095,8 +9125,8 @@
     "success": true
   },
   "8176": {
-    "validade": "01/10/2027",
-    "lote": "2708",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "8177": {
@@ -9120,8 +9150,8 @@
     "success": true
   },
   "8187": {
-    "validade": "14/05/2027",
-    "lote": "320",
+    "validade": "21/05/2027",
+    "lote": "2311",
     "success": true
   },
   "8188": {
@@ -9221,7 +9251,7 @@
   },
   "8228": {
     "validade": "22/10/2027",
-    "lote": null,
+    "lote": "221026",
     "success": true
   },
   "8232": {
@@ -9395,8 +9425,8 @@
     "success": true
   },
   "8324": {
-    "validade": "18/04/2027",
-    "lote": "3646293",
+    "validade": "03/05/2027",
+    "lote": "3646308",
     "success": true
   },
   "8325": {
@@ -9415,8 +9445,8 @@
     "success": true
   },
   "8332": {
-    "validade": "15/10/2027",
-    "lote": "1510",
+    "validade": "24/09/2027",
+    "lote": "0924",
     "success": true
   },
   "8335": {
@@ -9460,8 +9490,8 @@
     "success": true
   },
   "8354": {
-    "validade": null,
-    "lote": null,
+    "validade": "26/11/2027",
+    "lote": "261127",
     "success": true
   },
   "8359": {
@@ -9541,7 +9571,7 @@
   },
   "8380": {
     "validade": "03/05/2027",
-    "lote": null,
+    "lote": "041126",
     "success": true
   },
   "8381": {
@@ -9611,7 +9641,7 @@
   },
   "8401": {
     "validade": "05/05/2027",
-    "lote": "310",
+    "lote": "061226",
     "success": true
   },
   "8404": {
@@ -9626,7 +9656,7 @@
   },
   "8413": {
     "validade": "29/02/2028",
-    "lote": null,
+    "lote": "10",
     "success": true
   },
   "8415": {
@@ -9655,8 +9685,8 @@
     "success": true
   },
   "8423": {
-    "validade": "15/02/2027",
-    "lote": "261118",
+    "validade": "16/02/2027",
+    "lote": "118",
     "success": true
   },
   "8425": {
@@ -9740,8 +9770,8 @@
     "success": true
   },
   "8484": {
-    "validade": null,
-    "lote": null,
+    "validade": "23/01/2027",
+    "lote": "2411",
     "success": true
   },
   "8485": {
@@ -9861,7 +9891,7 @@
   },
   "8560": {
     "validade": "10/04/2027",
-    "lote": "1010",
+    "lote": "1018",
     "success": true
   },
   "8562": {
@@ -9960,13 +9990,13 @@
     "success": true
   },
   "8600": {
-    "validade": "14/07/2027",
-    "lote": "198226",
+    "validade": "10/08/2027",
+    "lote": null,
     "success": true
   },
   "8603": {
-    "validade": "29/01/2027",
-    "lote": "02926004",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "8604": {
@@ -9987,6 +10017,11 @@
   "8614": {
     "validade": "07/10/2027",
     "lote": "26",
+    "success": true
+  },
+  "8615": {
+    "validade": "17/11/2027",
+    "lote": null,
     "success": true
   },
   "8616": {
@@ -10190,8 +10225,8 @@
     "success": true
   },
   "8703": {
-    "validade": "19/03/2027",
-    "lote": "191126",
+    "validade": "08/03/2027",
+    "lote": "0118",
     "success": true
   },
   "8706": {
@@ -10265,7 +10300,7 @@
     "success": true
   },
   "8752": {
-    "validade": "16/11/2027",
+    "validade": "19/11/2027",
     "lote": null,
     "success": true
   },
@@ -10345,8 +10380,8 @@
     "success": true
   },
   "8790": {
-    "validade": "10/02/2027",
-    "lote": "010",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "8791": {
@@ -10360,13 +10395,13 @@
     "success": true
   },
   "8798": {
-    "validade": "09/03/2027",
-    "lote": "26",
+    "validade": "16/03/2027",
+    "lote": "2611",
     "success": true
   },
   "8800": {
-    "validade": "23/03/2027",
-    "lote": "23",
+    "validade": "30/03/2027",
+    "lote": "30",
     "success": true
   },
   "8801": {
@@ -10425,8 +10460,8 @@
     "success": true
   },
   "8831": {
-    "validade": "22/02/2028",
-    "lote": "157",
+    "validade": "27/02/2028",
+    "lote": "0108",
     "success": true
   },
   "8832": {
@@ -10460,8 +10495,8 @@
     "success": true
   },
   "8845": {
-    "validade": "17/03/2028",
-    "lote": "01609181",
+    "validade": "19/03/2028",
+    "lote": "01609171",
     "success": true
   },
   "8848": {
@@ -10571,7 +10606,7 @@
   },
   "8894": {
     "validade": "06/11/2027",
-    "lote": "10",
+    "lote": "11",
     "success": true
   },
   "8895": {
@@ -10581,7 +10616,7 @@
   },
   "8896": {
     "validade": "09/09/2027",
-    "lote": "252226",
+    "lote": "26",
     "success": true
   },
   "8897": {
@@ -10710,8 +10745,8 @@
     "success": true
   },
   "8943": {
-    "validade": "29/10/2027",
-    "lote": "2910",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "8946": {
@@ -10731,7 +10766,7 @@
   },
   "8952": {
     "validade": "20/09/2027",
-    "lote": null,
+    "lote": "2109",
     "success": true
   },
   "8953": {
@@ -10795,8 +10830,8 @@
     "success": true
   },
   "8967": {
-    "validade": "14/04/2028",
-    "lote": "26694",
+    "validade": "20/05/2028",
+    "lote": "6776",
     "success": true
   },
   "8968": {
@@ -10831,7 +10866,7 @@
   },
   "8983": {
     "validade": "12/09/2027",
-    "lote": "1211",
+    "lote": "2600765",
     "success": true
   },
   "8986": {
@@ -10930,8 +10965,8 @@
     "success": true
   },
   "9029": {
-    "validade": "10/03/2027",
-    "lote": "3006314",
+    "validade": "26/02/2027",
+    "lote": "300626",
     "success": true
   },
   "9030": {
@@ -10981,7 +11016,7 @@
   },
   "9051": {
     "validade": "04/09/2027",
-    "lote": "126247",
+    "lote": "47",
     "success": true
   },
   "9055": {
@@ -10995,8 +11030,8 @@
     "success": true
   },
   "9057": {
-    "validade": "13/03/2028",
-    "lote": "25761219387",
+    "validade": null,
+    "lote": null,
     "success": true
   },
   "9060": {
@@ -11025,8 +11060,8 @@
     "success": true
   },
   "9076": {
-    "validade": null,
-    "lote": null,
+    "validade": "18/04/2027",
+    "lote": "2648",
     "success": true
   },
   "9078": {
@@ -11050,13 +11085,13 @@
     "success": true
   },
   "9082": {
-    "validade": "22/10/2028",
-    "lote": null,
+    "validade": "18/11/2028",
+    "lote": "1126",
     "success": true
   },
   "9083": {
-    "validade": "16/05/2027",
-    "lote": "1126",
+    "validade": "25/05/2027",
+    "lote": null,
     "success": true
   },
   "9086": {
@@ -11265,8 +11300,8 @@
     "success": true
   },
   "9138": {
-    "validade": null,
-    "lote": null,
+    "validade": "16/03/2027",
+    "lote": "1601",
     "success": true
   },
   "9139": {
@@ -11310,8 +11345,8 @@
     "success": true
   },
   "9152": {
-    "validade": "23/02/2027",
-    "lote": "2026",
+    "validade": "24/02/2027",
+    "lote": null,
     "success": true
   },
   "9162": {
@@ -11379,6 +11414,11 @@
     "lote": null,
     "success": true
   },
+  "9180": {
+    "validade": "26/04/2027",
+    "lote": "0312",
+    "success": true
+  },
   "9181": {
     "validade": "11/02/2027",
     "lote": "132319",
@@ -11391,7 +11431,7 @@
   },
   "9235": {
     "validade": "10/10/2027",
-    "lote": null,
+    "lote": "2219",
     "success": true
   },
   "9246": {
@@ -11401,7 +11441,7 @@
   },
   "9255": {
     "validade": "12/10/2027",
-    "lote": "250529",
+    "lote": "2026",
     "success": true
   },
   "9305": {
@@ -11456,7 +11496,7 @@
   },
   "9605": {
     "validade": "09/04/2028",
-    "lote": "26",
+    "lote": "086",
     "success": true
   },
   "9606": {
@@ -11491,7 +11531,7 @@
   },
   "9631": {
     "validade": "30/03/2028",
-    "lote": "2509",
+    "lote": "3003",
     "success": true
   },
   "9632": {
@@ -11571,7 +11611,7 @@
   },
   "9658": {
     "validade": "30/11/2027",
-    "lote": null,
+    "lote": "081026",
     "success": true
   },
   "9659": {
@@ -11645,8 +11685,8 @@
     "success": true
   },
   "9674": {
-    "validade": "23/05/2027",
-    "lote": "2311",
+    "validade": "03/05/2027",
+    "lote": "0311",
     "success": true
   },
   "9676": {
@@ -11700,13 +11740,13 @@
     "success": true
   },
   "9692": {
-    "validade": "15/02/2027",
-    "lote": "4484",
+    "validade": "23/02/2027",
+    "lote": "89",
     "success": true
   },
   "9695": {
-    "validade": "30/12/2028",
-    "lote": "036",
+    "validade": "30/11/2028",
+    "lote": "20",
     "success": true
   },
   "9696": {
@@ -11735,8 +11775,8 @@
     "success": true
   },
   "9724": {
-    "validade": "26/01/2027",
-    "lote": "3006301",
+    "validade": "25/01/2027",
+    "lote": "3006307",
     "success": true
   },
   "9726": {
@@ -11855,8 +11895,8 @@
     "success": true
   },
   "9763": {
-    "validade": null,
-    "lote": null,
+    "validade": "15/09/2027",
+    "lote": "27926",
     "success": true
   },
   "9764": {
@@ -11885,8 +11925,8 @@
     "success": true
   },
   "9770": {
-    "validade": "06/08/2028",
-    "lote": "2084",
+    "validade": "21/05/2028",
+    "lote": "2015",
     "success": true
   },
   "9771": {
@@ -12390,8 +12430,8 @@
     "success": true
   },
   "9913": {
-    "validade": "25/12/2026",
-    "lote": "299",
+    "validade": "10/01/2027",
+    "lote": "315",
     "success": true
   },
   "9914": {
@@ -12465,8 +12505,8 @@
     "success": true
   },
   "9928": {
-    "validade": "14/02/2027",
-    "lote": "2067",
+    "validade": "27/03/2027",
+    "lote": "2809",
     "success": true
   },
   "9929": {
@@ -12521,7 +12561,7 @@
   },
   "9941": {
     "validade": "23/04/2027",
-    "lote": "52",
+    "lote": null,
     "success": true
   },
   "9942": {
@@ -12560,7 +12600,7 @@
     "success": true
   },
   "9950": {
-    "validade": "01/08/2027",
+    "validade": "09/08/2027",
     "lote": null,
     "success": true
   },
@@ -12775,8 +12815,8 @@
     "success": true
   },
   "9999": {
-    "validade": "06/10/2027",
-    "lote": null,
+    "validade": "16/03/2028",
+    "lote": "1126",
     "success": true
   },
   "10000": {
@@ -12875,8 +12915,8 @@
     "success": true
   },
   "10021": {
-    "validade": null,
-    "lote": null,
+    "validade": "15/09/2029",
+    "lote": "258",
     "success": true
   },
   "10023": {
@@ -12910,8 +12950,8 @@
     "success": true
   },
   "10029": {
-    "validade": "24/04/2027",
-    "lote": "26102601",
+    "validade": "16/05/2027",
+    "lote": "17112601",
     "success": true
   },
   "10030": {
@@ -12925,8 +12965,8 @@
     "success": true
   },
   "10032": {
-    "validade": "10/10/2028",
-    "lote": "261010",
+    "validade": "15/10/2028",
+    "lote": "2528",
     "success": true
   },
   "10033": {
@@ -13056,7 +13096,7 @@
   },
   "10065": {
     "validade": "30/06/2027",
-    "lote": null,
+    "lote": "10226",
     "success": true
   },
   "10066": {
@@ -13301,7 +13341,7 @@
   },
   "10130": {
     "validade": "30/03/2028",
-    "lote": null,
+    "lote": "128",
     "success": true
   },
   "10131": {
@@ -13366,7 +13406,7 @@
   },
   "10146": {
     "validade": "31/03/2028",
-    "lote": "1609",
+    "lote": "160926",
     "success": true
   },
   "10147": {
@@ -13385,8 +13425,8 @@
     "success": true
   },
   "10150": {
-    "validade": "18/06/2027",
-    "lote": "290",
+    "validade": "20/05/2027",
+    "lote": "261",
     "success": true
   },
   "10151": {
@@ -13435,8 +13475,8 @@
     "success": true
   },
   "10160": {
-    "validade": "13/06/2027",
-    "lote": null,
+    "validade": "07/07/2027",
+    "lote": "041226",
     "success": true
   },
   "10161": {
@@ -13475,8 +13515,8 @@
     "success": true
   },
   "10169": {
-    "validade": "29/11/2027",
-    "lote": "01",
+    "validade": "21/11/2027",
+    "lote": "290526",
     "success": true
   },
   "10170": {
@@ -13515,8 +13555,18 @@
     "success": true
   },
   "10177": {
-    "validade": null,
-    "lote": null,
+    "validade": "24/10/2027",
+    "lote": "50141",
+    "success": true
+  },
+  "10178": {
+    "validade": "13/03/2029",
+    "lote": "86",
+    "success": true
+  },
+  "10180": {
+    "validade": "14/05/2027",
+    "lote": "1411",
     "success": true
   },
   "10181": {
@@ -13570,7 +13620,7 @@
     "success": true
   },
   "10192": {
-    "validade": "27/02/2027",
+    "validade": "20/02/2027",
     "lote": "02",
     "success": true
   },
@@ -13612,6 +13662,46 @@
   "10201": {
     "validade": "25/09/2027",
     "lote": "250926",
+    "success": true
+  },
+  "10202": {
+    "validade": "26/11/2027",
+    "lote": null,
+    "success": true
+  },
+  "10203": {
+    "validade": "30/10/2028",
+    "lote": "01",
+    "success": true
+  },
+  "10204": {
+    "validade": "07/10/2028",
+    "lote": "01",
+    "success": true
+  },
+  "10205": {
+    "validade": "29/10/2028",
+    "lote": "01",
+    "success": true
+  },
+  "10206": {
+    "validade": "26/08/2028",
+    "lote": "01",
+    "success": true
+  },
+  "10207": {
+    "validade": "17/11/2028",
+    "lote": "01",
+    "success": true
+  },
+  "10208": {
+    "validade": "22/10/2028",
+    "lote": "01",
+    "success": true
+  },
+  "10209": {
+    "validade": "02/05/2027",
+    "lote": "26",
     "success": true
   },
   "10210": {
@@ -13704,9 +13794,149 @@
     "lote": null,
     "success": true
   },
+  "10229": {
+    "validade": "06/08/2027",
+    "lote": "164",
+    "success": true
+  },
+  "10236": {
+    "validade": "18/11/2027",
+    "lote": "1323",
+    "success": true
+  },
+  "10239": {
+    "validade": "24/09/2027",
+    "lote": "401",
+    "success": true
+  },
+  "10240": {
+    "validade": "10/11/2027",
+    "lote": "201",
+    "success": true
+  },
+  "10241": {
+    "validade": "30/09/2027",
+    "lote": "801",
+    "success": true
+  },
+  "10242": {
+    "validade": "03/08/2027",
+    "lote": "101",
+    "success": true
+  },
+  "10243": {
+    "validade": "28/07/2027",
+    "lote": null,
+    "success": true
+  },
   "10244": {
     "validade": "14/04/2027",
     "lote": null,
+    "success": true
+  },
+  "10246": {
+    "validade": "16/11/2027",
+    "lote": "1611",
+    "success": true
+  },
+  "10248": {
+    "validade": "09/10/2027",
+    "lote": "091026",
+    "success": true
+  },
+  "10249": {
+    "validade": "14/10/2028",
+    "lote": null,
+    "success": true
+  },
+  "10250": {
+    "validade": "17/09/2028",
+    "lote": null,
+    "success": true
+  },
+  "10255": {
+    "validade": "11/03/2027",
+    "lote": "02",
+    "success": true
+  },
+  "10256": {
+    "validade": "25/02/2027",
+    "lote": "337",
+    "success": true
+  },
+  "10257": {
+    "validade": "18/02/2027",
+    "lote": "327",
+    "success": true
+  },
+  "10258": {
+    "validade": "06/02/2027",
+    "lote": "329",
+    "success": true
+  },
+  "10259": {
+    "validade": "30/01/2027",
+    "lote": "323",
+    "success": true
+  },
+  "10260": {
+    "validade": "18/02/2027",
+    "lote": "316",
+    "success": true
+  },
+  "10261": {
+    "validade": "14/02/2027",
+    "lote": "316",
+    "success": true
+  },
+  "10264": {
+    "validade": "18/08/2027",
+    "lote": "7631",
+    "success": true
+  },
+  "10265": {
+    "validade": "10/07/2027",
+    "lote": "316",
+    "success": true
+  },
+  "10266": {
+    "validade": "11/08/2027",
+    "lote": "318",
+    "success": true
+  },
+  "10267": {
+    "validade": "31/05/2027",
+    "lote": "276",
+    "success": true
+  },
+  "10268": {
+    "validade": "20/12/2026",
+    "lote": "2307",
+    "success": true
+  },
+  "10269": {
+    "validade": "19/12/2026",
+    "lote": "2207",
+    "success": true
+  },
+  "10270": {
+    "validade": "30/10/2027",
+    "lote": "01",
+    "success": true
+  },
+  "10271": {
+    "validade": "12/11/2027",
+    "lote": null,
+    "success": true
+  },
+  "10274": {
+    "validade": "13/10/2027",
+    "lote": null,
+    "success": true
+  },
+  "10276": {
+    "validade": "01/02/2028",
+    "lote": "030826",
     "success": true
   }
 }
