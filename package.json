@@ -4,8 +4,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/generate-index.js && next dev",
+    "build": "node scripts/generate-index.js && next build",
     "start": "next start",
     "lint": "next lint"
   },
@@ -30,5 +30,10 @@
   },
   "engines": {
     "node": "22.x"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
   }
 }
