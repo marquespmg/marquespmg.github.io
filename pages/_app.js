@@ -1,18 +1,18 @@
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Script from 'next/script';
-import dynamic from 'next/dynamic';  // 👈 NOVO
+import dynamic from 'next/dynamic';
 import Markito from '../pages/Markito';
 import '../styles/globals.css';
 
 // ========== CARREGAMENTO LAZY DOS OVERLAYS (NÃO BLOQUEIAM A PÁGINA) ==========
 const SeasonalOverlay = dynamic(
-  () => import('@/components/SeasonalOverlay/SeasonalOverlay'),
+  () => import('../components/SeasonalOverlay/SeasonalOverlay'),
   { ssr: false }
 );
 
 const AvaliacaoAppOverlay = dynamic(
-  () => import('@/components/AvaliacaoAppOverlay/AvaliacaoAppOverlay'),
+  () => import('../components/AvaliacaoAppOverlay/AvaliacaoAppOverlay'),
   { ssr: false }
 );
 // ========== FIM ==========
