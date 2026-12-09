@@ -8192,7 +8192,45 @@ const generateBrand = (product) => {
                     required
                   />
                 </div>
-
+{/* LINK ESQUECI MINHA SENHA - SÓ NO LOGIN */}
+{authType === 'login' && (
+  <div style={{ textAlign: 'right', marginBottom: '15px' }}>
+    <button
+      type="button"
+      onClick={async () => {
+        if (!email) {
+          setAuthError('Digite seu e-mail para receber o link de recuperação.');
+          return;
+        }
+        setLoading(true);
+        setAuthError('');
+        try {
+          const { error } = await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: 'https://www.marquesvendaspmg.shop/redefinir-senha',
+          });
+          if (error) throw error;
+          alert('📧 Enviamos um link de recuperação para o seu e-mail. Verifique a caixa de entrada e o spam.');
+        } catch (err) {
+          setAuthError('Erro ao enviar e-mail: ' + err.message);
+        } finally {
+          setLoading(false);
+        }
+      }}
+      style={{
+        background: 'none',
+        border: 'none',
+        color: '#e53935',
+        fontSize: '13px',
+        fontWeight: '600',
+        cursor: 'pointer',
+        textDecoration: 'underline',
+        padding: 0,
+      }}
+    >
+      Esqueci minha senha
+    </button>
+  </div>
+)}
                 <button
                   type="submit"
                   disabled={loading}
