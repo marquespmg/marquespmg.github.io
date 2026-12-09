@@ -8206,7 +8206,7 @@ const generateBrand = (product) => {
         setAuthError('');
         try {
           const { error } = await supabase.auth.resetPasswordForEmail(email, {
-            redirectTo: 'https://www.marquesvendaspmg.shop/redefinir-senha',
+            redirectTo: 'https://www.marquesvendaspmg.shop/api/auth/confirm',
           });
           if (error) throw error;
           alert('📧 Enviamos um link de recuperação para o seu e-mail. Verifique a caixa de entrada e o spam.');
