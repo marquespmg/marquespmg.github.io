@@ -7,6 +7,9 @@ import React, { useState, useEffect } from 'react';
 const HORA_CORTE = 11;
 const LS_KEY = 'pmg_cep_salvo';
 
+// 🚨 LIGA/DESLIGA OS AVISOS DE ALTA TEMPORADA
+const MODO_ALTA_TEMPORADA = true;
+
 const DIAS_SEMANA = {
   0: 'domingo',
   1: 'segunda-feira',
@@ -73,7 +76,6 @@ export default function VerificadorCEP() {
   const [focado, setFocado] = useState(false);
   const [jaCarregou, setJaCarregou] = useState(false);
 
-  // Carrega o JSON de CEPs da PMG (com cache-busting pra evitar versão antiga)
   useEffect(() => {
     fetch(`/ceps_pmg.json?v=${Date.now()}`)
       .then((r) => (r.ok ? r.json() : {}))
@@ -81,7 +83,6 @@ export default function VerificadorCEP() {
       .catch(() => setCepsPMG({}));
   }, []);
 
-  // Ao montar, verifica se tem CEP salvo e refaz a busca
   useEffect(() => {
     if (!cepsPMG || jaCarregou) return;
 
@@ -133,17 +134,14 @@ export default function VerificadorCEP() {
       const cidadeNorm = normalizar(cidade);
       const cepLimpo8 = cepLimpo;
 
-      // ✅ Coleta TODAS as chaves candidatas
       const chavesCandidatas = [];
 
-      // 1. Tenta pelo nome da chave (ex: "ATIBAIA" === "ATIBAIA")
       for (const k of Object.keys(cidadesDoUF)) {
         if (normalizar(k) === cidadeNorm) {
           chavesCandidatas.push(k);
         }
       }
 
-      // 2. Se não achou, procura pelo campo "cidade" (ex: "ZONA LESTE 4" -> "São Paulo")
       if (chavesCandidatas.length === 0) {
         for (const k of Object.keys(cidadesDoUF)) {
           const d = cidadesDoUF[k];
@@ -153,7 +151,6 @@ export default function VerificadorCEP() {
         }
       }
 
-      // ✅ Entre as candidatas, escolhe a que a FAIXA contém o CEP
       let chaveEncontrada = null;
       let dadosCidade = null;
 
@@ -170,13 +167,11 @@ export default function VerificadorCEP() {
         }
       }
 
-      // Se nenhuma faixa bateu (mas tem candidata), usa a primeira
       if (!chaveEncontrada && chavesCandidatas.length > 0) {
         chaveEncontrada = chavesCandidatas[0];
         dadosCidade = cidadesDoUF[chaveEncontrada];
       }
 
-      // Salva no localStorage independente do resultado
       try {
         localStorage.setItem(LS_KEY, cepLimpo);
       } catch (e) {
@@ -189,7 +184,6 @@ export default function VerificadorCEP() {
         return;
       }
 
-      // Validação final
       const cepiLimpo = (dadosCidade.cepi || '').replace(/\D/g, '');
       const cepfLimpo = (dadosCidade.cepf || '').replace(/\D/g, '');
       const dentroDaFaixa =
@@ -225,6 +219,41 @@ export default function VerificadorCEP() {
     } catch (e) {
       console.error('Erro ao limpar localStorage:', e);
     }
+  };
+
+  // ============================================
+  // BANNER DE ALTA TEMPORADA (reutilizável)
+  // ============================================
+  const BannerAltaTemporada = () => {
+    if (!MODO_ALTA_TEMPORADA) return null;
+    return (
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'flex-start',
+          gap: '8px',
+          padding: '8px 10px',
+          marginBottom: '8px',
+          backgroundColor: '#FFF3E0',
+          border: '1px solid #FFB74D',
+          borderLeft: '4px solid #E65100',
+          borderRadius: '8px',
+          fontSize: '12px',
+          color: '#8B4513',
+          lineHeight: 1.4,
+        }}
+      >
+        <span style={{ fontSize: '16px', lineHeight: 1 }}>🚨</span>
+        <div>
+          <div style={{ fontWeight: '700', color: '#E65100', marginBottom: '2px' }}>
+            Devido ao alto volume, antecipe seu pedido!
+          </div>
+          <div>
+            As vagas de entrega estão esgotando rápido. Não deixe para a última hora.
+          </div>
+        </div>
+      </div>
+    );
   };
 
   // ============================================
@@ -416,6 +445,8 @@ export default function VerificadorCEP() {
 
       {(estado === 'inicial' || estado === 'buscando' || estado === 'invalido') && (
         <>
+          <BannerAltaTemporada />
+
           <div style={styles.linhaInput}>
             <div style={styles.inputWrap}>
               <span style={styles.iconeInput}>📍</span>
@@ -483,6 +514,47 @@ export default function VerificadorCEP() {
             <div>Não conseguimos calcular a próxima entrega. Fale conosco no WhatsApp.</div>
           )}
 
+          {/* 🆕 Lembrete de dezembro/alta temporada (sempre aparece) */}
+          {MODO_ALTA_TEMPORADA && (
+            <div
+              style={{
+                marginTop: '8px',
+                padding: '7px 9px',
+                backgroundColor: '#FFF3E0',
+                border: '1px solid #FFB74D',
+                borderLeft: '3px solid #E65100',
+                borderRadius: '6px',
+                fontSize: '11px',
+                color: '#8B4513',
+                lineHeight: 1.4,
+              }}
+            >
+              <span style={{ fontWeight: '700', color: '#E65100' }}>
+                🎄 Atenção: estamos em dezembro!
+              </span>{' '}
+              Devido ao alto volume, as vagas de entrega se esgotam rápido.
+              Antecipe seu pedido e não deixe para a última hora.
+            </div>
+          )}
+
+          {/* 🚨 Reforço extra quando o pedido é HOJE */}
+          {MODO_ALTA_TEMPORADA && resultado.pedidoEhHoje && (
+            <div
+              style={{
+                marginTop: '6px',
+                padding: '6px 8px',
+                backgroundColor: '#FFEBEE',
+                borderLeft: '3px solid #C62828',
+                borderRadius: '4px',
+                fontSize: '11px',
+                color: '#C62828',
+                fontWeight: '600',
+              }}
+            >
+              ⏰ Vagas de hoje estão acabando! Finalize agora para garantir.
+            </div>
+          )}
+
           <button onClick={resetar} style={styles.botaoAlterar}>
             Alterar CEP
           </button>
@@ -509,6 +581,30 @@ export default function VerificadorCEP() {
             </a>
             .
           </div>
+
+          {/* 🆕 Lembrete de dezembro também no "não encontrado" */}
+          {MODO_ALTA_TEMPORADA && (
+            <div
+              style={{
+                marginTop: '8px',
+                padding: '7px 9px',
+                backgroundColor: '#FFF3E0',
+                border: '1px solid #FFB74D',
+                borderLeft: '3px solid #E65100',
+                borderRadius: '6px',
+                fontSize: '11px',
+                color: '#8B4513',
+                lineHeight: 1.4,
+              }}
+            >
+              <span style={{ fontWeight: '700', color: '#E65100' }}>
+                🎄 Atenção: estamos em dezembro!
+              </span>{' '}
+              Devido ao alto volume, antecipe seu pedido e confirme o local pelo
+              WhatsApp o quanto antes.
+            </div>
+          )}
+
           <button onClick={resetar} style={styles.botaoAlterar}>
             Alterar CEP
           </button>
