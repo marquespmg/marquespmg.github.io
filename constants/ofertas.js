@@ -1,15 +1,15 @@
 // constants/ofertas.js
 export const featuredProducts = [
-  { id: 3242, name: 'POLPA DE ABACAXI COM HORTELÃ CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 71.51, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-abacaxi-com-hortela-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772255' },
-  { id: 3243, name: 'POLPA DE ABACAXI CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 68.38, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-abacaxi-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772019' },
-  { id: 3244, name: 'POLPA DE ACEROLA CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 71.51, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-acerola-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772026' },
-  { id: 3245, name: 'POLPA DE MANGA CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 60.61, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-manga-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772071' },
-  { id: 3246, name: 'POLPA DE MARACUJÁ CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 119.87, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-maracuja-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772095' },
-  { id: 3247, name: 'POLPA DE MORANGO CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Ofertas', price: 119.87, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-morango-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772101' },
-  { id: 3231, name: 'EMMENTAL FATIADO PROCESSADO 184 FATIAS SCHREIBER 2,27 KILO', category: 'Ofertas', price: 107.11, image: 'https://www.marquesvendaspmg.shop/images/emmental-fatiado-processado-184-fatias-schreiber-227-kg-cx-8-pct.webp', gtin: '7898258813069' },
-  { id: 3249, name: 'PROVOLONE FATIADO PROCESSADO 184 FATIAS SCHREIBER 2,27 KILO', category: 'Ofertas', price: 111.41, image: 'https://www.marquesvendaspmg.shop/images/provolone-fatiado-processado-184-fatias-schreiber-227-kg-cx-8-pct.webp', gtin: '7898258813076' },
-  { id: 3230, name: 'DOCE DE LEITE FORNEÁVEL CAMPONESA 4,6 KILO', category: 'Ofertas', price: 98.28, image: 'https://www.marquesvendaspmg.shop/images/doce-de-leite-forneavel-camponesa-46-kg-cx-4-bd.webp', gtin: '7896259426363' },
-  { id: 3232, name: 'LEITE CONDENSADO INTEGRAL CAMPONESA 5 KILO', category: 'Ofertas', price: 79.37, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-integral-camponesa-5-kg-cx-2-bag.webp', gtin: '7896259417408' },
+  { id: 2368, name: 'ACÉM BOVINO CONGELADO EM CUBOS ALFAMA 2 KILO', category: 'Ofertas', price: 85.99, image: 'https://www.marquesvendaspmg.shop/images/acem-bovino-congelado-em-cubos-alfama-2-kg-cx-3-pct.webp', gtin: '7898978666075' },
+  { id: 2754, name: 'ALCATRA BOVINA CONGELADA EM BIFE ALFAMA 2 KILO', category: 'Ofertas', price: 124.55, image: 'https://www.marquesvendaspmg.shop/images/alcatra-bovina-congelada-em-bife-alfama-2-kg-cx-3-pct.webp', gtin: '7898978666006' },
+  { id: 533, name: 'CARNE SECA BOVINA CONGELADA DESFIADA ALFAMA 1 KILO', category: 'Ofertas', price: 68.55, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-congelada-desfiada-alfama-1-kg-pmg-atacadista.jpg', gtin: '7898952379731' },
+  { id: 3102, name: 'COSTELA BOVINA CONGELADA DESFIADA ALFAMA 1 KILO', category: 'Ofertas', price: 69.35, image: 'https://www.marquesvendaspmg.shop/images/costela-bovina-congelada-desfiada-alfama-1-kg-cx-6-pct.webp', gtin: '7898786880137' },
+  { id: 556, name: 'CUPIM BOVINO CONGELADO DESFIADO ALFAMA 1 KILO', category: 'Ofertas', price: 69.35, image: 'https://www.marquesvendaspmg.shop/images/cupim-bovino-congelado-desfiado-alfama-1-kg-pmg-atacadista.jpg', gtin: '7898673791232' },
+  { id: 507, name: 'PEITO DE FRANGO CONGELADO COZIDO DESFIADO ALFAMA 1 KILO (CX 6 PCT)', category: 'Ofertas', price: 197.20, image: 'https://www.marquesvendaspmg.shop/images/peito-de-frango-congelado-cozido-desfiado-alfama-1-kilo-cx-6-pct-pmg-atacadista.jpg', gtin: '7898952379755' },
+  { id: 1052, name: 'PERNIL SUÍNO CONGELADO DESFIADO ALFAMA 1 KILO PCT', category: 'Ofertas', price: 37.55, image: 'https://www.marquesvendaspmg.shop/images/pernil-suino-congelado-desfiado-alfama-1-kilo-pct-pmg-atacadista.jpg', gtin: '7898673791508' },
+  { id: 2922, name: 'PEITO DE FRANGO CONGELADO EM BIFES ALFAMA 2 KILO (CX 3 PCT)', category: 'Ofertas', price: 112.99, image: 'https://www.marquesvendaspmg.shop/images/peito-de-frango-congelado-em-bifes-alfama-2-kg-cx-3-pct.webp', gtin: '7898978666150' },
+  { id: 2877, name: 'PATINHO BOVINO CONGELADO EM TIRAS ALFAMA 2 KILO', category: 'Ofertas', price: 101.55, image: 'https://www.marquesvendaspmg.shop/images/patinho-bovino-congelado-em-tiras-alfama-2-kg-cx-3-pct.webp', gtin: '7898978666303' },
+  { id: 3155, name: 'PATINHO BOVINO CONGELADO EM CUBOS ALFAMA 2 KILO', category: 'Ofertas', price: 101.55, image: 'https://www.marquesvendaspmg.shop/images/patinho-bovino-congelado-em-cubos-alfama-2-kg-cx-3-pct.webp', gtin: '7898978666068' },
 ];
 
 // Array com os IDs em oferta (fácil de verificar)
