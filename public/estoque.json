@@ -1,90 +1,90 @@
 {
   "3": {
-    "estoque": "427,000",
+    "estoque": "417,000",
     "success": true
   },
   "4": {
-    "estoque": "6,000",
+    "estoque": "0,000",
     "success": true
   },
   "5": {
-    "estoque": "6.953,000",
+    "estoque": "7.805,000",
     "success": true
   },
   "6": {
-    "estoque": "1.935,000",
+    "estoque": "1.872,000",
     "success": true
   },
   "7": {
-    "estoque": "9.018,000",
+    "estoque": "8.898,000",
     "success": true
   },
   "8": {
-    "estoque": "9.006,000",
+    "estoque": "8.830,000",
     "success": true
   },
   "10": {
-    "estoque": "2.651,356",
+    "estoque": "2.617,776",
     "success": true
   },
   "11": {
-    "estoque": "713,000",
+    "estoque": "704,000",
     "success": true
   },
   "12": {
-    "estoque": "509,000",
+    "estoque": "490,000",
     "success": true
   },
   "13": {
-    "estoque": "773,000",
+    "estoque": "770,000",
     "success": true
   },
   "14": {
-    "estoque": "246,000",
+    "estoque": "240,000",
     "success": true
   },
   "16": {
-    "estoque": "148,000",
+    "estoque": "193,000",
     "success": true
   },
   "18": {
-    "estoque": "3.548,000",
+    "estoque": "3.499,000",
     "success": true
   },
   "19": {
-    "estoque": "653,000",
+    "estoque": "644,000",
     "success": true
   },
   "20": {
-    "estoque": "2.960,000",
+    "estoque": "2.901,000",
     "success": true
   },
   "21": {
-    "estoque": "2.573,000",
+    "estoque": "2.514,000",
     "success": true
   },
   "22": {
-    "estoque": "3.326,000",
+    "estoque": "4.371,000",
     "success": true
   },
   "23": {
-    "estoque": "243,000",
+    "estoque": "239,000",
     "success": true
   },
   "24": {
-    "estoque": "636,000",
+    "estoque": "623,000",
     "success": true
   },
   "25": {
-    "estoque": "430,000",
+    "estoque": "412,000",
     "success": true
   },
   "27": {
-    "estoque": "17.491,000",
+    "estoque": "17.263,000",
     "success": true
   },
   "33": {
-    "estoque": "40,000",
+    "estoque": "46,000",
     "success": true
   },
   "34": {
@@ -92,7 +92,7 @@
     "success": true
   },
   "35": {
-    "estoque": "268,000",
+    "estoque": "222,000",
     "success": true
   },
   "36": {
@@ -104,35 +104,35 @@
     "success": true
   },
   "38": {
-    "estoque": "7.737,000",
+    "estoque": "7.640,000",
     "success": true
   },
   "41": {
-    "estoque": "60,000",
+    "estoque": "59,000",
     "success": true
   },
   "42": {
-    "estoque": "169,000",
+    "estoque": "208,000",
     "success": true
   },
   "43": {
-    "estoque": "2.412,000",
+    "estoque": "2.382,000",
     "success": true
   },
   "48": {
-    "estoque": "1.005,000",
+    "estoque": "890,000",
     "success": true
   },
   "51": {
-    "estoque": "12,000",
+    "estoque": "355,000",
     "success": true
   },
   "53": {
-    "estoque": "1.128,274",
+    "estoque": "1.076,314",
     "success": true
   },
   "61": {
-    "estoque": "1.278,161",
+    "estoque": "1.264,721",
     "success": true
   },
   "62": {
@@ -140,83 +140,83 @@
     "success": true
   },
   "66": {
-    "estoque": "132,000",
+    "estoque": "121,000",
     "success": true
   },
   "67": {
-    "estoque": "813,485",
+    "estoque": "806,485",
     "success": true
   },
   "68": {
-    "estoque": "130,000",
+    "estoque": "125,000",
     "success": true
   },
   "69": {
-    "estoque": "174,600",
+    "estoque": "166,700",
     "success": true
   },
   "77": {
-    "estoque": "824,000",
+    "estoque": "1.021,000",
     "success": true
   },
   "82": {
-    "estoque": "121,691",
+    "estoque": "121,431",
     "success": true
   },
   "83": {
-    "estoque": "4.067,000",
+    "estoque": "3.732,000",
     "success": true
   },
   "89": {
-    "estoque": "3.776,000",
+    "estoque": "3.745,000",
     "success": true
   },
   "92": {
-    "estoque": "4.693,400",
+    "estoque": "4.446,260",
     "success": true
   },
   "95": {
-    "estoque": "4.583,500",
+    "estoque": "4.515,730",
     "success": true
   },
   "96": {
-    "estoque": "8.217,060",
+    "estoque": "8.083,430",
     "success": true
   },
   "97": {
-    "estoque": "9.663,970",
+    "estoque": "9.494,310",
     "success": true
   },
   "101": {
-    "estoque": "18.911,922",
+    "estoque": "22.765,712",
     "success": true
   },
   "103": {
-    "estoque": "4.922,470",
+    "estoque": "27.775,680",
     "success": true
   },
   "105": {
-    "estoque": "8.762,290",
+    "estoque": "8.432,290",
     "success": true
   },
   "106": {
-    "estoque": "6.538,540",
+    "estoque": "5.908,280",
     "success": true
   },
   "110": {
-    "estoque": "12.323,650",
+    "estoque": "11.387,770",
     "success": true
   },
   "112": {
-    "estoque": "12.242,450",
+    "estoque": "12.147,410",
     "success": true
   },
   "113": {
-    "estoque": "7.010,496",
+    "estoque": "6.842,936",
     "success": true
   },
   "117": {
-    "estoque": "277,265",
+    "estoque": "259,345",
     "success": true
   },
   "126": {
@@ -224,19 +224,19 @@
     "success": true
   },
   "127": {
-    "estoque": "2.270,710",
+    "estoque": "2.235,720",
     "success": true
   },
   "130": {
-    "estoque": "13,000",
+    "estoque": "3,000",
     "success": true
   },
   "133": {
-    "estoque": "350,784",
+    "estoque": "237,824",
     "success": true
   },
   "138": {
-    "estoque": "1.812,220",
+    "estoque": "1.792,280",
     "success": true
   },
   "140": {
@@ -244,11 +244,11 @@
     "success": true
   },
   "141": {
-    "estoque": "10.408,914",
+    "estoque": "19.100,324",
     "success": true
   },
   "142": {
-    "estoque": "1.722,000",
+    "estoque": "1.664,000",
     "success": true
   },
   "143": {
@@ -256,7 +256,7 @@
     "success": true
   },
   "144": {
-    "estoque": "1.731,000",
+    "estoque": "1.650,000",
     "success": true
   },
   "145": {
@@ -276,31 +276,31 @@
     "success": true
   },
   "161": {
-    "estoque": "1.940,360",
+    "estoque": "1.899,030",
     "success": true
   },
   "163": {
-    "estoque": "596,930",
+    "estoque": "591,070",
     "success": true
   },
   "164": {
-    "estoque": "948,000",
+    "estoque": "924,000",
     "success": true
   },
   "165": {
-    "estoque": "2.015,000",
+    "estoque": "1.929,000",
     "success": true
   },
   "166": {
-    "estoque": "337,000",
+    "estoque": "329,000",
     "success": true
   },
   "167": {
-    "estoque": "21.299,000",
+    "estoque": "20.750,000",
     "success": true
   },
   "168": {
-    "estoque": "487,000",
+    "estoque": "478,000",
     "success": true
   },
   "169": {
@@ -308,11 +308,11 @@
     "success": true
   },
   "172": {
-    "estoque": "2.953,000",
+    "estoque": "2.698,000",
     "success": true
   },
   "173": {
-    "estoque": "4.295,000",
+    "estoque": "4.210,000",
     "success": true
   },
   "174": {
@@ -320,39 +320,39 @@
     "success": true
   },
   "175": {
-    "estoque": "1.058,000",
+    "estoque": "1.009,000",
     "success": true
   },
   "179": {
-    "estoque": "1.822,000",
+    "estoque": "1.798,000",
     "success": true
   },
   "183": {
-    "estoque": "2.184,000",
+    "estoque": "2.055,000",
     "success": true
   },
   "184": {
-    "estoque": "120,000",
+    "estoque": "112,000",
     "success": true
   },
   "186": {
-    "estoque": "114,000",
+    "estoque": "106,000",
     "success": true
   },
   "191": {
-    "estoque": "404,000",
+    "estoque": "401,000",
     "success": true
   },
   "193": {
-    "estoque": "71,000",
+    "estoque": "242,000",
     "success": true
   },
   "194": {
-    "estoque": "27,000",
+    "estoque": "25,000",
     "success": true
   },
   "196": {
-    "estoque": "1.601,020",
+    "estoque": "1.596,920",
     "success": true
   },
   "201": {
@@ -360,15 +360,15 @@
     "success": true
   },
   "204": {
-    "estoque": "1.696,026",
+    "estoque": "1.586,356",
     "success": true
   },
   "207": {
-    "estoque": "564,060",
+    "estoque": "547,400",
     "success": true
   },
   "208": {
-    "estoque": "6.025,238",
+    "estoque": "5.846,518",
     "success": true
   },
   "218": {
@@ -376,7 +376,7 @@
     "success": true
   },
   "221": {
-    "estoque": "556,000",
+    "estoque": "537,000",
     "success": true
   },
   "222": {
@@ -388,7 +388,7 @@
     "success": true
   },
   "225": {
-    "estoque": "222,000",
+    "estoque": "214,000",
     "success": true
   },
   "229": {
@@ -400,7 +400,7 @@
     "success": true
   },
   "231": {
-    "estoque": "901,000",
+    "estoque": "886,000",
     "success": true
   },
   "232": {
@@ -408,27 +408,27 @@
     "success": true
   },
   "235": {
-    "estoque": "1.048,000",
+    "estoque": "1.028,000",
     "success": true
   },
   "239": {
-    "estoque": "2.813,000",
+    "estoque": "2.767,000",
     "success": true
   },
   "241": {
-    "estoque": "311,947",
+    "estoque": "221,977",
     "success": true
   },
   "242": {
-    "estoque": "131,000",
+    "estoque": "123,000",
     "success": true
   },
   "244": {
-    "estoque": "156,000",
+    "estoque": "154,000",
     "success": true
   },
   "245": {
-    "estoque": "1.239,000",
+    "estoque": "1.214,000",
     "success": true
   },
   "247": {
@@ -436,19 +436,19 @@
     "success": true
   },
   "249": {
-    "estoque": "523,000",
+    "estoque": "519,000",
     "success": true
   },
   "250": {
-    "estoque": "863,859",
+    "estoque": "847,119",
     "success": true
   },
   "251": {
-    "estoque": "1.739,870",
+    "estoque": "1.546,710",
     "success": true
   },
   "254": {
-    "estoque": "6.300,000",
+    "estoque": "6.214,000",
     "success": true
   },
   "256": {
@@ -464,11 +464,11 @@
     "success": true
   },
   "262": {
-    "estoque": "125,000",
+    "estoque": "127,000",
     "success": true
   },
   "263": {
-    "estoque": "680,000",
+    "estoque": "309,000",
     "success": true
   },
   "268": {
@@ -476,7 +476,7 @@
     "success": true
   },
   "269": {
-    "estoque": "102,000",
+    "estoque": "100,000",
     "success": true
   },
   "270": {
@@ -484,7 +484,7 @@
     "success": true
   },
   "271": {
-    "estoque": "855,000",
+    "estoque": "843,000",
     "success": true
   },
   "274": {
@@ -492,83 +492,83 @@
     "success": true
   },
   "276": {
-    "estoque": "0,000",
+    "estoque": "180,000",
     "success": true
   },
   "277": {
-    "estoque": "36,000",
+    "estoque": "455,000",
     "success": true
   },
   "278": {
-    "estoque": "80,000",
+    "estoque": "115,000",
     "success": true
   },
   "280": {
-    "estoque": "2.128,000",
+    "estoque": "2.095,000",
     "success": true
   },
   "307": {
-    "estoque": "364,000",
+    "estoque": "345,000",
     "success": true
   },
   "309": {
-    "estoque": "280,000",
+    "estoque": "230,000",
     "success": true
   },
   "310": {
-    "estoque": "1.521,000",
+    "estoque": "1.261,000",
     "success": true
   },
   "311": {
-    "estoque": "124,000",
+    "estoque": "98,000",
     "success": true
   },
   "313": {
-    "estoque": "31,000",
+    "estoque": "28,000",
     "success": true
   },
   "316": {
-    "estoque": "405,000",
+    "estoque": "402,000",
     "success": true
   },
   "318": {
-    "estoque": "4.281,000",
+    "estoque": "4.162,000",
     "success": true
   },
   "319": {
-    "estoque": "2.529,000",
+    "estoque": "2.454,000",
     "success": true
   },
   "322": {
-    "estoque": "1.273,000",
+    "estoque": "1.270,000",
     "success": true
   },
   "326": {
-    "estoque": "757,000",
+    "estoque": "738,000",
     "success": true
   },
   "333": {
-    "estoque": "4.644,000",
+    "estoque": "4.424,000",
     "success": true
   },
   "334": {
-    "estoque": "124,000",
+    "estoque": "99,000",
     "success": true
   },
   "338": {
-    "estoque": "1,000",
+    "estoque": "2,000",
     "success": true
   },
   "342": {
-    "estoque": "5.591,000",
+    "estoque": "5.476,000",
     "success": true
   },
   "351": {
-    "estoque": "1.161,000",
+    "estoque": "1.139,000",
     "success": true
   },
   "352": {
-    "estoque": "2.160,000",
+    "estoque": "2.113,000",
     "success": true
   },
   "354": {
@@ -580,11 +580,11 @@
     "success": true
   },
   "358": {
-    "estoque": "758,000",
+    "estoque": "751,000",
     "success": true
   },
   "362": {
-    "estoque": "584,000",
+    "estoque": "587,000",
     "success": true
   },
   "365": {
@@ -592,7 +592,7 @@
     "success": true
   },
   "368": {
-    "estoque": "42,000",
+    "estoque": "1,000",
     "success": true
   },
   "369": {
@@ -608,7 +608,7 @@
     "success": true
   },
   "372": {
-    "estoque": "273,000",
+    "estoque": "271,000",
     "success": true
   },
   "373": {
@@ -620,7 +620,7 @@
     "success": true
   },
   "377": {
-    "estoque": "31,000",
+    "estoque": "39,000",
     "success": true
   },
   "379": {
@@ -632,11 +632,11 @@
     "success": true
   },
   "382": {
-    "estoque": "196,000",
+    "estoque": "195,000",
     "success": true
   },
   "383": {
-    "estoque": "156,000",
+    "estoque": "155,000",
     "success": true
   },
   "384": {
@@ -644,7 +644,7 @@
     "success": true
   },
   "385": {
-    "estoque": "1.767,000",
+    "estoque": "1.703,000",
     "success": true
   },
   "387": {
@@ -656,15 +656,15 @@
     "success": true
   },
   "410": {
-    "estoque": "22.110,000",
+    "estoque": "21.993,000",
     "success": true
   },
   "411": {
-    "estoque": "1.722,000",
+    "estoque": "1.624,000",
     "success": true
   },
   "413": {
-    "estoque": "2.764,000",
+    "estoque": "2.686,000",
     "success": true
   },
   "414": {
@@ -672,19 +672,19 @@
     "success": true
   },
   "416": {
-    "estoque": "69.489,000",
+    "estoque": "69.084,000",
     "success": true
   },
   "417": {
-    "estoque": "2.038,000",
+    "estoque": "2.017,000",
     "success": true
   },
   "419": {
-    "estoque": "278,000",
+    "estoque": "326,000",
     "success": true
   },
   "425": {
-    "estoque": "19.092,000",
+    "estoque": "19.053,000",
     "success": true
   },
   "431": {
@@ -708,15 +708,15 @@
     "success": true
   },
   "438": {
-    "estoque": "2.424,000",
+    "estoque": "2.400,000",
     "success": true
   },
   "440": {
-    "estoque": "151,000",
+    "estoque": "150,000",
     "success": true
   },
   "450": {
-    "estoque": "59,000",
+    "estoque": "58,000",
     "success": true
   },
   "453": {
@@ -724,15 +724,15 @@
     "success": true
   },
   "455": {
-    "estoque": "292,000",
+    "estoque": "288,000",
     "success": true
   },
   "456": {
-    "estoque": "1.713,000",
+    "estoque": "1.640,000",
     "success": true
   },
   "458": {
-    "estoque": "78,000",
+    "estoque": "228,000",
     "success": true
   },
   "459": {
@@ -740,11 +740,11 @@
     "success": true
   },
   "460": {
-    "estoque": "348,000",
+    "estoque": "333,000",
     "success": true
   },
   "461": {
-    "estoque": "24,000",
+    "estoque": "23,000",
     "success": true
   },
   "462": {
@@ -760,35 +760,35 @@
     "success": true
   },
   "473": {
-    "estoque": "291,000",
+    "estoque": "292,000",
     "success": true
   },
   "480": {
-    "estoque": "15,000",
+    "estoque": "0,000",
     "success": true
   },
   "489": {
-    "estoque": "1.553,000",
+    "estoque": "1.528,000",
     "success": true
   },
   "493": {
-    "estoque": "14,000",
+    "estoque": "43,000",
     "success": true
   },
   "496": {
-    "estoque": "2.408,000",
+    "estoque": "2.402,000",
     "success": true
   },
   "497": {
-    "estoque": "720,000",
+    "estoque": "660,000",
     "success": true
   },
   "499": {
-    "estoque": "5.018,000",
+    "estoque": "4.783,000",
     "success": true
   },
   "500": {
-    "estoque": "3.726,000",
+    "estoque": "3.692,000",
     "success": true
   },
   "501": {
@@ -796,15 +796,15 @@
     "success": true
   },
   "505": {
-    "estoque": "126,000",
+    "estoque": "123,000",
     "success": true
   },
   "506": {
-    "estoque": "1.407,000",
+    "estoque": "1.374,000",
     "success": true
   },
   "507": {
-    "estoque": "3.569,000",
+    "estoque": "3.419,000",
     "success": true
   },
   "508": {
@@ -812,11 +812,11 @@
     "success": true
   },
   "515": {
-    "estoque": "487,000",
+    "estoque": "1.975,000",
     "success": true
   },
   "519": {
-    "estoque": "83,846",
+    "estoque": "74,326",
     "success": true
   },
   "523": {
@@ -824,15 +824,15 @@
     "success": true
   },
   "524": {
-    "estoque": "1.394,000",
+    "estoque": "1.332,000",
     "success": true
   },
   "525": {
-    "estoque": "2.654,010",
+    "estoque": "2.603,990",
     "success": true
   },
   "529": {
-    "estoque": "6.121,000",
+    "estoque": "6.244,000",
     "success": true
   },
   "531": {
@@ -840,35 +840,35 @@
     "success": true
   },
   "532": {
-    "estoque": "876,000",
+    "estoque": "863,000",
     "success": true
   },
   "533": {
-    "estoque": "1.271,000",
+    "estoque": "1.224,000",
     "success": true
   },
   "535": {
-    "estoque": "437,000",
+    "estoque": "403,000",
     "success": true
   },
   "538": {
-    "estoque": "70,081",
+    "estoque": "69,661",
     "success": true
   },
   "539": {
-    "estoque": "305,000",
+    "estoque": "279,000",
     "success": true
   },
   "541": {
-    "estoque": "2.263,560",
+    "estoque": "2.233,490",
     "success": true
   },
   "542": {
-    "estoque": "14.563,185",
+    "estoque": "12.408,345",
     "success": true
   },
   "555": {
-    "estoque": "634,000",
+    "estoque": "598,000",
     "success": true
   },
   "564": {
@@ -876,27 +876,27 @@
     "success": true
   },
   "568": {
-    "estoque": "4.105,000",
+    "estoque": "3.940,000",
     "success": true
   },
   "583": {
-    "estoque": "1.556,000",
+    "estoque": "1.424,000",
     "success": true
   },
   "584": {
-    "estoque": "494,000",
+    "estoque": "492,000",
     "success": true
   },
   "586": {
-    "estoque": "501,210",
+    "estoque": "341,730",
     "success": true
   },
   "587": {
-    "estoque": "106,000",
+    "estoque": "103,000",
     "success": true
   },
   "590": {
-    "estoque": "247,000",
+    "estoque": "233,000",
     "success": true
   },
   "591": {
@@ -904,15 +904,15 @@
     "success": true
   },
   "594": {
-    "estoque": "462,000",
+    "estoque": "461,000",
     "success": true
   },
   "595": {
-    "estoque": "1.844,000",
+    "estoque": "1.800,000",
     "success": true
   },
   "597": {
-    "estoque": "1.949,000",
+    "estoque": "1.780,000",
     "success": true
   },
   "639": {
@@ -920,11 +920,11 @@
     "success": true
   },
   "643": {
-    "estoque": "2.215,552",
+    "estoque": "2.077,102",
     "success": true
   },
   "655": {
-    "estoque": "26.722,440",
+    "estoque": "26.034,140",
     "success": true
   },
   "667": {
@@ -936,11 +936,11 @@
     "success": true
   },
   "688": {
-    "estoque": "2.890,000",
+    "estoque": "2.775,000",
     "success": true
   },
   "692": {
-    "estoque": "2.331,000",
+    "estoque": "2.296,000",
     "success": true
   },
   "693": {
@@ -952,15 +952,15 @@
     "success": true
   },
   "701": {
-    "estoque": "366,000",
+    "estoque": "361,000",
     "success": true
   },
   "702": {
-    "estoque": "65,000",
+    "estoque": "59,000",
     "success": true
   },
   "708": {
-    "estoque": "1.096,000",
+    "estoque": "884,000",
     "success": true
   },
   "709": {
@@ -968,7 +968,7 @@
     "success": true
   },
   "715": {
-    "estoque": "784,000",
+    "estoque": "763,000",
     "success": true
   },
   "716": {
@@ -980,39 +980,39 @@
     "success": true
   },
   "725": {
-    "estoque": "403,000",
+    "estoque": "396,000",
     "success": true
   },
   "735": {
-    "estoque": "594,000",
+    "estoque": "578,000",
     "success": true
   },
   "737": {
-    "estoque": "44,000",
+    "estoque": "45,000",
     "success": true
   },
   "738": {
-    "estoque": "1.045,125",
+    "estoque": "934,485",
     "success": true
   },
   "739": {
-    "estoque": "181,374",
+    "estoque": "180,134",
     "success": true
   },
   "741": {
-    "estoque": "145,000",
+    "estoque": "141,000",
     "success": true
   },
   "756": {
-    "estoque": "16,000",
+    "estoque": "64,000",
     "success": true
   },
   "759": {
-    "estoque": "170,000",
+    "estoque": "156,000",
     "success": true
   },
   "786": {
-    "estoque": "3.021,000",
+    "estoque": "2.977,000",
     "success": true
   },
   "795": {
@@ -1020,27 +1020,27 @@
     "success": true
   },
   "796": {
-    "estoque": "172,000",
+    "estoque": "165,000",
     "success": true
   },
   "800": {
-    "estoque": "2.427,715",
+    "estoque": "2.224,455",
     "success": true
   },
   "802": {
-    "estoque": "1.648,000",
+    "estoque": "2.000,000",
     "success": true
   },
   "803": {
-    "estoque": "763,000",
+    "estoque": "1.257,000",
     "success": true
   },
   "804": {
-    "estoque": "1.856,000",
+    "estoque": "3.790,000",
     "success": true
   },
   "805": {
-    "estoque": "195,000",
+    "estoque": "194,000",
     "success": true
   },
   "806": {
@@ -1048,7 +1048,7 @@
     "success": true
   },
   "810": {
-    "estoque": "1.010,000",
+    "estoque": "932,000",
     "success": true
   },
   "829": {
@@ -1056,39 +1056,39 @@
     "success": true
   },
   "835": {
-    "estoque": "329,000",
+    "estoque": "328,000",
     "success": true
   },
   "843": {
-    "estoque": "798,000",
+    "estoque": "773,000",
     "success": true
   },
   "844": {
-    "estoque": "863,950",
+    "estoque": "814,410",
     "success": true
   },
   "846": {
-    "estoque": "36.213,581",
+    "estoque": "35.904,941",
     "success": true
   },
   "850": {
-    "estoque": "892,000",
+    "estoque": "867,000",
     "success": true
   },
   "855": {
-    "estoque": "895,000",
+    "estoque": "851,000",
     "success": true
   },
   "857": {
-    "estoque": "4.861,000",
+    "estoque": "4.792,000",
     "success": true
   },
   "858": {
-    "estoque": "132,138",
+    "estoque": "127,378",
     "success": true
   },
   "859": {
-    "estoque": "37,000",
+    "estoque": "117,000",
     "success": true
   },
   "864": {
@@ -1096,59 +1096,59 @@
     "success": true
   },
   "867": {
-    "estoque": "5.044,262",
+    "estoque": "23.636,262",
     "success": true
   },
   "873": {
-    "estoque": "563,000",
+    "estoque": "531,000",
     "success": true
   },
   "877": {
-    "estoque": "24,000",
+    "estoque": "0,000",
     "success": true
   },
   "879": {
-    "estoque": "1.845,000",
+    "estoque": "1.844,000",
     "success": true
   },
   "881": {
-    "estoque": "183,000",
+    "estoque": "161,000",
     "success": true
   },
   "882": {
-    "estoque": "62,000",
+    "estoque": "120,000",
     "success": true
   },
   "883": {
-    "estoque": "309,000",
+    "estoque": "301,000",
     "success": true
   },
   "884": {
-    "estoque": "295,000",
+    "estoque": "290,000",
     "success": true
   },
   "885": {
-    "estoque": "222,000",
+    "estoque": "221,000",
     "success": true
   },
   "886": {
-    "estoque": "798,000",
+    "estoque": "782,000",
     "success": true
   },
   "887": {
-    "estoque": "53,000",
+    "estoque": "48,000",
     "success": true
   },
   "888": {
-    "estoque": "38,000",
+    "estoque": "34,000",
     "success": true
   },
   "889": {
-    "estoque": "22,000",
+    "estoque": "21,000",
     "success": true
   },
   "890": {
-    "estoque": "78,000",
+    "estoque": "77,000",
     "success": true
   },
   "891": {
@@ -1156,7 +1156,7 @@
     "success": true
   },
   "894": {
-    "estoque": "10.357,000",
+    "estoque": "10.235,000",
     "success": true
   },
   "909": {
@@ -1164,15 +1164,15 @@
     "success": true
   },
   "910": {
-    "estoque": "0,000",
+    "estoque": "10,000",
     "success": true
   },
   "911": {
-    "estoque": "3.863,000",
+    "estoque": "3.821,000",
     "success": true
   },
   "918": {
-    "estoque": "80,000",
+    "estoque": "72,000",
     "success": true
   },
   "920": {
@@ -1180,11 +1180,11 @@
     "success": true
   },
   "923": {
-    "estoque": "92,000",
+    "estoque": "90,000",
     "success": true
   },
   "924": {
-    "estoque": "36,000",
+    "estoque": "35,000",
     "success": true
   },
   "925": {
@@ -1200,47 +1200,47 @@
     "success": true
   },
   "929": {
-    "estoque": "131,000",
+    "estoque": "125,000",
     "success": true
   },
   "932": {
-    "estoque": "35,350",
+    "estoque": "32,090",
     "success": true
   },
   "934": {
-    "estoque": "22,814",
+    "estoque": "12,694",
     "success": true
   },
   "936": {
-    "estoque": "3.414,620",
+    "estoque": "3.385,920",
     "success": true
   },
   "945": {
-    "estoque": "416,190",
+    "estoque": "384,670",
     "success": true
   },
   "947": {
-    "estoque": "723,000",
+    "estoque": "718,000",
     "success": true
   },
   "949": {
-    "estoque": "179,000",
+    "estoque": "161,000",
     "success": true
   },
   "951": {
-    "estoque": "259,000",
+    "estoque": "258,000",
     "success": true
   },
   "953": {
-    "estoque": "187,000",
+    "estoque": "183,000",
     "success": true
   },
   "956": {
-    "estoque": "729,000",
+    "estoque": "726,000",
     "success": true
   },
   "967": {
-    "estoque": "97,000",
+    "estoque": "277,000",
     "success": true
   },
   "977": {
@@ -1260,19 +1260,19 @@
     "success": true
   },
   "987": {
-    "estoque": "94,000",
+    "estoque": "95,000",
     "success": true
   },
   "992": {
-    "estoque": "643,000",
+    "estoque": "609,000",
     "success": true
   },
   "993": {
-    "estoque": "130,000",
+    "estoque": "702,000",
     "success": true
   },
   "994": {
-    "estoque": "191,740",
+    "estoque": "168,540",
     "success": true
   },
   "998": {
@@ -1280,19 +1280,19 @@
     "success": true
   },
   "1000": {
-    "estoque": "145,000",
+    "estoque": "107,000",
     "success": true
   },
   "1002": {
-    "estoque": "961,000",
+    "estoque": "945,000",
     "success": true
   },
   "1004": {
-    "estoque": "19.037,080",
+    "estoque": "37.342,200",
     "success": true
   },
   "1006": {
-    "estoque": "434,000",
+    "estoque": "400,000",
     "success": true
   },
   "1007": {
@@ -1300,7 +1300,7 @@
     "success": true
   },
   "1008": {
-    "estoque": "39,000",
+    "estoque": "136,000",
     "success": true
   },
   "1010": {
@@ -1308,15 +1308,15 @@
     "success": true
   },
   "1011": {
-    "estoque": "84,000",
+    "estoque": "77,000",
     "success": true
   },
   "1012": {
-    "estoque": "211,000",
+    "estoque": "202,000",
     "success": true
   },
   "1013": {
-    "estoque": "84,000",
+    "estoque": "79,000",
     "success": true
   },
   "1016": {
@@ -1324,27 +1324,27 @@
     "success": true
   },
   "1017": {
-    "estoque": "134,000",
+    "estoque": "133,000",
     "success": true
   },
   "1019": {
-    "estoque": "151,000",
+    "estoque": "149,000",
     "success": true
   },
   "1021": {
-    "estoque": "4.169,800",
+    "estoque": "3.836,440",
     "success": true
   },
   "1026": {
-    "estoque": "174,000",
+    "estoque": "156,000",
     "success": true
   },
   "1027": {
-    "estoque": "113,000",
+    "estoque": "112,000",
     "success": true
   },
   "1029": {
-    "estoque": "163,000",
+    "estoque": "164,000",
     "success": true
   },
   "1033": {
@@ -1356,11 +1356,11 @@
     "success": true
   },
   "1038": {
-    "estoque": "816,000",
+    "estoque": "785,000",
     "success": true
   },
   "1041": {
-    "estoque": "91,000",
+    "estoque": "1.078,000",
     "success": true
   },
   "1042": {
@@ -1376,11 +1376,11 @@
     "success": true
   },
   "1046": {
-    "estoque": "293,000",
+    "estoque": "389,000",
     "success": true
   },
   "1048": {
-    "estoque": "200,000",
+    "estoque": "190,000",
     "success": true
   },
   "1060": {
@@ -1388,31 +1388,31 @@
     "success": true
   },
   "1080": {
-    "estoque": "149,000",
+    "estoque": "142,000",
     "success": true
   },
   "1082": {
-    "estoque": "1.411,000",
+    "estoque": "1.399,000",
     "success": true
   },
   "1083": {
-    "estoque": "287,000",
+    "estoque": "282,000",
     "success": true
   },
   "1085": {
-    "estoque": "15.147,901",
+    "estoque": "14.516,891",
     "success": true
   },
   "1087": {
-    "estoque": "393,000",
+    "estoque": "353,000",
     "success": true
   },
   "1090": {
-    "estoque": "1.485,000",
+    "estoque": "1.292,000",
     "success": true
   },
   "1102": {
-    "estoque": "4.616,000",
+    "estoque": "4.618,000",
     "success": true
   },
   "1113": {
@@ -1424,11 +1424,11 @@
     "success": true
   },
   "1118": {
-    "estoque": "1.408,000",
+    "estoque": "1.393,000",
     "success": true
   },
   "1120": {
-    "estoque": "784,000",
+    "estoque": "759,000",
     "success": true
   },
   "1149": {
@@ -1436,7 +1436,7 @@
     "success": true
   },
   "1153": {
-    "estoque": "14.222,288",
+    "estoque": "13.652,728",
     "success": true
   },
   "1156": {
@@ -1444,31 +1444,31 @@
     "success": true
   },
   "1159": {
-    "estoque": "1.396,000",
+    "estoque": "1.393,000",
     "success": true
   },
   "1162": {
-    "estoque": "4.818,000",
+    "estoque": "4.771,000",
     "success": true
   },
   "1166": {
-    "estoque": "2.796,000",
+    "estoque": "2.499,000",
     "success": true
   },
   "1172": {
-    "estoque": "38,490",
+    "estoque": "38,470",
     "success": true
   },
   "1188": {
-    "estoque": "3.004,198",
+    "estoque": "2.947,398",
     "success": true
   },
   "1197": {
-    "estoque": "181,065",
+    "estoque": "202,745",
     "success": true
   },
   "1198": {
-    "estoque": "732,000",
+    "estoque": "715,000",
     "success": true
   },
   "1199": {
@@ -1476,7 +1476,7 @@
     "success": true
   },
   "1203": {
-    "estoque": "1.329,280",
+    "estoque": "1.301,850",
     "success": true
   },
   "1211": {
@@ -1492,23 +1492,23 @@
     "success": true
   },
   "1226": {
-    "estoque": "393,000",
+    "estoque": "391,000",
     "success": true
   },
   "1228": {
-    "estoque": "1.781,000",
+    "estoque": "1.745,000",
     "success": true
   },
   "1229": {
-    "estoque": "582,000",
+    "estoque": "564,000",
     "success": true
   },
   "1230": {
-    "estoque": "362,000",
+    "estoque": "365,000",
     "success": true
   },
   "1253": {
-    "estoque": "84,000",
+    "estoque": "72,000",
     "success": true
   },
   "1255": {
@@ -1524,7 +1524,7 @@
     "success": true
   },
   "1258": {
-    "estoque": "763,000",
+    "estoque": "1.254,000",
     "success": true
   },
   "1260": {
@@ -1536,7 +1536,7 @@
     "success": true
   },
   "1262": {
-    "estoque": "153,000",
+    "estoque": "151,000",
     "success": true
   },
   "1264": {
@@ -1544,11 +1544,11 @@
     "success": true
   },
   "1265": {
-    "estoque": "139,000",
+    "estoque": "114,000",
     "success": true
   },
   "1266": {
-    "estoque": "37,000",
+    "estoque": "36,000",
     "success": true
   },
   "1271": {
@@ -1560,19 +1560,19 @@
     "success": true
   },
   "1275": {
-    "estoque": "155,000",
+    "estoque": "138,000",
     "success": true
   },
   "1276": {
-    "estoque": "3.806,000",
+    "estoque": "3.595,000",
     "success": true
   },
   "1279": {
-    "estoque": "4.245,500",
+    "estoque": "5.091,390",
     "success": true
   },
   "1280": {
-    "estoque": "1.071,000",
+    "estoque": "947,000",
     "success": true
   },
   "1282": {
@@ -1592,51 +1592,51 @@
     "success": true
   },
   "1291": {
-    "estoque": "287,000",
+    "estoque": "285,000",
     "success": true
   },
   "1293": {
-    "estoque": "536,260",
+    "estoque": "534,610",
     "success": true
   },
   "1297": {
-    "estoque": "692,000",
+    "estoque": "936,000",
     "success": true
   },
   "1298": {
-    "estoque": "347,000",
+    "estoque": "344,000",
     "success": true
   },
   "1305": {
-    "estoque": "467,000",
+    "estoque": "457,000",
     "success": true
   },
   "1308": {
-    "estoque": "2.269,000",
+    "estoque": "2.251,000",
     "success": true
   },
   "1309": {
-    "estoque": "302,000",
+    "estoque": "418,000",
     "success": true
   },
   "1319": {
-    "estoque": "3.881,540",
+    "estoque": "9.609,450",
     "success": true
   },
   "1329": {
-    "estoque": "14,000",
+    "estoque": "13,000",
     "success": true
   },
   "1330": {
-    "estoque": "145,000",
+    "estoque": "147,000",
     "success": true
   },
   "1331": {
-    "estoque": "213,000",
+    "estoque": "215,000",
     "success": true
   },
   "1332": {
-    "estoque": "113,000",
+    "estoque": "115,000",
     "success": true
   },
   "1337": {
@@ -1652,7 +1652,7 @@
     "success": true
   },
   "1342": {
-    "estoque": "173,000",
+    "estoque": "178,000",
     "success": true
   },
   "1347": {
@@ -1660,7 +1660,7 @@
     "success": true
   },
   "1349": {
-    "estoque": "234,000",
+    "estoque": "233,000",
     "success": true
   },
   "1350": {
@@ -1668,7 +1668,7 @@
     "success": true
   },
   "1351": {
-    "estoque": "737,000",
+    "estoque": "735,000",
     "success": true
   },
   "1352": {
@@ -1696,11 +1696,11 @@
     "success": true
   },
   "1385": {
-    "estoque": "1.056,000",
+    "estoque": "1.032,000",
     "success": true
   },
   "1387": {
-    "estoque": "1.190,000",
+    "estoque": "1.175,000",
     "success": true
   },
   "1396": {
@@ -1708,15 +1708,15 @@
     "success": true
   },
   "1397": {
-    "estoque": "127,770",
+    "estoque": "251,900",
     "success": true
   },
   "1399": {
-    "estoque": "787,000",
+    "estoque": "782,000",
     "success": true
   },
   "1408": {
-    "estoque": "922,000",
+    "estoque": "1.870,000",
     "success": true
   },
   "1409": {
@@ -1724,7 +1724,7 @@
     "success": true
   },
   "1413": {
-    "estoque": "342,419",
+    "estoque": "330,099",
     "success": true
   },
   "1415": {
@@ -1744,11 +1744,11 @@
     "success": true
   },
   "1424": {
-    "estoque": "1.605,000",
+    "estoque": "1.576,000",
     "success": true
   },
   "1448": {
-    "estoque": "233,000",
+    "estoque": "229,000",
     "success": true
   },
   "1449": {
@@ -1760,7 +1760,7 @@
     "success": true
   },
   "1455": {
-    "estoque": "175,000",
+    "estoque": "176,000",
     "success": true
   },
   "1456": {
@@ -1780,7 +1780,7 @@
     "success": true
   },
   "1477": {
-    "estoque": "153,000",
+    "estoque": "154,000",
     "success": true
   },
   "1513": {
@@ -1792,7 +1792,7 @@
     "success": true
   },
   "1516": {
-    "estoque": "430,000",
+    "estoque": "428,000",
     "success": true
   },
   "1517": {
@@ -1800,23 +1800,23 @@
     "success": true
   },
   "1518": {
-    "estoque": "13,000",
+    "estoque": "14,000",
     "success": true
   },
   "1520": {
-    "estoque": "86,000",
+    "estoque": "83,000",
     "success": true
   },
   "1524": {
-    "estoque": "134,000",
+    "estoque": "1.966,000",
     "success": true
   },
   "1525": {
-    "estoque": "141,000",
+    "estoque": "135,000",
     "success": true
   },
   "1526": {
-    "estoque": "461,000",
+    "estoque": "455,000",
     "success": true
   },
   "1530": {
@@ -1824,11 +1824,11 @@
     "success": true
   },
   "1531": {
-    "estoque": "285,000",
+    "estoque": "286,000",
     "success": true
   },
   "1532": {
-    "estoque": "288,000",
+    "estoque": "294,000",
     "success": true
   },
   "1533": {
@@ -1836,7 +1836,7 @@
     "success": true
   },
   "1536": {
-    "estoque": "17,000",
+    "estoque": "15,000",
     "success": true
   },
   "1537": {
@@ -1848,11 +1848,11 @@
     "success": true
   },
   "1540": {
-    "estoque": "51,000",
+    "estoque": "57,000",
     "success": true
   },
   "1545": {
-    "estoque": "477,000",
+    "estoque": "468,000",
     "success": true
   },
   "1546": {
@@ -1884,7 +1884,7 @@
     "success": true
   },
   "1563": {
-    "estoque": "212,034",
+    "estoque": "212,994",
     "success": true
   },
   "1567": {
@@ -1896,7 +1896,7 @@
     "success": true
   },
   "1570": {
-    "estoque": "44,000",
+    "estoque": "42,000",
     "success": true
   },
   "1571": {
@@ -1908,7 +1908,7 @@
     "success": true
   },
   "1579": {
-    "estoque": "720,000",
+    "estoque": "719,000",
     "success": true
   },
   "1583": {
@@ -1920,15 +1920,15 @@
     "success": true
   },
   "1610": {
-    "estoque": "576,714",
+    "estoque": "576,314",
     "success": true
   },
   "1611": {
-    "estoque": "783,000",
+    "estoque": "777,000",
     "success": true
   },
   "1612": {
-    "estoque": "172,000",
+    "estoque": "173,000",
     "success": true
   },
   "1617": {
@@ -1936,7 +1936,7 @@
     "success": true
   },
   "1619": {
-    "estoque": "494,000",
+    "estoque": "478,000",
     "success": true
   },
   "1621": {
@@ -1952,7 +1952,7 @@
     "success": true
   },
   "1625": {
-    "estoque": "193,000",
+    "estoque": "186,000",
     "success": true
   },
   "1628": {
@@ -1960,15 +1960,15 @@
     "success": true
   },
   "1632": {
-    "estoque": "122,000",
+    "estoque": "162,000",
     "success": true
   },
   "1633": {
-    "estoque": "343,000",
+    "estoque": "334,000",
     "success": true
   },
   "1634": {
-    "estoque": "38,000",
+    "estoque": "43,000",
     "success": true
   },
   "1643": {
@@ -1984,7 +1984,7 @@
     "success": true
   },
   "1653": {
-    "estoque": "363,000",
+    "estoque": "358,000",
     "success": true
   },
   "1655": {
@@ -1992,15 +1992,15 @@
     "success": true
   },
   "1659": {
-    "estoque": "833,000",
+    "estoque": "820,000",
     "success": true
   },
   "1660": {
-    "estoque": "378,000",
+    "estoque": "354,000",
     "success": true
   },
   "1661": {
-    "estoque": "182,000",
+    "estoque": "170,000",
     "success": true
   },
   "1665": {
@@ -2008,7 +2008,7 @@
     "success": true
   },
   "1673": {
-    "estoque": "514,000",
+    "estoque": "585,000",
     "success": true
   },
   "1674": {
@@ -2024,7 +2024,7 @@
     "success": true
   },
   "1683": {
-    "estoque": "182,000",
+    "estoque": "184,000",
     "success": true
   },
   "1684": {
@@ -2052,11 +2052,11 @@
     "success": true
   },
   "1692": {
-    "estoque": "667,000",
+    "estoque": "654,000",
     "success": true
   },
   "1694": {
-    "estoque": "38,000",
+    "estoque": "29,000",
     "success": true
   },
   "1695": {
@@ -2064,7 +2064,7 @@
     "success": true
   },
   "1696": {
-    "estoque": "91,000",
+    "estoque": "84,000",
     "success": true
   },
   "1697": {
@@ -2076,19 +2076,19 @@
     "success": true
   },
   "1699": {
-    "estoque": "242,000",
+    "estoque": "227,000",
     "success": true
   },
   "1700": {
-    "estoque": "123,000",
+    "estoque": "116,000",
     "success": true
   },
   "1701": {
-    "estoque": "396,000",
+    "estoque": "384,000",
     "success": true
   },
   "1702": {
-    "estoque": "1.038,000",
+    "estoque": "1.006,000",
     "success": true
   },
   "1703": {
@@ -2100,27 +2100,27 @@
     "success": true
   },
   "1705": {
-    "estoque": "578,000",
+    "estoque": "560,000",
     "success": true
   },
   "1710": {
-    "estoque": "62,000",
+    "estoque": "49,000",
     "success": true
   },
   "1713": {
-    "estoque": "756,000",
+    "estoque": "1.002,000",
     "success": true
   },
   "1714": {
-    "estoque": "1.263,000",
+    "estoque": "1.239,000",
     "success": true
   },
   "1715": {
-    "estoque": "57,000",
+    "estoque": "54,000",
     "success": true
   },
   "1716": {
-    "estoque": "58,000",
+    "estoque": "59,000",
     "success": true
   },
   "1721": {
@@ -2132,15 +2132,15 @@
     "success": true
   },
   "1723": {
-    "estoque": "82,000",
+    "estoque": "78,000",
     "success": true
   },
   "1725": {
-    "estoque": "86,000",
+    "estoque": "105,000",
     "success": true
   },
   "1730": {
-    "estoque": "228,000",
+    "estoque": "209,000",
     "success": true
   },
   "1732": {
@@ -2148,11 +2148,11 @@
     "success": true
   },
   "1761": {
-    "estoque": "526,000",
+    "estoque": "421,000",
     "success": true
   },
   "1766": {
-    "estoque": "49,000",
+    "estoque": "43,000",
     "success": true
   },
   "1777": {
@@ -2176,23 +2176,23 @@
     "success": true
   },
   "1813": {
-    "estoque": "104,000",
+    "estoque": "100,000",
     "success": true
   },
   "1815": {
-    "estoque": "190,000",
+    "estoque": "178,000",
     "success": true
   },
   "1818": {
-    "estoque": "20,000",
+    "estoque": "19,000",
     "success": true
   },
   "1833": {
-    "estoque": "167,000",
+    "estoque": "141,000",
     "success": true
   },
   "1840": {
-    "estoque": "3.629,000",
+    "estoque": "3.550,000",
     "success": true
   },
   "1841": {
@@ -2200,27 +2200,27 @@
     "success": true
   },
   "1843": {
-    "estoque": "165,000",
+    "estoque": "152,000",
     "success": true
   },
   "1845": {
-    "estoque": "254,000",
+    "estoque": "248,000",
     "success": true
   },
   "1846": {
-    "estoque": "888,000",
+    "estoque": "886,000",
     "success": true
   },
   "1855": {
-    "estoque": "98,000",
+    "estoque": "95,000",
     "success": true
   },
   "1856": {
-    "estoque": "253,000",
+    "estoque": "251,000",
     "success": true
   },
   "1859": {
-    "estoque": "703,000",
+    "estoque": "685,000",
     "success": true
   },
   "1860": {
@@ -2228,7 +2228,7 @@
     "success": true
   },
   "1861": {
-    "estoque": "543,000",
+    "estoque": "540,000",
     "success": true
   },
   "1862": {
@@ -2244,11 +2244,11 @@
     "success": true
   },
   "2885": {
-    "estoque": "576,000",
+    "estoque": "577,000",
     "success": true
   },
   "2886": {
-    "estoque": "1.585,000",
+    "estoque": "1.529,000",
     "success": true
   },
   "2888": {
@@ -2256,15 +2256,15 @@
     "success": true
   },
   "2897": {
-    "estoque": "206,915",
+    "estoque": "332,075",
     "success": true
   },
   "2898": {
-    "estoque": "119,000",
+    "estoque": "121,000",
     "success": true
   },
   "2899": {
-    "estoque": "35.436,000",
+    "estoque": "48.805,000",
     "success": true
   },
   "2904": {
@@ -2284,7 +2284,7 @@
     "success": true
   },
   "2914": {
-    "estoque": "115,000",
+    "estoque": "113,000",
     "success": true
   },
   "2917": {
@@ -2308,23 +2308,23 @@
     "success": true
   },
   "2934": {
-    "estoque": "19.479,210",
+    "estoque": "18.565,210",
     "success": true
   },
   "2938": {
-    "estoque": "155,000",
+    "estoque": "154,000",
     "success": true
   },
   "2939": {
-    "estoque": "1.104,000",
+    "estoque": "1.089,000",
     "success": true
   },
   "2940": {
-    "estoque": "3.706,000",
+    "estoque": "3.673,000",
     "success": true
   },
   "2941": {
-    "estoque": "187,000",
+    "estoque": "188,000",
     "success": true
   },
   "2945": {
@@ -2344,7 +2344,7 @@
     "success": true
   },
   "2976": {
-    "estoque": "1.219,000",
+    "estoque": "1.213,000",
     "success": true
   },
   "2977": {
@@ -2368,19 +2368,19 @@
     "success": true
   },
   "2987": {
-    "estoque": "137,000",
+    "estoque": "135,000",
     "success": true
   },
   "2988": {
-    "estoque": "7.348,000",
+    "estoque": "7.287,000",
     "success": true
   },
   "2996": {
-    "estoque": "841,000",
+    "estoque": "818,000",
     "success": true
   },
   "2997": {
-    "estoque": "242,000",
+    "estoque": "238,000",
     "success": true
   },
   "2998": {
@@ -2388,7 +2388,7 @@
     "success": true
   },
   "3002": {
-    "estoque": "931,000",
+    "estoque": "916,000",
     "success": true
   },
   "3016": {
@@ -2400,11 +2400,11 @@
     "success": true
   },
   "3020": {
-    "estoque": "15,000",
+    "estoque": "10,000",
     "success": true
   },
   "3025": {
-    "estoque": "320,162",
+    "estoque": "318,062",
     "success": true
   },
   "3032": {
@@ -2428,11 +2428,11 @@
     "success": true
   },
   "3055": {
-    "estoque": "361,000",
+    "estoque": "342,000",
     "success": true
   },
   "3061": {
-    "estoque": "2,000",
+    "estoque": "0,000",
     "success": true
   },
   "3062": {
@@ -2440,7 +2440,7 @@
     "success": true
   },
   "3068": {
-    "estoque": "65,000",
+    "estoque": "69,000",
     "success": true
   },
   "3072": {
@@ -2464,7 +2464,7 @@
     "success": true
   },
   "3084": {
-    "estoque": "14,166",
+    "estoque": "13,606",
     "success": true
   },
   "3094": {
@@ -2472,15 +2472,15 @@
     "success": true
   },
   "3095": {
-    "estoque": "198,000",
+    "estoque": "188,000",
     "success": true
   },
   "3100": {
-    "estoque": "115,000",
+    "estoque": "112,000",
     "success": true
   },
   "3102": {
-    "estoque": "16.333,410",
+    "estoque": "16.127,550",
     "success": true
   },
   "3103": {
@@ -2496,19 +2496,19 @@
     "success": true
   },
   "3111": {
-    "estoque": "996,000",
+    "estoque": "1.092,000",
     "success": true
   },
   "3114": {
-    "estoque": "82,000",
+    "estoque": "67,000",
     "success": true
   },
   "3117": {
-    "estoque": "185,000",
+    "estoque": "143,000",
     "success": true
   },
   "3119": {
-    "estoque": "394,000",
+    "estoque": "370,000",
     "success": true
   },
   "3131": {
@@ -2528,11 +2528,11 @@
     "success": true
   },
   "3145": {
-    "estoque": "522,000",
+    "estoque": "515,000",
     "success": true
   },
   "3147": {
-    "estoque": "15,000",
+    "estoque": "12,000",
     "success": true
   },
   "3163": {
@@ -2540,7 +2540,7 @@
     "success": true
   },
   "3165": {
-    "estoque": "242,000",
+    "estoque": "233,000",
     "success": true
   },
   "3170": {
@@ -2552,71 +2552,71 @@
     "success": true
   },
   "3174": {
-    "estoque": "945,000",
+    "estoque": "947,000",
     "success": true
   },
   "3175": {
-    "estoque": "997,000",
+    "estoque": "978,000",
     "success": true
   },
   "3176": {
-    "estoque": "419,000",
+    "estoque": "408,000",
     "success": true
   },
   "3185": {
-    "estoque": "37,000",
+    "estoque": "75,000",
     "success": true
   },
   "3193": {
-    "estoque": "1,000",
+    "estoque": "491,000",
     "success": true
   },
   "3197": {
-    "estoque": "507,000",
+    "estoque": "495,000",
     "success": true
   },
   "3201": {
-    "estoque": "81,000",
+    "estoque": "93,000",
     "success": true
   },
   "3206": {
-    "estoque": "576,000",
+    "estoque": "552,000",
     "success": true
   },
   "3210": {
-    "estoque": "317,000",
+    "estoque": "313,000",
     "success": true
   },
   "3212": {
-    "estoque": "18,000",
-    "success": true
-  },
-  "3214": {
-    "estoque": "607,000",
-    "success": true
-  },
-  "3218": {
-    "estoque": "400,000",
-    "success": true
-  },
-  "3233": {
     "estoque": "16,000",
     "success": true
   },
+  "3214": {
+    "estoque": "587,000",
+    "success": true
+  },
+  "3218": {
+    "estoque": "398,000",
+    "success": true
+  },
+  "3233": {
+    "estoque": "12,000",
+    "success": true
+  },
   "3238": {
-    "estoque": "803,000",
+    "estoque": "800,000",
     "success": true
   },
   "3239": {
-    "estoque": "859,000",
+    "estoque": "850,000",
     "success": true
   },
   "3240": {
-    "estoque": "0,000",
+    "estoque": "4,000",
     "success": true
   },
   "3249": {
-    "estoque": "235,000",
+    "estoque": "233,000",
     "success": true
   },
   "3255": {
@@ -2628,15 +2628,15 @@
     "success": true
   },
   "3258": {
-    "estoque": "199,000",
+    "estoque": "192,000",
     "success": true
   },
   "3259": {
-    "estoque": "863,000",
+    "estoque": "843,000",
     "success": true
   },
   "3260": {
-    "estoque": "915,000",
+    "estoque": "854,000",
     "success": true
   },
   "3262": {
@@ -2644,15 +2644,15 @@
     "success": true
   },
   "3270": {
-    "estoque": "568,000",
+    "estoque": "566,000",
     "success": true
   },
   "3273": {
-    "estoque": "9.695,000",
+    "estoque": "9.710,000",
     "success": true
   },
   "3281": {
-    "estoque": "317,000",
+    "estoque": "313,000",
     "success": true
   },
   "3285": {
@@ -2664,99 +2664,99 @@
     "success": true
   },
   "3299": {
-    "estoque": "2.757,000",
+    "estoque": "2.679,000",
     "success": true
   },
   "3300": {
-    "estoque": "721,000",
+    "estoque": "723,000",
     "success": true
   },
   "3313": {
-    "estoque": "949,340",
+    "estoque": "878,460",
     "success": true
   },
   "3314": {
-    "estoque": "509,510",
+    "estoque": "500,160",
     "success": true
   },
   "3318": {
-    "estoque": "347,000",
+    "estoque": "644,000",
     "success": true
   },
   "3320": {
-    "estoque": "42,000",
+    "estoque": "39,000",
     "success": true
   },
   "3325": {
-    "estoque": "1.047,000",
+    "estoque": "1.028,000",
     "success": true
   },
   "3326": {
-    "estoque": "277,000",
+    "estoque": "275,000",
     "success": true
   },
   "3327": {
-    "estoque": "192,000",
+    "estoque": "182,000",
     "success": true
   },
   "3329": {
-    "estoque": "0,000",
+    "estoque": "2,000",
     "success": true
   },
   "3332": {
-    "estoque": "231,000",
+    "estoque": "228,000",
     "success": true
   },
   "3333": {
-    "estoque": "158,000",
+    "estoque": "157,000",
     "success": true
   },
   "3335": {
-    "estoque": "2.060,000",
+    "estoque": "2.019,000",
     "success": true
   },
   "3336": {
-    "estoque": "132,000",
+    "estoque": "130,000",
     "success": true
   },
   "3337": {
-    "estoque": "285,000",
+    "estoque": "284,000",
     "success": true
   },
   "3338": {
-    "estoque": "25,000",
+    "estoque": "5,000",
     "success": true
   },
   "3339": {
-    "estoque": "203,000",
+    "estoque": "201,000",
     "success": true
   },
   "3342": {
-    "estoque": "1.438,000",
+    "estoque": "1.430,000",
     "success": true
   },
   "3343": {
-    "estoque": "278,000",
+    "estoque": "275,000",
     "success": true
   },
   "3345": {
-    "estoque": "59,000",
+    "estoque": "58,000",
     "success": true
   },
   "3347": {
-    "estoque": "0,000",
+    "estoque": "1.076,000",
     "success": true
   },
   "3353": {
-    "estoque": "1.909,000",
+    "estoque": "1.846,000",
     "success": true
   },
   "3356": {
-    "estoque": "3.203,000",
+    "estoque": "5.073,000",
     "success": true
   },
   "3358": {
-    "estoque": "179,000",
+    "estoque": "176,000",
     "success": true
   },
   "3359": {
@@ -2764,27 +2764,27 @@
     "success": true
   },
   "3361": {
-    "estoque": "39,000",
+    "estoque": "37,000",
     "success": true
   },
   "3363": {
-    "estoque": "443,000",
+    "estoque": "518,000",
     "success": true
   },
   "3369": {
-    "estoque": "1.070,000",
+    "estoque": "2.490,000",
     "success": true
   },
   "3372": {
-    "estoque": "336,000",
+    "estoque": "321,000",
     "success": true
   },
   "3389": {
-    "estoque": "544,920",
+    "estoque": "450,740",
     "success": true
   },
   "3390": {
-    "estoque": "482,690",
+    "estoque": "481,050",
     "success": true
   },
   "3394": {
@@ -2792,19 +2792,19 @@
     "success": true
   },
   "3395": {
-    "estoque": "179,000",
+    "estoque": "157,000",
     "success": true
   },
   "3396": {
-    "estoque": "426,000",
+    "estoque": "425,000",
     "success": true
   },
   "3397": {
-    "estoque": "983,000",
+    "estoque": "947,000",
     "success": true
   },
   "3398": {
-    "estoque": "1.292,000",
+    "estoque": "1.262,000",
     "success": true
   },
   "3408": {
@@ -2816,11 +2816,11 @@
     "success": true
   },
   "3415": {
-    "estoque": "476,000",
+    "estoque": "475,000",
     "success": true
   },
   "3416": {
-    "estoque": "7,828",
+    "estoque": "46,148",
     "success": true
   },
   "3421": {
@@ -2828,19 +2828,19 @@
     "success": true
   },
   "3422": {
-    "estoque": "665,165",
+    "estoque": "610,165",
     "success": true
   },
   "3423": {
-    "estoque": "242,145",
+    "estoque": "247,325",
     "success": true
   },
   "3424": {
-    "estoque": "395,000",
+    "estoque": "394,000",
     "success": true
   },
   "3425": {
-    "estoque": "370,980",
+    "estoque": "349,300",
     "success": true
   },
   "3431": {
@@ -2848,7 +2848,7 @@
     "success": true
   },
   "3439": {
-    "estoque": "2.988,000",
+    "estoque": "2.918,000",
     "success": true
   },
   "3442": {
@@ -2856,7 +2856,7 @@
     "success": true
   },
   "3446": {
-    "estoque": "158,000",
+    "estoque": "152,000",
     "success": true
   },
   "3452": {
@@ -2864,7 +2864,7 @@
     "success": true
   },
   "3457": {
-    "estoque": "38,000",
+    "estoque": "37,000",
     "success": true
   },
   "3484": {
@@ -2876,11 +2876,11 @@
     "success": true
   },
   "3487": {
-    "estoque": "175,000",
+    "estoque": "243,000",
     "success": true
   },
   "3500": {
-    "estoque": "254,000",
+    "estoque": "239,000",
     "success": true
   },
   "3502": {
@@ -2888,11 +2888,11 @@
     "success": true
   },
   "3508": {
-    "estoque": "280,000",
+    "estoque": "282,000",
     "success": true
   },
   "3509": {
-    "estoque": "107,000",
+    "estoque": "105,000",
     "success": true
   },
   "3510": {
@@ -2904,19 +2904,19 @@
     "success": true
   },
   "3515": {
-    "estoque": "113,000",
+    "estoque": "107,000",
     "success": true
   },
   "3516": {
-    "estoque": "1.528,000",
+    "estoque": "1.428,000",
     "success": true
   },
   "3517": {
-    "estoque": "745,000",
+    "estoque": "741,000",
     "success": true
   },
   "3522": {
-    "estoque": "217,000",
+    "estoque": "194,000",
     "success": true
   },
   "3525": {
@@ -2928,7 +2928,7 @@
     "success": true
   },
   "3530": {
-    "estoque": "17,000",
+    "estoque": "14,000",
     "success": true
   },
   "3537": {
@@ -2940,15 +2940,15 @@
     "success": true
   },
   "3549": {
-    "estoque": "629,633",
+    "estoque": "621,153",
     "success": true
   },
   "3552": {
-    "estoque": "847,000",
+    "estoque": "827,000",
     "success": true
   },
   "3555": {
-    "estoque": "21,842",
+    "estoque": "13,842",
     "success": true
   },
   "3569": {
@@ -2956,7 +2956,7 @@
     "success": true
   },
   "3571": {
-    "estoque": "69,300",
+    "estoque": "70,180",
     "success": true
   },
   "3572": {
@@ -2964,15 +2964,15 @@
     "success": true
   },
   "3576": {
-    "estoque": "662,000",
+    "estoque": "695,000",
     "success": true
   },
   "3577": {
-    "estoque": "495,000",
+    "estoque": "425,000",
     "success": true
   },
   "3578": {
-    "estoque": "3.279,000",
+    "estoque": "3.234,000",
     "success": true
   },
   "3585": {
@@ -2980,15 +2980,15 @@
     "success": true
   },
   "3610": {
-    "estoque": "478,000",
+    "estoque": "456,000",
     "success": true
   },
   "3611": {
-    "estoque": "471,000",
+    "estoque": "452,000",
     "success": true
   },
   "3617": {
-    "estoque": "1.612,000",
+    "estoque": "1.567,000",
     "success": true
   },
   "3619": {
@@ -3000,7 +3000,7 @@
     "success": true
   },
   "3623": {
-    "estoque": "802,000",
+    "estoque": "801,000",
     "success": true
   },
   "3625": {
@@ -3008,11 +3008,11 @@
     "success": true
   },
   "3629": {
-    "estoque": "143,000",
+    "estoque": "123,000",
     "success": true
   },
   "3646": {
-    "estoque": "842,000",
+    "estoque": "792,000",
     "success": true
   },
   "3647": {
@@ -3020,7 +3020,7 @@
     "success": true
   },
   "3670": {
-    "estoque": "177,000",
+    "estoque": "169,000",
     "success": true
   },
   "3672": {
@@ -3028,7 +3028,7 @@
     "success": true
   },
   "3681": {
-    "estoque": "160,000",
+    "estoque": "159,000",
     "success": true
   },
   "3684": {
@@ -3036,27 +3036,27 @@
     "success": true
   },
   "3686": {
-    "estoque": "154,000",
+    "estoque": "171,000",
     "success": true
   },
   "3687": {
-    "estoque": "295,000",
+    "estoque": "257,000",
     "success": true
   },
   "3690": {
-    "estoque": "199,000",
+    "estoque": "200,000",
     "success": true
   },
   "3694": {
-    "estoque": "210,000",
+    "estoque": "209,000",
     "success": true
   },
   "3710": {
-    "estoque": "98,000",
+    "estoque": "95,000",
     "success": true
   },
   "3711": {
-    "estoque": "334,000",
+    "estoque": "327,000",
     "success": true
   },
   "3717": {
@@ -3064,15 +3064,15 @@
     "success": true
   },
   "3725": {
-    "estoque": "122,920",
+    "estoque": "121,990",
     "success": true
   },
   "3729": {
-    "estoque": "1.394,000",
+    "estoque": "1.354,000",
     "success": true
   },
   "3735": {
-    "estoque": "140,000",
+    "estoque": "135,000",
     "success": true
   },
   "3736": {
@@ -3080,7 +3080,7 @@
     "success": true
   },
   "3737": {
-    "estoque": "59,000",
+    "estoque": "49,000",
     "success": true
   },
   "3738": {
@@ -3088,15 +3088,15 @@
     "success": true
   },
   "3739": {
-    "estoque": "168,000",
+    "estoque": "163,000",
     "success": true
   },
   "3740": {
-    "estoque": "156,000",
+    "estoque": "146,000",
     "success": true
   },
   "3745": {
-    "estoque": "1.323,000",
+    "estoque": "1.327,000",
     "success": true
   },
   "3753": {
@@ -3116,7 +3116,7 @@
     "success": true
   },
   "3760": {
-    "estoque": "152,000",
+    "estoque": "380,000",
     "success": true
   },
   "3766": {
@@ -3124,11 +3124,11 @@
     "success": true
   },
   "3767": {
-    "estoque": "76,000",
+    "estoque": "74,000",
     "success": true
   },
   "3769": {
-    "estoque": "142,080",
+    "estoque": "138,040",
     "success": true
   },
   "3773": {
@@ -3136,7 +3136,7 @@
     "success": true
   },
   "3776": {
-    "estoque": "70,000",
+    "estoque": "69,000",
     "success": true
   },
   "3777": {
@@ -3144,23 +3144,23 @@
     "success": true
   },
   "3779": {
-    "estoque": "174,000",
+    "estoque": "173,000",
     "success": true
   },
   "3780": {
-    "estoque": "378,000",
+    "estoque": "585,000",
     "success": true
   },
   "3781": {
-    "estoque": "49,337",
+    "estoque": "49,397",
     "success": true
   },
   "3792": {
-    "estoque": "274,000",
+    "estoque": "268,000",
     "success": true
   },
   "3793": {
-    "estoque": "1.593,000",
+    "estoque": "1.589,000",
     "success": true
   },
   "3808": {
@@ -3180,7 +3180,7 @@
     "success": true
   },
   "3825": {
-    "estoque": "1.235,330",
+    "estoque": "1.247,890",
     "success": true
   },
   "3828": {
@@ -3188,19 +3188,19 @@
     "success": true
   },
   "3829": {
-    "estoque": "444,000",
+    "estoque": "428,000",
     "success": true
   },
   "3831": {
-    "estoque": "722,470",
+    "estoque": "667,110",
     "success": true
   },
   "3833": {
-    "estoque": "244,544",
+    "estoque": "177,044",
     "success": true
   },
   "3834": {
-    "estoque": "7.640,000",
+    "estoque": "10.147,000",
     "success": true
   },
   "3836": {
@@ -3208,15 +3208,15 @@
     "success": true
   },
   "3838": {
-    "estoque": "112,000",
+    "estoque": "64,000",
     "success": true
   },
   "3840": {
-    "estoque": "155,000",
+    "estoque": "140,000",
     "success": true
   },
   "3841": {
-    "estoque": "458,000",
+    "estoque": "425,000",
     "success": true
   },
   "3842": {
@@ -3224,19 +3224,19 @@
     "success": true
   },
   "3844": {
-    "estoque": "118,000",
+    "estoque": "119,000",
     "success": true
   },
   "3846": {
-    "estoque": "1.014,000",
+    "estoque": "1.001,000",
     "success": true
   },
   "3847": {
-    "estoque": "1.595,000",
+    "estoque": "1.588,000",
     "success": true
   },
   "3849": {
-    "estoque": "8,000",
+    "estoque": "7,000",
     "success": true
   },
   "3850": {
@@ -3244,43 +3244,43 @@
     "success": true
   },
   "3852": {
-    "estoque": "1.099,000",
+    "estoque": "1.069,000",
     "success": true
   },
   "3853": {
-    "estoque": "186,000",
+    "estoque": "188,000",
     "success": true
   },
   "3856": {
-    "estoque": "44,000",
+    "estoque": "41,000",
     "success": true
   },
   "3860": {
-    "estoque": "173,000",
+    "estoque": "168,000",
     "success": true
   },
   "3861": {
-    "estoque": "163,000",
+    "estoque": "167,000",
     "success": true
   },
   "3922": {
-    "estoque": "609,000",
+    "estoque": "575,000",
     "success": true
   },
   "3924": {
-    "estoque": "485,870",
+    "estoque": "476,370",
     "success": true
   },
   "3935": {
-    "estoque": "32.098,686",
+    "estoque": "31.895,366",
     "success": true
   },
   "3948": {
-    "estoque": "852,000",
+    "estoque": "847,000",
     "success": true
   },
   "3976": {
-    "estoque": "12,000",
+    "estoque": "9,000",
     "success": true
   },
   "3977": {
@@ -3288,39 +3288,39 @@
     "success": true
   },
   "3978": {
-    "estoque": "878,000",
+    "estoque": "860,000",
     "success": true
   },
   "3979": {
-    "estoque": "585,000",
+    "estoque": "584,000",
     "success": true
   },
   "3985": {
-    "estoque": "1.298,000",
+    "estoque": "1.280,000",
     "success": true
   },
   "3986": {
-    "estoque": "94,000",
+    "estoque": "69,000",
     "success": true
   },
   "3987": {
-    "estoque": "50,000",
+    "estoque": "48,000",
     "success": true
   },
   "3990": {
-    "estoque": "460,000",
+    "estoque": "1.050,000",
     "success": true
   },
   "3997": {
-    "estoque": "222,000",
+    "estoque": "212,000",
     "success": true
   },
   "4006": {
-    "estoque": "2.028,000",
+    "estoque": "1.998,000",
     "success": true
   },
   "4010": {
-    "estoque": "2.555,000",
+    "estoque": "3.569,000",
     "success": true
   },
   "4019": {
@@ -3332,15 +3332,15 @@
     "success": true
   },
   "4030": {
-    "estoque": "0,000",
+    "estoque": "4.755,000",
     "success": true
   },
   "4043": {
-    "estoque": "467,000",
+    "estoque": "468,000",
     "success": true
   },
   "4048": {
-    "estoque": "88,000",
+    "estoque": "8,000",
     "success": true
   },
   "4057": {
@@ -3348,15 +3348,15 @@
     "success": true
   },
   "4058": {
-    "estoque": "234,000",
+    "estoque": "239,000",
     "success": true
   },
   "4079": {
-    "estoque": "2.870,000",
+    "estoque": "2.867,000",
     "success": true
   },
   "4082": {
-    "estoque": "104,000",
+    "estoque": "101,000",
     "success": true
   },
   "4085": {
@@ -3368,19 +3368,19 @@
     "success": true
   },
   "4091": {
-    "estoque": "16,517",
+    "estoque": "10,127",
     "success": true
   },
   "4092": {
-    "estoque": "73,160",
+    "estoque": "74,040",
     "success": true
   },
   "4094": {
-    "estoque": "1.488,000",
+    "estoque": "1.451,000",
     "success": true
   },
   "4095": {
-    "estoque": "282,000",
+    "estoque": "277,000",
     "success": true
   },
   "4098": {
@@ -3392,19 +3392,19 @@
     "success": true
   },
   "4106": {
-    "estoque": "155,000",
+    "estoque": "157,000",
     "success": true
   },
   "4110": {
-    "estoque": "1.302,000",
+    "estoque": "1.283,000",
     "success": true
   },
   "4117": {
-    "estoque": "175,000",
+    "estoque": "163,000",
     "success": true
   },
   "4118": {
-    "estoque": "656,000",
+    "estoque": "641,000",
     "success": true
   },
   "4119": {
@@ -3412,7 +3412,7 @@
     "success": true
   },
   "4121": {
-    "estoque": "958,000",
+    "estoque": "941,000",
     "success": true
   },
   "4124": {
@@ -3420,23 +3420,23 @@
     "success": true
   },
   "4126": {
-    "estoque": "522,000",
+    "estoque": "2.104,000",
     "success": true
   },
   "4130": {
-    "estoque": "205,000",
+    "estoque": "204,000",
     "success": true
   },
   "4134": {
-    "estoque": "991,000",
+    "estoque": "1.304,000",
     "success": true
   },
   "4135": {
-    "estoque": "2.616,000",
+    "estoque": "2.500,000",
     "success": true
   },
   "4138": {
-    "estoque": "235,000",
+    "estoque": "229,000",
     "success": true
   },
   "4140": {
@@ -3444,15 +3444,15 @@
     "success": true
   },
   "4148": {
-    "estoque": "136,000",
+    "estoque": "137,000",
     "success": true
   },
   "4151": {
-    "estoque": "7,197",
+    "estoque": "8,277",
     "success": true
   },
   "4152": {
-    "estoque": "1.785,000",
+    "estoque": "1.759,000",
     "success": true
   },
   "4157": {
@@ -3464,23 +3464,23 @@
     "success": true
   },
   "4160": {
-    "estoque": "519,000",
+    "estoque": "513,000",
     "success": true
   },
   "4221": {
-    "estoque": "2.113,000",
+    "estoque": "2.090,000",
     "success": true
   },
   "4224": {
-    "estoque": "286,000",
+    "estoque": "284,000",
     "success": true
   },
   "4225": {
-    "estoque": "24,000",
+    "estoque": "21,000",
     "success": true
   },
   "4231": {
-    "estoque": "1,000",
+    "estoque": "2,000",
     "success": true
   },
   "4237": {
@@ -3488,23 +3488,23 @@
     "success": true
   },
   "4242": {
-    "estoque": "18,000",
+    "estoque": "17,000",
     "success": true
   },
   "4245": {
-    "estoque": "33,000",
+    "estoque": "28,000",
     "success": true
   },
   "4252": {
-    "estoque": "1.159,251",
+    "estoque": "1.159,811",
     "success": true
   },
   "4254": {
-    "estoque": "338,000",
+    "estoque": "336,000",
     "success": true
   },
   "4256": {
-    "estoque": "86,000",
+    "estoque": "85,000",
     "success": true
   },
   "4257": {
@@ -3520,15 +3520,15 @@
     "success": true
   },
   "4260": {
-    "estoque": "2.421,000",
+    "estoque": "2.399,000",
     "success": true
   },
   "4261": {
-    "estoque": "37,000",
+    "estoque": "25,000",
     "success": true
   },
   "4265": {
-    "estoque": "818,000",
+    "estoque": "807,000",
     "success": true
   },
   "4266": {
@@ -3540,11 +3540,11 @@
     "success": true
   },
   "4284": {
-    "estoque": "581,000",
+    "estoque": "577,000",
     "success": true
   },
   "4295": {
-    "estoque": "50,000",
+    "estoque": "48,000",
     "success": true
   },
   "4296": {
@@ -3552,19 +3552,19 @@
     "success": true
   },
   "4297": {
-    "estoque": "17,000",
+    "estoque": "77,000",
     "success": true
   },
   "4298": {
-    "estoque": "68,000",
+    "estoque": "117,000",
     "success": true
   },
   "4299": {
-    "estoque": "328,000",
+    "estoque": "921,000",
     "success": true
   },
   "4311": {
-    "estoque": "303,000",
+    "estoque": "299,000",
     "success": true
   },
   "4312": {
@@ -3572,19 +3572,27 @@
     "success": true
   },
   "4313": {
-    "estoque": "40,800",
+    "estoque": "21,520",
     "success": true
   },
   "4319": {
-    "estoque": "5.385,011",
+    "estoque": "4.949,991",
     "success": true
   },
   "4320": {
-    "estoque": "334,990",
+    "estoque": "330,800",
+    "success": true
+  },
+  "4338": {
+    "estoque": "29,000",
+    "success": true
+  },
+  "4339": {
+    "estoque": "59,000",
     "success": true
   },
   "4354": {
-    "estoque": "121,000",
+    "estoque": "119,000",
     "success": true
   },
   "4363": {
@@ -3592,19 +3600,19 @@
     "success": true
   },
   "4364": {
-    "estoque": "556,000",
+    "estoque": "527,000",
     "success": true
   },
   "4365": {
-    "estoque": "3.882,000",
+    "estoque": "3.868,000",
     "success": true
   },
   "4371": {
-    "estoque": "618,000",
+    "estoque": "504,000",
     "success": true
   },
   "4372": {
-    "estoque": "26.736,606",
+    "estoque": "25.896,376",
     "success": true
   },
   "4375": {
@@ -3612,27 +3620,27 @@
     "success": true
   },
   "4376": {
-    "estoque": "965,000",
+    "estoque": "946,000",
     "success": true
   },
   "4377": {
-    "estoque": "1.120,000",
+    "estoque": "1.103,000",
     "success": true
   },
   "4378": {
-    "estoque": "315,000",
+    "estoque": "314,000",
     "success": true
   },
   "4380": {
-    "estoque": "377,000",
+    "estoque": "374,000",
     "success": true
   },
   "4385": {
-    "estoque": "431,000",
+    "estoque": "468,000",
     "success": true
   },
   "4389": {
-    "estoque": "460,000",
+    "estoque": "417,000",
     "success": true
   },
   "4392": {
@@ -3640,7 +3648,7 @@
     "success": true
   },
   "4397": {
-    "estoque": "14.224,000",
+    "estoque": "14.148,000",
     "success": true
   },
   "4419": {
@@ -3648,7 +3656,7 @@
     "success": true
   },
   "4436": {
-    "estoque": "34,000",
+    "estoque": "33,000",
     "success": true
   },
   "4439": {
@@ -3656,15 +3664,15 @@
     "success": true
   },
   "4440": {
-    "estoque": "244,000",
+    "estoque": "844,000",
     "success": true
   },
   "4441": {
-    "estoque": "292,000",
+    "estoque": "492,000",
     "success": true
   },
   "4446": {
-    "estoque": "251,000",
+    "estoque": "265,000",
     "success": true
   },
   "4447": {
@@ -3676,7 +3684,7 @@
     "success": true
   },
   "4456": {
-    "estoque": "710,000",
+    "estoque": "2.484,000",
     "success": true
   },
   "4475": {
@@ -3684,31 +3692,31 @@
     "success": true
   },
   "4483": {
-    "estoque": "62,000",
+    "estoque": "51,000",
     "success": true
   },
   "4486": {
-    "estoque": "177,000",
+    "estoque": "160,000",
     "success": true
   },
   "4487": {
-    "estoque": "428,000",
+    "estoque": "423,000",
     "success": true
   },
   "4489": {
-    "estoque": "37,460",
+    "estoque": "37,380",
     "success": true
   },
   "4490": {
-    "estoque": "165,000",
+    "estoque": "224,000",
     "success": true
   },
   "4492": {
-    "estoque": "3.507,000",
+    "estoque": "3.487,000",
     "success": true
   },
   "4494": {
-    "estoque": "20,000",
+    "estoque": "18,000",
     "success": true
   },
   "4496": {
@@ -3716,11 +3724,11 @@
     "success": true
   },
   "4497": {
-    "estoque": "8.856,000",
+    "estoque": "8.634,000",
     "success": true
   },
   "4500": {
-    "estoque": "680,000",
+    "estoque": "632,000",
     "success": true
   },
   "4542": {
@@ -3732,11 +3740,11 @@
     "success": true
   },
   "4548": {
-    "estoque": "174,000",
+    "estoque": "365,000",
     "success": true
   },
   "4552": {
-    "estoque": "181,000",
+    "estoque": "190,000",
     "success": true
   },
   "4560": {
@@ -3744,7 +3752,7 @@
     "success": true
   },
   "4561": {
-    "estoque": "61,000",
+    "estoque": "27,000",
     "success": true
   },
   "4564": {
@@ -3756,27 +3764,27 @@
     "success": true
   },
   "4579": {
-    "estoque": "187,000",
+    "estoque": "177,000",
     "success": true
   },
   "4581": {
-    "estoque": "58,000",
+    "estoque": "53,000",
     "success": true
   },
   "4587": {
-    "estoque": "195,000",
+    "estoque": "194,000",
     "success": true
   },
   "4595": {
-    "estoque": "1.146,000",
+    "estoque": "1.131,000",
     "success": true
   },
   "4597": {
-    "estoque": "253,000",
+    "estoque": "249,000",
     "success": true
   },
   "4606": {
-    "estoque": "42,000",
+    "estoque": "30,000",
     "success": true
   },
   "4609": {
@@ -3784,15 +3792,15 @@
     "success": true
   },
   "4630": {
-    "estoque": "1.458,000",
+    "estoque": "1.456,000",
     "success": true
   },
   "4631": {
-    "estoque": "125,000",
+    "estoque": "121,000",
     "success": true
   },
   "4651": {
-    "estoque": "46,000",
+    "estoque": "44,000",
     "success": true
   },
   "4652": {
@@ -3800,15 +3808,15 @@
     "success": true
   },
   "4653": {
-    "estoque": "655,000",
+    "estoque": "628,000",
     "success": true
   },
   "4654": {
-    "estoque": "594,000",
+    "estoque": "585,000",
     "success": true
   },
   "4659": {
-    "estoque": "5.808,000",
+    "estoque": "5.632,000",
     "success": true
   },
   "4660": {
@@ -3816,19 +3824,19 @@
     "success": true
   },
   "4661": {
-    "estoque": "7.597,870",
+    "estoque": "7.321,990",
     "success": true
   },
   "4663": {
-    "estoque": "221,000",
+    "estoque": "189,000",
     "success": true
   },
   "4667": {
-    "estoque": "0,048",
+    "estoque": "0,000",
     "success": true
   },
   "4672": {
-    "estoque": "797,000",
+    "estoque": "793,000",
     "success": true
   },
   "4681": {
@@ -3856,19 +3864,19 @@
     "success": true
   },
   "4710": {
-    "estoque": "439,000",
+    "estoque": "437,000",
     "success": true
   },
   "4712": {
-    "estoque": "1.565,000",
+    "estoque": "1.564,000",
     "success": true
   },
   "4721": {
-    "estoque": "571,000",
+    "estoque": "8.355,000",
     "success": true
   },
   "4722": {
-    "estoque": "22,000",
+    "estoque": "21,000",
     "success": true
   },
   "4723": {
@@ -3880,7 +3888,7 @@
     "success": true
   },
   "4727": {
-    "estoque": "9.174,000",
+    "estoque": "9.144,000",
     "success": true
   },
   "4734": {
@@ -3888,23 +3896,23 @@
     "success": true
   },
   "4740": {
-    "estoque": "1.371,000",
+    "estoque": "1.832,000",
     "success": true
   },
   "4748": {
-    "estoque": "70,000",
+    "estoque": "84,000",
     "success": true
   },
   "4749": {
-    "estoque": "51,000",
+    "estoque": "121,000",
     "success": true
   },
   "4755": {
-    "estoque": "285,000",
+    "estoque": "282,000",
     "success": true
   },
   "4756": {
-    "estoque": "45,000",
+    "estoque": "51,000",
     "success": true
   },
   "4757": {
@@ -3912,15 +3920,15 @@
     "success": true
   },
   "4761": {
-    "estoque": "1.819,000",
+    "estoque": "1.788,000",
     "success": true
   },
   "4766": {
-    "estoque": "2.557,000",
+    "estoque": "2.523,000",
     "success": true
   },
   "4775": {
-    "estoque": "1.931,000",
+    "estoque": "1.793,000",
     "success": true
   },
   "4782": {
@@ -3928,11 +3936,11 @@
     "success": true
   },
   "4785": {
-    "estoque": "906,000",
+    "estoque": "813,000",
     "success": true
   },
   "4786": {
-    "estoque": "15.242,000",
+    "estoque": "24.635,000",
     "success": true
   },
   "4804": {
@@ -3956,11 +3964,11 @@
     "success": true
   },
   "4819": {
-    "estoque": "107,000",
+    "estoque": "67,000",
     "success": true
   },
   "4831": {
-    "estoque": "1.247,000",
+    "estoque": "1.248,000",
     "success": true
   },
   "4841": {
@@ -3972,11 +3980,11 @@
     "success": true
   },
   "4845": {
-    "estoque": "375,000",
+    "estoque": "337,000",
     "success": true
   },
   "4853": {
-    "estoque": "989,000",
+    "estoque": "980,000",
     "success": true
   },
   "4857": {
@@ -3996,11 +4004,11 @@
     "success": true
   },
   "4864": {
-    "estoque": "923,000",
+    "estoque": "852,000",
     "success": true
   },
   "4865": {
-    "estoque": "383,000",
+    "estoque": "332,000",
     "success": true
   },
   "4867": {
@@ -4008,11 +4016,11 @@
     "success": true
   },
   "4868": {
-    "estoque": "356,290",
+    "estoque": "335,270",
     "success": true
   },
   "4874": {
-    "estoque": "290,000",
+    "estoque": "275,000",
     "success": true
   },
   "4876": {
@@ -4020,35 +4028,35 @@
     "success": true
   },
   "4883": {
-    "estoque": "511,214",
+    "estoque": "509,214",
     "success": true
   },
   "4884": {
-    "estoque": "396,607",
+    "estoque": "402,717",
     "success": true
   },
   "4885": {
-    "estoque": "3.699,000",
+    "estoque": "6.192,000",
     "success": true
   },
   "4888": {
-    "estoque": "154,000",
+    "estoque": "130,000",
     "success": true
   },
   "4893": {
-    "estoque": "445,000",
+    "estoque": "414,000",
     "success": true
   },
   "4900": {
-    "estoque": "733,000",
+    "estoque": "728,000",
     "success": true
   },
   "4901": {
-    "estoque": "938,000",
+    "estoque": "906,000",
     "success": true
   },
   "4902": {
-    "estoque": "623,000",
+    "estoque": "615,000",
     "success": true
   },
   "4903": {
@@ -4056,15 +4064,15 @@
     "success": true
   },
   "4914": {
-    "estoque": "13,520",
+    "estoque": "12,420",
     "success": true
   },
   "4915": {
-    "estoque": "5,000",
+    "estoque": "2.575,000",
     "success": true
   },
   "4917": {
-    "estoque": "0,000",
+    "estoque": "4,000",
     "success": true
   },
   "4919": {
@@ -4076,7 +4084,7 @@
     "success": true
   },
   "4939": {
-    "estoque": "298,000",
+    "estoque": "291,000",
     "success": true
   },
   "4941": {
@@ -4088,7 +4096,7 @@
     "success": true
   },
   "4950": {
-    "estoque": "627,000",
+    "estoque": "623,000",
     "success": true
   },
   "4953": {
@@ -4096,7 +4104,7 @@
     "success": true
   },
   "4959": {
-    "estoque": "1.775,000",
+    "estoque": "1.739,000",
     "success": true
   },
   "4963": {
@@ -4104,19 +4112,19 @@
     "success": true
   },
   "4967": {
-    "estoque": "1.127,000",
+    "estoque": "1.122,000",
     "success": true
   },
   "4968": {
-    "estoque": "6.922,000",
+    "estoque": "6.909,000",
     "success": true
   },
   "4969": {
-    "estoque": "153,000",
+    "estoque": "189,000",
     "success": true
   },
   "4970": {
-    "estoque": "161,000",
+    "estoque": "202,000",
     "success": true
   },
   "4973": {
@@ -4124,7 +4132,7 @@
     "success": true
   },
   "4976": {
-    "estoque": "92,540",
+    "estoque": "91,820",
     "success": true
   },
   "4978": {
@@ -4148,15 +4156,15 @@
     "success": true
   },
   "4986": {
-    "estoque": "875,246",
+    "estoque": "695,246",
     "success": true
   },
   "4987": {
-    "estoque": "67,906",
+    "estoque": "71,546",
     "success": true
   },
   "4988": {
-    "estoque": "2.706,000",
+    "estoque": "2.657,000",
     "success": true
   },
   "4989": {
@@ -4168,7 +4176,7 @@
     "success": true
   },
   "5000": {
-    "estoque": "22,260",
+    "estoque": "0,040",
     "success": true
   },
   "5001": {
@@ -4176,11 +4184,11 @@
     "success": true
   },
   "5002": {
-    "estoque": "3.319,000",
+    "estoque": "3.360,000",
     "success": true
   },
   "5003": {
-    "estoque": "1.610,000",
+    "estoque": "1.602,000",
     "success": true
   },
   "5004": {
@@ -4188,11 +4196,11 @@
     "success": true
   },
   "5005": {
-    "estoque": "30,930",
+    "estoque": "29,880",
     "success": true
   },
   "5008": {
-    "estoque": "9,980",
+    "estoque": "3,460",
     "success": true
   },
   "5010": {
@@ -4212,11 +4220,11 @@
     "success": true
   },
   "5017": {
-    "estoque": "568,780",
+    "estoque": "531,700",
     "success": true
   },
   "5019": {
-    "estoque": "524,000",
+    "estoque": "463,000",
     "success": true
   },
   "5022": {
@@ -4224,23 +4232,23 @@
     "success": true
   },
   "5026": {
-    "estoque": "213,000",
+    "estoque": "210,000",
     "success": true
   },
   "5027": {
-    "estoque": "170,000",
+    "estoque": "169,000",
     "success": true
   },
   "5034": {
-    "estoque": "83,900",
+    "estoque": "85,140",
     "success": true
   },
   "5041": {
-    "estoque": "83,000",
+    "estoque": "95,000",
     "success": true
   },
   "5046": {
-    "estoque": "299,000",
+    "estoque": "300,000",
     "success": true
   },
   "5059": {
@@ -4248,15 +4256,15 @@
     "success": true
   },
   "5061": {
-    "estoque": "312,000",
+    "estoque": "290,000",
     "success": true
   },
   "5062": {
-    "estoque": "1.533,520",
+    "estoque": "1.523,640",
     "success": true
   },
   "5065": {
-    "estoque": "502,000",
+    "estoque": "1.485,000",
     "success": true
   },
   "5067": {
@@ -4264,23 +4272,23 @@
     "success": true
   },
   "5068": {
-    "estoque": "3,000",
+    "estoque": "0,000",
     "success": true
   },
   "5071": {
-    "estoque": "438,768",
+    "estoque": "388,168",
     "success": true
   },
   "5072": {
-    "estoque": "727,360",
+    "estoque": "724,880",
     "success": true
   },
   "5075": {
-    "estoque": "115,000",
+    "estoque": "112,000",
     "success": true
   },
   "5090": {
-    "estoque": "1,080",
+    "estoque": "0,000",
     "success": true
   },
   "5091": {
@@ -4296,7 +4304,7 @@
     "success": true
   },
   "5097": {
-    "estoque": "1.411,000",
+    "estoque": "1.387,000",
     "success": true
   },
   "5102": {
@@ -4312,15 +4320,15 @@
     "success": true
   },
   "5117": {
-    "estoque": "500,000",
+    "estoque": "470,000",
     "success": true
   },
   "5124": {
-    "estoque": "545,000",
+    "estoque": "543,000",
     "success": true
   },
   "5126": {
-    "estoque": "498,990",
+    "estoque": "474,970",
     "success": true
   },
   "5128": {
@@ -4328,7 +4336,7 @@
     "success": true
   },
   "5129": {
-    "estoque": "113,376",
+    "estoque": "100,936",
     "success": true
   },
   "5131": {
@@ -4340,7 +4348,7 @@
     "success": true
   },
   "5135": {
-    "estoque": "350,000",
+    "estoque": "343,000",
     "success": true
   },
   "5136": {
@@ -4352,7 +4360,7 @@
     "success": true
   },
   "5146": {
-    "estoque": "214,000",
+    "estoque": "194,000",
     "success": true
   },
   "5156": {
@@ -4360,11 +4368,11 @@
     "success": true
   },
   "5157": {
-    "estoque": "16,000",
+    "estoque": "15,000",
     "success": true
   },
   "5158": {
-    "estoque": "1.504,000",
+    "estoque": "1.458,000",
     "success": true
   },
   "5160": {
@@ -4372,7 +4380,7 @@
     "success": true
   },
   "5161": {
-    "estoque": "73,000",
+    "estoque": "71,000",
     "success": true
   },
   "5168": {
@@ -4380,11 +4388,11 @@
     "success": true
   },
   "5185": {
-    "estoque": "497,974",
+    "estoque": "447,974",
     "success": true
   },
   "5200": {
-    "estoque": "57,000",
+    "estoque": "46,000",
     "success": true
   },
   "5201": {
@@ -4392,11 +4400,11 @@
     "success": true
   },
   "5202": {
-    "estoque": "94,000",
+    "estoque": "92,000",
     "success": true
   },
   "5203": {
-    "estoque": "57,000",
+    "estoque": "56,000",
     "success": true
   },
   "5205": {
@@ -4404,11 +4412,11 @@
     "success": true
   },
   "5209": {
-    "estoque": "26,000",
+    "estoque": "25,000",
     "success": true
   },
   "5211": {
-    "estoque": "28,000",
+    "estoque": "27,000",
     "success": true
   },
   "5212": {
@@ -4416,11 +4424,11 @@
     "success": true
   },
   "5216": {
-    "estoque": "204,000",
+    "estoque": "293,000",
     "success": true
   },
   "5217": {
-    "estoque": "138,000",
+    "estoque": "136,000",
     "success": true
   },
   "5218": {
@@ -4428,7 +4436,7 @@
     "success": true
   },
   "5219": {
-    "estoque": "362,000",
+    "estoque": "356,000",
     "success": true
   },
   "5221": {
@@ -4444,15 +4452,15 @@
     "success": true
   },
   "5235": {
-    "estoque": "131,000",
+    "estoque": "128,000",
     "success": true
   },
   "5237": {
-    "estoque": "400,000",
+    "estoque": "396,000",
     "success": true
   },
   "5242": {
-    "estoque": "239,000",
+    "estoque": "194,000",
     "success": true
   },
   "5243": {
@@ -4464,11 +4472,11 @@
     "success": true
   },
   "5246": {
-    "estoque": "323,000",
+    "estoque": "322,000",
     "success": true
   },
   "5256": {
-    "estoque": "124,000",
+    "estoque": "110,000",
     "success": true
   },
   "5265": {
@@ -4496,11 +4504,11 @@
     "success": true
   },
   "5296": {
-    "estoque": "125,164",
+    "estoque": "262,344",
     "success": true
   },
   "5299": {
-    "estoque": "322,000",
+    "estoque": "1.175,000",
     "success": true
   },
   "5307": {
@@ -4508,11 +4516,11 @@
     "success": true
   },
   "5317": {
-    "estoque": "461,000",
+    "estoque": "445,000",
     "success": true
   },
   "5333": {
-    "estoque": "573,000",
+    "estoque": "565,000",
     "success": true
   },
   "5336": {
@@ -4524,15 +4532,15 @@
     "success": true
   },
   "5343": {
-    "estoque": "535,000",
+    "estoque": "518,000",
     "success": true
   },
   "5346": {
-    "estoque": "156,000",
+    "estoque": "154,000",
     "success": true
   },
   "5347": {
-    "estoque": "155,000",
+    "estoque": "152,000",
     "success": true
   },
   "5348": {
@@ -4540,7 +4548,7 @@
     "success": true
   },
   "5349": {
-    "estoque": "0,000",
+    "estoque": "1,000",
     "success": true
   },
   "5351": {
@@ -4560,15 +4568,15 @@
     "success": true
   },
   "5377": {
-    "estoque": "636,000",
+    "estoque": "617,000",
     "success": true
   },
   "5378": {
-    "estoque": "2.054,000",
+    "estoque": "2.025,000",
     "success": true
   },
   "5383": {
-    "estoque": "374,000",
+    "estoque": "542,000",
     "success": true
   },
   "5384": {
@@ -4588,39 +4596,39 @@
     "success": true
   },
   "5404": {
-    "estoque": "50,940",
+    "estoque": "-0,220",
     "success": true
   },
   "5409": {
-    "estoque": "33,000",
+    "estoque": "32,000",
     "success": true
   },
   "5412": {
-    "estoque": "226,000",
+    "estoque": "221,000",
     "success": true
   },
   "5418": {
-    "estoque": "320,000",
+    "estoque": "307,000",
     "success": true
   },
   "5419": {
-    "estoque": "1.807,000",
+    "estoque": "1.790,000",
     "success": true
   },
   "5420": {
-    "estoque": "5.267,000",
+    "estoque": "5.251,000",
     "success": true
   },
   "5424": {
-    "estoque": "77,000",
+    "estoque": "76,000",
     "success": true
   },
   "5425": {
-    "estoque": "409,000",
+    "estoque": "399,000",
     "success": true
   },
   "5429": {
-    "estoque": "221,000",
+    "estoque": "199,000",
     "success": true
   },
   "5430": {
@@ -4628,7 +4636,7 @@
     "success": true
   },
   "5431": {
-    "estoque": "1,000",
+    "estoque": "235,000",
     "success": true
   },
   "5433": {
@@ -4636,7 +4644,7 @@
     "success": true
   },
   "5437": {
-    "estoque": "324,000",
+    "estoque": "317,000",
     "success": true
   },
   "5441": {
@@ -4648,15 +4656,15 @@
     "success": true
   },
   "5444": {
-    "estoque": "346,000",
+    "estoque": "326,000",
     "success": true
   },
   "5445": {
-    "estoque": "91,000",
+    "estoque": "89,000",
     "success": true
   },
   "5448": {
-    "estoque": "96,530",
+    "estoque": "77,370",
     "success": true
   },
   "5459": {
@@ -4664,7 +4672,7 @@
     "success": true
   },
   "5462": {
-    "estoque": "0,000",
+    "estoque": "427,520",
     "success": true
   },
   "5463": {
@@ -4672,47 +4680,47 @@
     "success": true
   },
   "5468": {
-    "estoque": "12,000",
+    "estoque": "137,000",
     "success": true
   },
   "5469": {
-    "estoque": "950,000",
+    "estoque": "938,000",
     "success": true
   },
   "5470": {
-    "estoque": "86,000",
+    "estoque": "95,000",
     "success": true
   },
   "5471": {
-    "estoque": "168,000",
+    "estoque": "163,000",
     "success": true
   },
   "5480": {
-    "estoque": "30,000",
+    "estoque": "29,000",
     "success": true
   },
   "5483": {
-    "estoque": "98,000",
+    "estoque": "56,000",
     "success": true
   },
   "5484": {
-    "estoque": "39,000",
+    "estoque": "34,000",
     "success": true
   },
   "5485": {
-    "estoque": "103,000",
+    "estoque": "99,000",
     "success": true
   },
   "5486": {
-    "estoque": "531,000",
+    "estoque": "526,000",
     "success": true
   },
   "5487": {
-    "estoque": "441,000",
+    "estoque": "437,000",
     "success": true
   },
   "5488": {
-    "estoque": "287,000",
+    "estoque": "273,000",
     "success": true
   },
   "5492": {
@@ -4720,11 +4728,11 @@
     "success": true
   },
   "5493": {
-    "estoque": "76,000",
+    "estoque": "74,000",
     "success": true
   },
   "5494": {
-    "estoque": "549,000",
+    "estoque": "535,000",
     "success": true
   },
   "5495": {
@@ -4732,7 +4740,7 @@
     "success": true
   },
   "5498": {
-    "estoque": "87,000",
+    "estoque": "35,000",
     "success": true
   },
   "5504": {
@@ -4740,15 +4748,15 @@
     "success": true
   },
   "5509": {
-    "estoque": "704,000",
+    "estoque": "684,000",
     "success": true
   },
   "5512": {
-    "estoque": "723,000",
+    "estoque": "717,000",
     "success": true
   },
   "5516": {
-    "estoque": "2.464,000",
+    "estoque": "2.443,000",
     "success": true
   },
   "5517": {
@@ -4756,7 +4764,7 @@
     "success": true
   },
   "5541": {
-    "estoque": "417,000",
+    "estoque": "415,000",
     "success": true
   },
   "5554": {
@@ -4784,11 +4792,11 @@
     "success": true
   },
   "5583": {
-    "estoque": "150,000",
+    "estoque": "149,000",
     "success": true
   },
   "5585": {
-    "estoque": "195,000",
+    "estoque": "344,000",
     "success": true
   },
   "5607": {
@@ -4800,7 +4808,7 @@
     "success": true
   },
   "5619": {
-    "estoque": "1.726,000",
+    "estoque": "1.654,000",
     "success": true
   },
   "5629": {
@@ -4812,7 +4820,7 @@
     "success": true
   },
   "5648": {
-    "estoque": "474,000",
+    "estoque": "470,000",
     "success": true
   },
   "5651": {
@@ -4820,11 +4828,11 @@
     "success": true
   },
   "5656": {
-    "estoque": "5.104,000",
+    "estoque": "5.102,000",
     "success": true
   },
   "5657": {
-    "estoque": "1.964,000",
+    "estoque": "1.832,000",
     "success": true
   },
   "5661": {
@@ -4832,7 +4840,7 @@
     "success": true
   },
   "5664": {
-    "estoque": "531,000",
+    "estoque": "532,000",
     "success": true
   },
   "5665": {
@@ -4840,7 +4848,7 @@
     "success": true
   },
   "5675": {
-    "estoque": "1.470,000",
+    "estoque": "3.244,000",
     "success": true
   },
   "5684": {
@@ -4852,7 +4860,7 @@
     "success": true
   },
   "5691": {
-    "estoque": "565,000",
+    "estoque": "827,000",
     "success": true
   },
   "5692": {
@@ -4860,11 +4868,11 @@
     "success": true
   },
   "5693": {
-    "estoque": "1.284,000",
+    "estoque": "1.929,000",
     "success": true
   },
   "5697": {
-    "estoque": "2.708,000",
+    "estoque": "2.603,000",
     "success": true
   },
   "5712": {
@@ -4872,19 +4880,19 @@
     "success": true
   },
   "5723": {
-    "estoque": "111,000",
+    "estoque": "177,000",
     "success": true
   },
   "5724": {
-    "estoque": "2.374,000",
+    "estoque": "2.324,000",
     "success": true
   },
   "5726": {
-    "estoque": "6.906,000",
+    "estoque": "6.774,000",
     "success": true
   },
   "5727": {
-    "estoque": "3.723,000",
+    "estoque": "3.674,000",
     "success": true
   },
   "5729": {
@@ -4892,31 +4900,31 @@
     "success": true
   },
   "5737": {
-    "estoque": "1.677,000",
+    "estoque": "1.663,000",
     "success": true
   },
   "5739": {
-    "estoque": "490,000",
+    "estoque": "484,000",
     "success": true
   },
   "5740": {
-    "estoque": "456,000",
+    "estoque": "422,000",
     "success": true
   },
   "5741": {
-    "estoque": "3.089,284",
+    "estoque": "2.978,768",
     "success": true
   },
   "5750": {
-    "estoque": "12.028,293",
+    "estoque": "12.029,713",
     "success": true
   },
   "5752": {
-    "estoque": "522,000",
+    "estoque": "514,000",
     "success": true
   },
   "5761": {
-    "estoque": "693,865",
+    "estoque": "708,765",
     "success": true
   },
   "5770": {
@@ -4928,7 +4936,7 @@
     "success": true
   },
   "5788": {
-    "estoque": "329,000",
+    "estoque": "341,000",
     "success": true
   },
   "5792": {
@@ -4944,15 +4952,15 @@
     "success": true
   },
   "5815": {
-    "estoque": "1.818,000",
+    "estoque": "1.791,000",
     "success": true
   },
   "5828": {
-    "estoque": "267,000",
+    "estoque": "263,000",
     "success": true
   },
   "5829": {
-    "estoque": "32,040",
+    "estoque": "32,260",
     "success": true
   },
   "5836": {
@@ -4960,19 +4968,19 @@
     "success": true
   },
   "5837": {
-    "estoque": "1.132,000",
+    "estoque": "1.117,000",
     "success": true
   },
   "5838": {
-    "estoque": "900,000",
+    "estoque": "890,000",
     "success": true
   },
   "5842": {
-    "estoque": "105,000",
+    "estoque": "104,000",
     "success": true
   },
   "5845": {
-    "estoque": "302,000",
+    "estoque": "287,000",
     "success": true
   },
   "5847": {
@@ -4988,7 +4996,7 @@
     "success": true
   },
   "5855": {
-    "estoque": "1,000",
+    "estoque": "11,000",
     "success": true
   },
   "5856": {
@@ -4996,7 +5004,7 @@
     "success": true
   },
   "5865": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "5873": {
@@ -5008,15 +5016,15 @@
     "success": true
   },
   "5878": {
-    "estoque": "29,000",
+    "estoque": "25,000",
     "success": true
   },
   "5887": {
-    "estoque": "505,000",
+    "estoque": "499,000",
     "success": true
   },
   "5889": {
-    "estoque": "1.497,000",
+    "estoque": "1.380,000",
     "success": true
   },
   "5905": {
@@ -5024,19 +5032,19 @@
     "success": true
   },
   "5908": {
-    "estoque": "1.378,570",
+    "estoque": "1.349,710",
     "success": true
   },
   "5909": {
-    "estoque": "6.699,773",
+    "estoque": "6.633,053",
     "success": true
   },
   "5915": {
-    "estoque": "1.319,000",
+    "estoque": "1.318,000",
     "success": true
   },
   "5921": {
-    "estoque": "82,000",
+    "estoque": "78,000",
     "success": true
   },
   "5927": {
@@ -5044,19 +5052,19 @@
     "success": true
   },
   "5933": {
-    "estoque": "240,000",
+    "estoque": "239,000",
     "success": true
   },
   "5935": {
-    "estoque": "90,000",
+    "estoque": "91,000",
     "success": true
   },
   "5936": {
-    "estoque": "347,000",
+    "estoque": "332,000",
     "success": true
   },
   "5943": {
-    "estoque": "73,000",
+    "estoque": "4,000",
     "success": true
   },
   "5944": {
@@ -5084,11 +5092,11 @@
     "success": true
   },
   "5964": {
-    "estoque": "117,000",
+    "estoque": "100,000",
     "success": true
   },
   "5976": {
-    "estoque": "544,000",
+    "estoque": "520,000",
     "success": true
   },
   "5984": {
@@ -5096,23 +5104,23 @@
     "success": true
   },
   "5985": {
-    "estoque": "18.092,000",
+    "estoque": "17.750,000",
     "success": true
   },
   "5988": {
-    "estoque": "1.011,000",
+    "estoque": "878,000",
     "success": true
   },
   "5992": {
-    "estoque": "200,000",
+    "estoque": "184,000",
     "success": true
   },
   "5993": {
-    "estoque": "80,000",
+    "estoque": "76,000",
     "success": true
   },
   "5998": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "6004": {
@@ -5152,7 +5160,7 @@
     "success": true
   },
   "6032": {
-    "estoque": "38,000",
+    "estoque": "36,000",
     "success": true
   },
   "6043": {
@@ -5160,15 +5168,15 @@
     "success": true
   },
   "6044": {
-    "estoque": "28,480",
+    "estoque": "46,590",
     "success": true
   },
   "6046": {
-    "estoque": "932,000",
+    "estoque": "926,000",
     "success": true
   },
   "6051": {
-    "estoque": "554,000",
+    "estoque": "548,000",
     "success": true
   },
   "6055": {
@@ -5184,15 +5192,15 @@
     "success": true
   },
   "6077": {
-    "estoque": "756,000",
+    "estoque": "707,000",
     "success": true
   },
   "6080": {
-    "estoque": "634,000",
+    "estoque": "567,000",
     "success": true
   },
   "6083": {
-    "estoque": "618,000",
+    "estoque": "613,000",
     "success": true
   },
   "6088": {
@@ -5208,11 +5216,11 @@
     "success": true
   },
   "6109": {
-    "estoque": "34,000",
+    "estoque": "154,000",
     "success": true
   },
   "6122": {
-    "estoque": "39,000",
+    "estoque": "9,000",
     "success": true
   },
   "6133": {
@@ -5232,15 +5240,15 @@
     "success": true
   },
   "6142": {
-    "estoque": "1.074,000",
+    "estoque": "1.098,000",
     "success": true
   },
   "6145": {
-    "estoque": "73,000",
+    "estoque": "79,000",
     "success": true
   },
   "6147": {
-    "estoque": "4.101,000",
+    "estoque": "4.017,000",
     "success": true
   },
   "6148": {
@@ -5248,19 +5256,19 @@
     "success": true
   },
   "6150": {
-    "estoque": "349,000",
+    "estoque": "348,000",
     "success": true
   },
   "6152": {
-    "estoque": "357,000",
+    "estoque": "347,000",
     "success": true
   },
   "6153": {
-    "estoque": "80,000",
+    "estoque": "150,000",
     "success": true
   },
   "6154": {
-    "estoque": "47,000",
+    "estoque": "44,000",
     "success": true
   },
   "6155": {
@@ -5272,7 +5280,7 @@
     "success": true
   },
   "6166": {
-    "estoque": "34.480,000",
+    "estoque": "33.973,000",
     "success": true
   },
   "6169": {
@@ -5280,11 +5288,11 @@
     "success": true
   },
   "6175": {
-    "estoque": "544,000",
+    "estoque": "538,000",
     "success": true
   },
   "6176": {
-    "estoque": "1.031,000",
+    "estoque": "1.022,000",
     "success": true
   },
   "6177": {
@@ -5296,7 +5304,7 @@
     "success": true
   },
   "6188": {
-    "estoque": "77,000",
+    "estoque": "79,000",
     "success": true
   },
   "6189": {
@@ -5304,23 +5312,23 @@
     "success": true
   },
   "6190": {
-    "estoque": "106,000",
+    "estoque": "100,000",
     "success": true
   },
   "6208": {
-    "estoque": "644,000",
+    "estoque": "634,000",
     "success": true
   },
   "6213": {
-    "estoque": "333,000",
+    "estoque": "357,000",
     "success": true
   },
   "6214": {
-    "estoque": "226,000",
+    "estoque": "221,000",
     "success": true
   },
   "6223": {
-    "estoque": "1.043,680",
+    "estoque": "930,250",
     "success": true
   },
   "6246": {
@@ -5332,15 +5340,15 @@
     "success": true
   },
   "6248": {
-    "estoque": "2.180,000",
+    "estoque": "3.290,000",
     "success": true
   },
   "6249": {
-    "estoque": "314,000",
+    "estoque": "312,000",
     "success": true
   },
   "6258": {
-    "estoque": "269,000",
+    "estoque": "509,000",
     "success": true
   },
   "6262": {
@@ -5348,15 +5356,15 @@
     "success": true
   },
   "6263": {
-    "estoque": "42,000",
+    "estoque": "38,000",
     "success": true
   },
   "6266": {
-    "estoque": "2.389,000",
+    "estoque": "2.079,000",
     "success": true
   },
   "6267": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "6268": {
@@ -5368,35 +5376,35 @@
     "success": true
   },
   "6270": {
-    "estoque": "424,000",
+    "estoque": "410,000",
     "success": true
   },
   "6271": {
-    "estoque": "96,000",
+    "estoque": "81,000",
     "success": true
   },
   "6272": {
-    "estoque": "431,000",
+    "estoque": "409,000",
     "success": true
   },
   "6275": {
-    "estoque": "42,000",
+    "estoque": "778,000",
     "success": true
   },
   "6279": {
-    "estoque": "187,000",
+    "estoque": "171,000",
     "success": true
   },
   "6281": {
-    "estoque": "248,000",
+    "estoque": "234,000",
     "success": true
   },
   "6286": {
-    "estoque": "102,000",
+    "estoque": "96,000",
     "success": true
   },
   "6287": {
-    "estoque": "657,000",
+    "estoque": "551,000",
     "success": true
   },
   "6291": {
@@ -5412,7 +5420,7 @@
     "success": true
   },
   "6296": {
-    "estoque": "47,000",
+    "estoque": "43,000",
     "success": true
   },
   "6305": {
@@ -5420,15 +5428,15 @@
     "success": true
   },
   "6307": {
-    "estoque": "1.637,000",
+    "estoque": "1.619,000",
     "success": true
   },
   "6309": {
-    "estoque": "923,000",
+    "estoque": "917,000",
     "success": true
   },
   "6312": {
-    "estoque": "2.447,000",
+    "estoque": "2.380,000",
     "success": true
   },
   "6323": {
@@ -5436,7 +5444,7 @@
     "success": true
   },
   "6332": {
-    "estoque": "288,000",
+    "estoque": "279,000",
     "success": true
   },
   "6334": {
@@ -5444,7 +5452,7 @@
     "success": true
   },
   "6335": {
-    "estoque": "95,000",
+    "estoque": "75,000",
     "success": true
   },
   "6336": {
@@ -5456,11 +5464,11 @@
     "success": true
   },
   "6354": {
-    "estoque": "578,000",
+    "estoque": "557,000",
     "success": true
   },
   "6356": {
-    "estoque": "25,000",
+    "estoque": "15,000",
     "success": true
   },
   "6358": {
@@ -5472,11 +5480,11 @@
     "success": true
   },
   "6363": {
-    "estoque": "226,000",
+    "estoque": "217,000",
     "success": true
   },
   "6367": {
-    "estoque": "264,000",
+    "estoque": "260,000",
     "success": true
   },
   "6370": {
@@ -5484,35 +5492,35 @@
     "success": true
   },
   "6376": {
-    "estoque": "172,610",
+    "estoque": "173,590",
     "success": true
   },
   "6377": {
-    "estoque": "179,000",
+    "estoque": "176,000",
     "success": true
   },
   "6381": {
-    "estoque": "229,000",
+    "estoque": "218,000",
     "success": true
   },
   "6382": {
-    "estoque": "167,000",
+    "estoque": "400,000",
     "success": true
   },
   "6387": {
-    "estoque": "339,000",
+    "estoque": "338,000",
     "success": true
   },
   "6388": {
-    "estoque": "1.131,000",
+    "estoque": "1.092,000",
     "success": true
   },
   "6392": {
-    "estoque": "305,000",
+    "estoque": "293,000",
     "success": true
   },
   "6393": {
-    "estoque": "248,000",
+    "estoque": "409,000",
     "success": true
   },
   "6397": {
@@ -5524,7 +5532,7 @@
     "success": true
   },
   "6403": {
-    "estoque": "953,000",
+    "estoque": "1.164,000",
     "success": true
   },
   "6404": {
@@ -5544,19 +5552,19 @@
     "success": true
   },
   "6412": {
-    "estoque": "603,000",
+    "estoque": "598,000",
     "success": true
   },
   "6419": {
-    "estoque": "381,000",
+    "estoque": "369,000",
     "success": true
   },
   "6421": {
-    "estoque": "2.236,000",
+    "estoque": "2.056,000",
     "success": true
   },
   "6422": {
-    "estoque": "1.120,000",
+    "estoque": "2.038,000",
     "success": true
   },
   "6423": {
@@ -5580,11 +5588,11 @@
     "success": true
   },
   "6448": {
-    "estoque": "1.431,000",
+    "estoque": "1.397,000",
     "success": true
   },
   "6451": {
-    "estoque": "1.595,000",
+    "estoque": "1.815,000",
     "success": true
   },
   "6453": {
@@ -5596,7 +5604,7 @@
     "success": true
   },
   "6466": {
-    "estoque": "179,000",
+    "estoque": "174,000",
     "success": true
   },
   "6467": {
@@ -5604,11 +5612,11 @@
     "success": true
   },
   "6475": {
-    "estoque": "301,000",
+    "estoque": "297,000",
     "success": true
   },
   "6476": {
-    "estoque": "237,000",
+    "estoque": "233,000",
     "success": true
   },
   "6477": {
@@ -5616,7 +5624,7 @@
     "success": true
   },
   "6480": {
-    "estoque": "848,000",
+    "estoque": "837,000",
     "success": true
   },
   "6484": {
@@ -5624,7 +5632,7 @@
     "success": true
   },
   "6486": {
-    "estoque": "200,000",
+    "estoque": "196,000",
     "success": true
   },
   "6487": {
@@ -5632,23 +5640,23 @@
     "success": true
   },
   "6488": {
-    "estoque": "1.571,000",
+    "estoque": "1.521,000",
     "success": true
   },
   "6492": {
-    "estoque": "274,000",
+    "estoque": "268,000",
     "success": true
   },
   "6496": {
-    "estoque": "14.376,000",
+    "estoque": "14.339,000",
     "success": true
   },
   "6499": {
-    "estoque": "267,000",
+    "estoque": "264,000",
     "success": true
   },
   "6511": {
-    "estoque": "2.819,000",
+    "estoque": "2.799,000",
     "success": true
   },
   "6513": {
@@ -5664,19 +5672,19 @@
     "success": true
   },
   "6520": {
-    "estoque": "1.736,000",
+    "estoque": "2.158,000",
     "success": true
   },
   "6521": {
-    "estoque": "4.882,000",
+    "estoque": "6.064,000",
     "success": true
   },
   "6522": {
-    "estoque": "1.139,000",
+    "estoque": "1.363,000",
     "success": true
   },
   "6526": {
-    "estoque": "349,000",
+    "estoque": "347,000",
     "success": true
   },
   "6527": {
@@ -5684,19 +5692,19 @@
     "success": true
   },
   "6528": {
-    "estoque": "1.005,000",
+    "estoque": "1.003,000",
     "success": true
   },
   "6529": {
-    "estoque": "57,000",
+    "estoque": "59,000",
     "success": true
   },
   "6536": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "6541": {
-    "estoque": "4.205,640",
+    "estoque": "3.855,580",
     "success": true
   },
   "6544": {
@@ -5704,7 +5712,7 @@
     "success": true
   },
   "6545": {
-    "estoque": "341,000",
+    "estoque": "336,000",
     "success": true
   },
   "6552": {
@@ -5716,19 +5724,19 @@
     "success": true
   },
   "6557": {
-    "estoque": "550,000",
+    "estoque": "556,000",
     "success": true
   },
   "6569": {
-    "estoque": "42,000",
+    "estoque": "41,000",
     "success": true
   },
   "6574": {
-    "estoque": "44,000",
+    "estoque": "40,000",
     "success": true
   },
   "6575": {
-    "estoque": "77,000",
+    "estoque": "70,000",
     "success": true
   },
   "6578": {
@@ -5736,11 +5744,11 @@
     "success": true
   },
   "6579": {
-    "estoque": "1.985,000",
+    "estoque": "1.899,000",
     "success": true
   },
   "6582": {
-    "estoque": "487,000",
+    "estoque": "485,000",
     "success": true
   },
   "6583": {
@@ -5748,15 +5756,15 @@
     "success": true
   },
   "6585": {
-    "estoque": "180,000",
+    "estoque": "176,000",
     "success": true
   },
   "6604": {
-    "estoque": "488,000",
+    "estoque": "481,000",
     "success": true
   },
   "6625": {
-    "estoque": "36,000",
+    "estoque": "29,000",
     "success": true
   },
   "6636": {
@@ -5772,15 +5780,15 @@
     "success": true
   },
   "6651": {
-    "estoque": "1.112,160",
+    "estoque": "1.103,720",
     "success": true
   },
   "6653": {
-    "estoque": "300,000",
+    "estoque": "289,000",
     "success": true
   },
   "6657": {
-    "estoque": "0,300",
+    "estoque": "1.878,190",
     "success": true
   },
   "6658": {
@@ -5792,11 +5800,11 @@
     "success": true
   },
   "6747": {
-    "estoque": "3,760",
+    "estoque": "0,000",
     "success": true
   },
   "6753": {
-    "estoque": "136,000",
+    "estoque": "135,000",
     "success": true
   },
   "6755": {
@@ -5804,7 +5812,7 @@
     "success": true
   },
   "6757": {
-    "estoque": "676,000",
+    "estoque": "661,000",
     "success": true
   },
   "6758": {
@@ -5816,15 +5824,15 @@
     "success": true
   },
   "6760": {
-    "estoque": "73,000",
+    "estoque": "68,000",
     "success": true
   },
   "6761": {
-    "estoque": "359,000",
+    "estoque": "357,000",
     "success": true
   },
   "6764": {
-    "estoque": "12,510",
+    "estoque": "1,140",
     "success": true
   },
   "6766": {
@@ -5832,7 +5840,7 @@
     "success": true
   },
   "6767": {
-    "estoque": "2.374,000",
+    "estoque": "2.285,000",
     "success": true
   },
   "6773": {
@@ -5848,7 +5856,7 @@
     "success": true
   },
   "6790": {
-    "estoque": "6.722,700",
+    "estoque": "6.604,010",
     "success": true
   },
   "6791": {
@@ -5860,23 +5868,23 @@
     "success": true
   },
   "6793": {
-    "estoque": "237,000",
+    "estoque": "236,000",
     "success": true
   },
   "6809": {
-    "estoque": "71,000",
+    "estoque": "69,000",
     "success": true
   },
   "6810": {
-    "estoque": "90,000",
+    "estoque": "84,000",
     "success": true
   },
   "6811": {
-    "estoque": "76,000",
+    "estoque": "73,000",
     "success": true
   },
   "6815": {
-    "estoque": "1.613,000",
+    "estoque": "1.590,000",
     "success": true
   },
   "6816": {
@@ -5884,7 +5892,7 @@
     "success": true
   },
   "6824": {
-    "estoque": "469,000",
+    "estoque": "457,000",
     "success": true
   },
   "6835": {
@@ -5892,35 +5900,35 @@
     "success": true
   },
   "6838": {
-    "estoque": "4.575,000",
+    "estoque": "4.578,000",
     "success": true
   },
   "6839": {
-    "estoque": "1.668,000",
+    "estoque": "2.695,000",
     "success": true
   },
   "6842": {
-    "estoque": "432,000",
+    "estoque": "1.620,000",
     "success": true
   },
   "6843": {
-    "estoque": "1,000",
+    "estoque": "1.044,000",
     "success": true
   },
   "6844": {
-    "estoque": "86,000",
+    "estoque": "94,000",
     "success": true
   },
   "6852": {
-    "estoque": "2.280,000",
+    "estoque": "2.274,000",
     "success": true
   },
   "6853": {
-    "estoque": "820,000",
+    "estoque": "799,000",
     "success": true
   },
   "6855": {
-    "estoque": "2.255,000",
+    "estoque": "2.196,000",
     "success": true
   },
   "6861": {
@@ -5928,7 +5936,7 @@
     "success": true
   },
   "6878": {
-    "estoque": "153,170",
+    "estoque": "88,940",
     "success": true
   },
   "6900": {
@@ -5936,7 +5944,7 @@
     "success": true
   },
   "6904": {
-    "estoque": "259,000",
+    "estoque": "247,000",
     "success": true
   },
   "6907": {
@@ -5944,15 +5952,15 @@
     "success": true
   },
   "6908": {
-    "estoque": "611,000",
+    "estoque": "608,000",
     "success": true
   },
   "6910": {
-    "estoque": "176,000",
+    "estoque": "170,000",
     "success": true
   },
   "6918": {
-    "estoque": "1.493,000",
+    "estoque": "1.417,000",
     "success": true
   },
   "6919": {
@@ -5960,7 +5968,7 @@
     "success": true
   },
   "6920": {
-    "estoque": "335,000",
+    "estoque": "334,000",
     "success": true
   },
   "6923": {
@@ -5968,15 +5976,15 @@
     "success": true
   },
   "6924": {
-    "estoque": "0,000",
+    "estoque": "8,000",
     "success": true
   },
   "6925": {
-    "estoque": "18,000",
+    "estoque": "14,000",
     "success": true
   },
   "6934": {
-    "estoque": "1.893,000",
+    "estoque": "1.891,000",
     "success": true
   },
   "6943": {
@@ -5984,7 +5992,7 @@
     "success": true
   },
   "6956": {
-    "estoque": "175,000",
+    "estoque": "171,000",
     "success": true
   },
   "6958": {
@@ -5996,11 +6004,11 @@
     "success": true
   },
   "6968": {
-    "estoque": "638,000",
+    "estoque": "608,000",
     "success": true
   },
   "6970": {
-    "estoque": "1.080,000",
+    "estoque": "892,000",
     "success": true
   },
   "6975": {
@@ -6012,7 +6020,7 @@
     "success": true
   },
   "6979": {
-    "estoque": "1.674,660",
+    "estoque": "1.651,660",
     "success": true
   },
   "7005": {
@@ -6020,7 +6028,7 @@
     "success": true
   },
   "7006": {
-    "estoque": "112,000",
+    "estoque": "110,000",
     "success": true
   },
   "7007": {
@@ -6028,7 +6036,7 @@
     "success": true
   },
   "7008": {
-    "estoque": "383,000",
+    "estoque": "513,000",
     "success": true
   },
   "7011": {
@@ -6036,7 +6044,7 @@
     "success": true
   },
   "7018": {
-    "estoque": "498,940",
+    "estoque": "469,900",
     "success": true
   },
   "7031": {
@@ -6044,7 +6052,7 @@
     "success": true
   },
   "7046": {
-    "estoque": "2.732,000",
+    "estoque": "2.640,000",
     "success": true
   },
   "7053": {
@@ -6052,19 +6060,19 @@
     "success": true
   },
   "7056": {
-    "estoque": "1.183,000",
+    "estoque": "1.114,000",
     "success": true
   },
   "7057": {
-    "estoque": "344,000",
+    "estoque": "817,000",
     "success": true
   },
   "7058": {
-    "estoque": "577,000",
+    "estoque": "1.581,000",
     "success": true
   },
   "7061": {
-    "estoque": "189,000",
+    "estoque": "185,000",
     "success": true
   },
   "7062": {
@@ -6072,23 +6080,23 @@
     "success": true
   },
   "7063": {
-    "estoque": "695,000",
+    "estoque": "681,000",
     "success": true
   },
   "7064": {
-    "estoque": "93,000",
+    "estoque": "90,000",
     "success": true
   },
   "7065": {
-    "estoque": "6.479,000",
+    "estoque": "6.465,000",
     "success": true
   },
   "7070": {
-    "estoque": "462,000",
+    "estoque": "7.961,000",
     "success": true
   },
   "7073": {
-    "estoque": "481,000",
+    "estoque": "480,000",
     "success": true
   },
   "7074": {
@@ -6096,19 +6104,19 @@
     "success": true
   },
   "7075": {
-    "estoque": "40,000",
+    "estoque": "41,000",
     "success": true
   },
   "7080": {
-    "estoque": "3.061,000",
+    "estoque": "3.059,000",
     "success": true
   },
   "7082": {
-    "estoque": "351,710",
+    "estoque": "333,240",
     "success": true
   },
   "7083": {
-    "estoque": "11,668",
+    "estoque": "14,668",
     "success": true
   },
   "7084": {
@@ -6116,11 +6124,11 @@
     "success": true
   },
   "7085": {
-    "estoque": "0,380",
+    "estoque": "0,000",
     "success": true
   },
   "7087": {
-    "estoque": "531,000",
+    "estoque": "504,000",
     "success": true
   },
   "7089": {
@@ -6132,27 +6140,27 @@
     "success": true
   },
   "7100": {
-    "estoque": "2,928",
+    "estoque": "20,928",
     "success": true
   },
   "7102": {
-    "estoque": "1.020,000",
+    "estoque": "990,000",
     "success": true
   },
   "7105": {
-    "estoque": "797,000",
+    "estoque": "791,000",
     "success": true
   },
   "7108": {
-    "estoque": "450,000",
+    "estoque": "369,000",
     "success": true
   },
   "7109": {
-    "estoque": "0,000",
+    "estoque": "2.869,000",
     "success": true
   },
   "7110": {
-    "estoque": "607,000",
+    "estoque": "591,000",
     "success": true
   },
   "7114": {
@@ -6164,15 +6172,15 @@
     "success": true
   },
   "7120": {
-    "estoque": "165,240",
+    "estoque": "155,480",
     "success": true
   },
   "7121": {
-    "estoque": "143,860",
+    "estoque": "141,860",
     "success": true
   },
   "7126": {
-    "estoque": "106,390",
+    "estoque": "106,490",
     "success": true
   },
   "7127": {
@@ -6180,11 +6188,11 @@
     "success": true
   },
   "7128": {
-    "estoque": "74,570",
+    "estoque": "65,570",
     "success": true
   },
   "7129": {
-    "estoque": "215,720",
+    "estoque": "216,300",
     "success": true
   },
   "7134": {
@@ -6192,11 +6200,11 @@
     "success": true
   },
   "7135": {
-    "estoque": "63,000",
+    "estoque": "52,000",
     "success": true
   },
   "7139": {
-    "estoque": "10.084,690",
+    "estoque": "9.749,310",
     "success": true
   },
   "7142": {
@@ -6212,43 +6220,43 @@
     "success": true
   },
   "7148": {
-    "estoque": "381,000",
+    "estoque": "362,000",
     "success": true
   },
   "7167": {
-    "estoque": "93,000",
+    "estoque": "71,000",
     "success": true
   },
   "7190": {
-    "estoque": "972,000",
+    "estoque": "951,000",
     "success": true
   },
   "7191": {
-    "estoque": "2.731,000",
+    "estoque": "2.648,000",
     "success": true
   },
   "7192": {
-    "estoque": "2.557,000",
+    "estoque": "2.495,000",
     "success": true
   },
   "7193": {
-    "estoque": "51,000",
+    "estoque": "138,000",
     "success": true
   },
   "7195": {
-    "estoque": "23,000",
+    "estoque": "24,000",
     "success": true
   },
   "7196": {
-    "estoque": "96,000",
+    "estoque": "93,000",
     "success": true
   },
   "7197": {
-    "estoque": "59,000",
+    "estoque": "13.084,000",
     "success": true
   },
   "7198": {
-    "estoque": "272,000",
+    "estoque": "271,000",
     "success": true
   },
   "7200": {
@@ -6256,7 +6264,7 @@
     "success": true
   },
   "7204": {
-    "estoque": "364,000",
+    "estoque": "361,000",
     "success": true
   },
   "7209": {
@@ -6268,15 +6276,15 @@
     "success": true
   },
   "7213": {
-    "estoque": "316,000",
+    "estoque": "281,000",
     "success": true
   },
   "7214": {
-    "estoque": "441,000",
+    "estoque": "436,000",
     "success": true
   },
   "7216": {
-    "estoque": "66,000",
+    "estoque": "65,000",
     "success": true
   },
   "7233": {
@@ -6284,27 +6292,27 @@
     "success": true
   },
   "7234": {
-    "estoque": "94,000",
+    "estoque": "93,000",
     "success": true
   },
   "7235": {
-    "estoque": "172,000",
+    "estoque": "152,000",
     "success": true
   },
   "7238": {
-    "estoque": "197,000",
+    "estoque": "190,000",
     "success": true
   },
   "7240": {
-    "estoque": "123,000",
+    "estoque": "133,000",
     "success": true
   },
   "7241": {
-    "estoque": "17,000",
+    "estoque": "57,000",
     "success": true
   },
   "7242": {
-    "estoque": "30,000",
+    "estoque": "28,000",
     "success": true
   },
   "7244": {
@@ -6316,7 +6324,7 @@
     "success": true
   },
   "7256": {
-    "estoque": "90,000",
+    "estoque": "89,000",
     "success": true
   },
   "7257": {
@@ -6324,19 +6332,19 @@
     "success": true
   },
   "7258": {
-    "estoque": "101,000",
+    "estoque": "174,000",
     "success": true
   },
   "7259": {
-    "estoque": "400,000",
+    "estoque": "377,000",
     "success": true
   },
   "7261": {
-    "estoque": "651,027",
+    "estoque": "576,087",
     "success": true
   },
   "7262": {
-    "estoque": "95,732",
+    "estoque": "90,672",
     "success": true
   },
   "7263": {
@@ -6344,27 +6352,31 @@
     "success": true
   },
   "7270": {
-    "estoque": "1.471,000",
+    "estoque": "1.468,000",
+    "success": true
+  },
+  "7277": {
+    "estoque": "460,000",
     "success": true
   },
   "7278": {
-    "estoque": "802,000",
+    "estoque": "807,000",
     "success": true
   },
   "7285": {
-    "estoque": "558,000",
+    "estoque": "534,000",
     "success": true
   },
   "7288": {
-    "estoque": "563,000",
+    "estoque": "443,000",
     "success": true
   },
   "7294": {
-    "estoque": "2.203,000",
+    "estoque": "2.200,000",
     "success": true
   },
   "7296": {
-    "estoque": "762,000",
+    "estoque": "702,000",
     "success": true
   },
   "7297": {
@@ -6372,11 +6384,11 @@
     "success": true
   },
   "7298": {
-    "estoque": "178,000",
+    "estoque": "176,000",
     "success": true
   },
   "7299": {
-    "estoque": "86,000",
+    "estoque": "85,000",
     "success": true
   },
   "7300": {
@@ -6384,15 +6396,15 @@
     "success": true
   },
   "7304": {
-    "estoque": "881,000",
+    "estoque": "851,000",
     "success": true
   },
   "7308": {
-    "estoque": "350,000",
+    "estoque": "346,000",
     "success": true
   },
   "7315": {
-    "estoque": "145,000",
+    "estoque": "146,000",
     "success": true
   },
   "7316": {
@@ -6412,15 +6424,15 @@
     "success": true
   },
   "7330": {
-    "estoque": "281,000",
+    "estoque": "266,000",
     "success": true
   },
   "7332": {
-    "estoque": "352,000",
+    "estoque": "353,000",
     "success": true
   },
   "7333": {
-    "estoque": "12,000",
+    "estoque": "13,000",
     "success": true
   },
   "7334": {
@@ -6432,7 +6444,7 @@
     "success": true
   },
   "7338": {
-    "estoque": "1.906,375",
+    "estoque": "1.870,155",
     "success": true
   },
   "7340": {
@@ -6440,19 +6452,19 @@
     "success": true
   },
   "7342": {
-    "estoque": "55,845",
+    "estoque": "56,405",
     "success": true
   },
   "7354": {
-    "estoque": "480,000",
+    "estoque": "482,000",
     "success": true
   },
   "7358": {
-    "estoque": "329,000",
+    "estoque": "308,000",
     "success": true
   },
   "7359": {
-    "estoque": "314,000",
+    "estoque": "313,000",
     "success": true
   },
   "7369": {
@@ -6460,11 +6472,11 @@
     "success": true
   },
   "7370": {
-    "estoque": "0,110",
+    "estoque": "0,000",
     "success": true
   },
   "7374": {
-    "estoque": "12.791,000",
+    "estoque": "12.686,000",
     "success": true
   },
   "7375": {
@@ -6472,7 +6484,7 @@
     "success": true
   },
   "7382": {
-    "estoque": "50,000",
+    "estoque": "48,000",
     "success": true
   },
   "7383": {
@@ -6484,7 +6496,7 @@
     "success": true
   },
   "7394": {
-    "estoque": "371,000",
+    "estoque": "355,000",
     "success": true
   },
   "7399": {
@@ -6496,11 +6508,11 @@
     "success": true
   },
   "7418": {
-    "estoque": "1.663,000",
+    "estoque": "1.637,000",
     "success": true
   },
   "7419": {
-    "estoque": "2.643,000",
+    "estoque": "2.622,000",
     "success": true
   },
   "7422": {
@@ -6516,11 +6528,11 @@
     "success": true
   },
   "7425": {
-    "estoque": "153,000",
+    "estoque": "151,000",
     "success": true
   },
   "7428": {
-    "estoque": "39,000",
+    "estoque": "38,000",
     "success": true
   },
   "7433": {
@@ -6528,7 +6540,7 @@
     "success": true
   },
   "7435": {
-    "estoque": "1.170,000",
+    "estoque": "1.155,000",
     "success": true
   },
   "7436": {
@@ -6536,11 +6548,11 @@
     "success": true
   },
   "7437": {
-    "estoque": "291,000",
+    "estoque": "303,000",
     "success": true
   },
   "7438": {
-    "estoque": "140,000",
+    "estoque": "139,000",
     "success": true
   },
   "7502": {
@@ -6556,11 +6568,11 @@
     "success": true
   },
   "7536": {
-    "estoque": "1,939",
+    "estoque": "2,279",
     "success": true
   },
   "7538": {
-    "estoque": "127,130",
+    "estoque": "126,870",
     "success": true
   },
   "7544": {
@@ -6572,15 +6584,15 @@
     "success": true
   },
   "7550": {
-    "estoque": "209,000",
+    "estoque": "171,000",
     "success": true
   },
   "7555": {
-    "estoque": "382,000",
+    "estoque": "345,000",
     "success": true
   },
   "7556": {
-    "estoque": "63,000",
+    "estoque": "61,000",
     "success": true
   },
   "7557": {
@@ -6588,11 +6600,15 @@
     "success": true
   },
   "7558": {
-    "estoque": "2,000",
+    "estoque": "0,000",
     "success": true
   },
   "7559": {
     "estoque": "0,000",
+    "success": true
+  },
+  "7560": {
+    "estoque": "60,000",
     "success": true
   },
   "7561": {
@@ -6600,11 +6616,11 @@
     "success": true
   },
   "7565": {
-    "estoque": "552,000",
+    "estoque": "548,000",
     "success": true
   },
   "7566": {
-    "estoque": "1.238,000",
+    "estoque": "1.076,000",
     "success": true
   },
   "7568": {
@@ -6612,7 +6628,7 @@
     "success": true
   },
   "7569": {
-    "estoque": "45,000",
+    "estoque": "49,000",
     "success": true
   },
   "7579": {
@@ -6620,19 +6636,19 @@
     "success": true
   },
   "7581": {
-    "estoque": "5,000",
+    "estoque": "7,000",
     "success": true
   },
   "7589": {
-    "estoque": "872,000",
+    "estoque": "855,000",
     "success": true
   },
   "7590": {
-    "estoque": "2.022,000",
+    "estoque": "2.000,000",
     "success": true
   },
   "7593": {
-    "estoque": "720,000",
+    "estoque": "687,000",
     "success": true
   },
   "7597": {
@@ -6640,7 +6656,7 @@
     "success": true
   },
   "7598": {
-    "estoque": "387,000",
+    "estoque": "383,000",
     "success": true
   },
   "7609": {
@@ -6648,11 +6664,11 @@
     "success": true
   },
   "7611": {
-    "estoque": "2.474,000",
+    "estoque": "2.406,000",
     "success": true
   },
   "7612": {
-    "estoque": "1.284,000",
+    "estoque": "1.269,000",
     "success": true
   },
   "7617": {
@@ -6660,7 +6676,7 @@
     "success": true
   },
   "7619": {
-    "estoque": "3.468,000",
+    "estoque": "3.438,000",
     "success": true
   },
   "7621": {
@@ -6668,19 +6684,19 @@
     "success": true
   },
   "7623": {
-    "estoque": "216,000",
+    "estoque": "211,000",
     "success": true
   },
   "7625": {
-    "estoque": "1.512,000",
+    "estoque": "3.024,000",
     "success": true
   },
   "7633": {
-    "estoque": "268,000",
+    "estoque": "267,000",
     "success": true
   },
   "7634": {
-    "estoque": "39,000",
+    "estoque": "22,000",
     "success": true
   },
   "7635": {
@@ -6688,7 +6704,7 @@
     "success": true
   },
   "7637": {
-    "estoque": "929,000",
+    "estoque": "926,000",
     "success": true
   },
   "7638": {
@@ -6696,7 +6712,7 @@
     "success": true
   },
   "7639": {
-    "estoque": "43,850",
+    "estoque": "3,850",
     "success": true
   },
   "7652": {
@@ -6708,7 +6724,7 @@
     "success": true
   },
   "7667": {
-    "estoque": "53,000",
+    "estoque": "52,000",
     "success": true
   },
   "7668": {
@@ -6724,31 +6740,31 @@
     "success": true
   },
   "7671": {
-    "estoque": "257,000",
+    "estoque": "254,000",
     "success": true
   },
   "7672": {
-    "estoque": "33,000",
+    "estoque": "31,000",
     "success": true
   },
   "7677": {
-    "estoque": "99,000",
+    "estoque": "164,000",
     "success": true
   },
   "7679": {
-    "estoque": "86,000",
+    "estoque": "84,000",
     "success": true
   },
   "7680": {
-    "estoque": "419,000",
+    "estoque": "394,000",
     "success": true
   },
   "7682": {
-    "estoque": "503,000",
+    "estoque": "513,000",
     "success": true
   },
   "7683": {
-    "estoque": "406,000",
+    "estoque": "381,000",
     "success": true
   },
   "7684": {
@@ -6756,7 +6772,7 @@
     "success": true
   },
   "7687": {
-    "estoque": "231,000",
+    "estoque": "214,000",
     "success": true
   },
   "7696": {
@@ -6764,7 +6780,7 @@
     "success": true
   },
   "7697": {
-    "estoque": "1.408,000",
+    "estoque": "1.313,000",
     "success": true
   },
   "7698": {
@@ -6772,15 +6788,15 @@
     "success": true
   },
   "7699": {
-    "estoque": "665,000",
+    "estoque": "651,000",
     "success": true
   },
   "7700": {
-    "estoque": "1.130,000",
+    "estoque": "1.144,000",
     "success": true
   },
   "7701": {
-    "estoque": "295,000",
+    "estoque": "292,000",
     "success": true
   },
   "7703": {
@@ -6796,15 +6812,15 @@
     "success": true
   },
   "7710": {
-    "estoque": "1.526,000",
+    "estoque": "1.490,000",
     "success": true
   },
   "7713": {
-    "estoque": "625,000",
+    "estoque": "612,000",
     "success": true
   },
   "7714": {
-    "estoque": "1.041,000",
+    "estoque": "1.030,000",
     "success": true
   },
   "7715": {
@@ -6812,23 +6828,23 @@
     "success": true
   },
   "7716": {
-    "estoque": "253,000",
+    "estoque": "242,000",
     "success": true
   },
   "7717": {
-    "estoque": "26,000",
+    "estoque": "25,000",
     "success": true
   },
   "7718": {
-    "estoque": "10,000",
+    "estoque": "11,000",
     "success": true
   },
   "7719": {
-    "estoque": "446,000",
+    "estoque": "443,000",
     "success": true
   },
   "7720": {
-    "estoque": "77,000",
+    "estoque": "73,000",
     "success": true
   },
   "7721": {
@@ -6836,35 +6852,35 @@
     "success": true
   },
   "7722": {
-    "estoque": "160,000",
+    "estoque": "153,000",
     "success": true
   },
   "7726": {
-    "estoque": "1.497,000",
+    "estoque": "1.411,000",
     "success": true
   },
   "7727": {
-    "estoque": "64,000",
+    "estoque": "62,000",
     "success": true
   },
   "7729": {
-    "estoque": "1,810",
+    "estoque": "6,710",
     "success": true
   },
   "7731": {
-    "estoque": "113,000",
+    "estoque": "107,000",
     "success": true
   },
   "7734": {
-    "estoque": "51.533,000",
+    "estoque": "50.020,000",
     "success": true
   },
   "7735": {
-    "estoque": "9.943,000",
+    "estoque": "15.415,000",
     "success": true
   },
   "7736": {
-    "estoque": "23.503,000",
+    "estoque": "22.886,000",
     "success": true
   },
   "7737": {
@@ -6880,11 +6896,11 @@
     "success": true
   },
   "7740": {
-    "estoque": "96,000",
+    "estoque": "94,000",
     "success": true
   },
   "7741": {
-    "estoque": "155,000",
+    "estoque": "149,000",
     "success": true
   },
   "7742": {
@@ -6896,15 +6912,15 @@
     "success": true
   },
   "7746": {
-    "estoque": "628,000",
+    "estoque": "621,000",
     "success": true
   },
   "7748": {
-    "estoque": "181,000",
+    "estoque": "175,000",
     "success": true
   },
   "7749": {
-    "estoque": "24,785",
+    "estoque": "24,685",
     "success": true
   },
   "7774": {
@@ -6912,23 +6928,23 @@
     "success": true
   },
   "7780": {
-    "estoque": "224,000",
+    "estoque": "997,000",
     "success": true
   },
   "7785": {
-    "estoque": "260,000",
+    "estoque": "259,000",
     "success": true
   },
   "7792": {
-    "estoque": "1.117,000",
+    "estoque": "1.103,000",
     "success": true
   },
   "7794": {
-    "estoque": "359,000",
+    "estoque": "355,000",
     "success": true
   },
   "7795": {
-    "estoque": "5,840",
+    "estoque": "666,410",
     "success": true
   },
   "7797": {
@@ -6948,15 +6964,15 @@
     "success": true
   },
   "7804": {
-    "estoque": "637,000",
+    "estoque": "657,000",
     "success": true
   },
   "7805": {
-    "estoque": "104,000",
+    "estoque": "103,000",
     "success": true
   },
   "7815": {
-    "estoque": "265,000",
+    "estoque": "264,000",
     "success": true
   },
   "7820": {
@@ -6968,11 +6984,11 @@
     "success": true
   },
   "7829": {
-    "estoque": "347,000",
+    "estoque": "353,000",
     "success": true
   },
   "7833": {
-    "estoque": "380,000",
+    "estoque": "375,000",
     "success": true
   },
   "7849": {
@@ -6980,7 +6996,7 @@
     "success": true
   },
   "7850": {
-    "estoque": "2.755,000",
+    "estoque": "2.701,000",
     "success": true
   },
   "7853": {
@@ -6988,11 +7004,11 @@
     "success": true
   },
   "7855": {
-    "estoque": "497,000",
+    "estoque": "499,000",
     "success": true
   },
   "7856": {
-    "estoque": "336,000",
+    "estoque": "337,000",
     "success": true
   },
   "7857": {
@@ -7004,15 +7020,15 @@
     "success": true
   },
   "7871": {
-    "estoque": "394,000",
+    "estoque": "393,000",
     "success": true
   },
   "7873": {
-    "estoque": "19,000",
+    "estoque": "18,000",
     "success": true
   },
   "7877": {
-    "estoque": "13,000",
+    "estoque": "0,000",
     "success": true
   },
   "7878": {
@@ -7020,11 +7036,11 @@
     "success": true
   },
   "7879": {
-    "estoque": "103,000",
+    "estoque": "55,000",
     "success": true
   },
   "7880": {
-    "estoque": "49,000",
+    "estoque": "28,000",
     "success": true
   },
   "7881": {
@@ -7040,7 +7056,7 @@
     "success": true
   },
   "7889": {
-    "estoque": "320,540",
+    "estoque": "248,020",
     "success": true
   },
   "7890": {
@@ -7056,15 +7072,15 @@
     "success": true
   },
   "7897": {
-    "estoque": "88,000",
+    "estoque": "18,000",
     "success": true
   },
   "7898": {
-    "estoque": "186,000",
+    "estoque": "161,000",
     "success": true
   },
   "7899": {
-    "estoque": "48,000",
+    "estoque": "27,000",
     "success": true
   },
   "7900": {
@@ -7072,11 +7088,11 @@
     "success": true
   },
   "7901": {
-    "estoque": "1.622,000",
+    "estoque": "1.614,000",
     "success": true
   },
   "7902": {
-    "estoque": "79.398,000",
+    "estoque": "79.050,000",
     "success": true
   },
   "7903": {
@@ -7088,7 +7104,7 @@
     "success": true
   },
   "7915": {
-    "estoque": "1.312,000",
+    "estoque": "1.227,000",
     "success": true
   },
   "7918": {
@@ -7096,7 +7112,7 @@
     "success": true
   },
   "7919": {
-    "estoque": "4.244,000",
+    "estoque": "3.975,000",
     "success": true
   },
   "7921": {
@@ -7104,15 +7120,15 @@
     "success": true
   },
   "7922": {
-    "estoque": "26,000",
+    "estoque": "56,000",
     "success": true
   },
   "7924": {
-    "estoque": "183,000",
+    "estoque": "180,000",
     "success": true
   },
   "7929": {
-    "estoque": "159,000",
+    "estoque": "162,000",
     "success": true
   },
   "7931": {
@@ -7128,7 +7144,7 @@
     "success": true
   },
   "7950": {
-    "estoque": "18,000",
+    "estoque": "1,000",
     "success": true
   },
   "7951": {
@@ -7136,27 +7152,27 @@
     "success": true
   },
   "7953": {
-    "estoque": "153,000",
+    "estoque": "143,000",
     "success": true
   },
   "7954": {
-    "estoque": "54,000",
+    "estoque": "53,000",
     "success": true
   },
   "7957": {
-    "estoque": "49,000",
+    "estoque": "48,000",
     "success": true
   },
   "7961": {
-    "estoque": "2.120,000",
+    "estoque": "2.082,000",
     "success": true
   },
   "7962": {
-    "estoque": "428,000",
+    "estoque": "424,000",
     "success": true
   },
   "7963": {
-    "estoque": "550,000",
+    "estoque": "553,000",
     "success": true
   },
   "7965": {
@@ -7164,7 +7180,7 @@
     "success": true
   },
   "7971": {
-    "estoque": "96,000",
+    "estoque": "90,000",
     "success": true
   },
   "7975": {
@@ -7172,15 +7188,15 @@
     "success": true
   },
   "7976": {
-    "estoque": "531,000",
+    "estoque": "521,000",
     "success": true
   },
   "7977": {
-    "estoque": "929,000",
+    "estoque": "926,000",
     "success": true
   },
   "7985": {
-    "estoque": "539,000",
+    "estoque": "537,000",
     "success": true
   },
   "7999": {
@@ -7192,7 +7208,7 @@
     "success": true
   },
   "8015": {
-    "estoque": "1.453,000",
+    "estoque": "1.445,000",
     "success": true
   },
   "8017": {
@@ -7204,23 +7220,23 @@
     "success": true
   },
   "8024": {
-    "estoque": "4,000",
+    "estoque": "124,000",
     "success": true
   },
   "8034": {
-    "estoque": "81,000",
+    "estoque": "80,000",
     "success": true
   },
   "8113": {
-    "estoque": "426,000",
+    "estoque": "425,000",
     "success": true
   },
   "8114": {
-    "estoque": "225,000",
+    "estoque": "223,000",
     "success": true
   },
   "8115": {
-    "estoque": "110,000",
+    "estoque": "109,000",
     "success": true
   },
   "8116": {
@@ -7228,7 +7244,7 @@
     "success": true
   },
   "8118": {
-    "estoque": "74,327",
+    "estoque": "89,937",
     "success": true
   },
   "8119": {
@@ -7236,15 +7252,15 @@
     "success": true
   },
   "8120": {
-    "estoque": "369,000",
+    "estoque": "366,000",
     "success": true
   },
   "8126": {
-    "estoque": "20,000",
+    "estoque": "0,000",
     "success": true
   },
   "8129": {
-    "estoque": "1.431,000",
+    "estoque": "1.418,000",
     "success": true
   },
   "8130": {
@@ -7256,15 +7272,15 @@
     "success": true
   },
   "8139": {
-    "estoque": "582,000",
+    "estoque": "568,000",
     "success": true
   },
   "8140": {
-    "estoque": "740,000",
+    "estoque": "730,000",
     "success": true
   },
   "8141": {
-    "estoque": "716,000",
+    "estoque": "702,000",
     "success": true
   },
   "8142": {
@@ -7272,11 +7288,11 @@
     "success": true
   },
   "8143": {
-    "estoque": "999,000",
+    "estoque": "983,000",
     "success": true
   },
   "8144": {
-    "estoque": "459,000",
+    "estoque": "457,000",
     "success": true
   },
   "8151": {
@@ -7292,7 +7308,7 @@
     "success": true
   },
   "8161": {
-    "estoque": "27,000",
+    "estoque": "25,000",
     "success": true
   },
   "8172": {
@@ -7304,43 +7320,43 @@
     "success": true
   },
   "8177": {
-    "estoque": "1.816,000",
+    "estoque": "1.789,000",
     "success": true
   },
   "8181": {
-    "estoque": "745,000",
+    "estoque": "737,000",
     "success": true
   },
   "8182": {
-    "estoque": "74,000",
+    "estoque": "73,000",
     "success": true
   },
   "8183": {
-    "estoque": "23,000",
+    "estoque": "63,000",
     "success": true
   },
   "8187": {
-    "estoque": "6,000",
+    "estoque": "102,000",
     "success": true
   },
   "8188": {
-    "estoque": "1.532,000",
+    "estoque": "1.464,000",
     "success": true
   },
   "8189": {
-    "estoque": "492,000",
+    "estoque": "476,000",
     "success": true
   },
   "8190": {
-    "estoque": "33,000",
+    "estoque": "168,000",
     "success": true
   },
   "8191": {
-    "estoque": "103,000",
+    "estoque": "99,000",
     "success": true
   },
   "8192": {
-    "estoque": "81,000",
+    "estoque": "323,000",
     "success": true
   },
   "8193": {
@@ -7348,15 +7364,15 @@
     "success": true
   },
   "8194": {
-    "estoque": "0,000",
+    "estoque": "52,000",
     "success": true
   },
   "8196": {
-    "estoque": "0,000",
+    "estoque": "120,000",
     "success": true
   },
   "8198": {
-    "estoque": "17,000",
+    "estoque": "15,000",
     "success": true
   },
   "8199": {
@@ -7364,7 +7380,7 @@
     "success": true
   },
   "8205": {
-    "estoque": "211,000",
+    "estoque": "311,000",
     "success": true
   },
   "8212": {
@@ -7380,11 +7396,11 @@
     "success": true
   },
   "8219": {
-    "estoque": "55,000",
+    "estoque": "49,000",
     "success": true
   },
   "8222": {
-    "estoque": "668,000",
+    "estoque": "669,000",
     "success": true
   },
   "8223": {
@@ -7392,7 +7408,7 @@
     "success": true
   },
   "8225": {
-    "estoque": "178,000",
+    "estoque": "175,000",
     "success": true
   },
   "8226": {
@@ -7408,15 +7424,15 @@
     "success": true
   },
   "8236": {
-    "estoque": "129,000",
+    "estoque": "121,000",
     "success": true
   },
   "8240": {
-    "estoque": "282,000",
+    "estoque": "276,000",
     "success": true
   },
   "8245": {
-    "estoque": "26,000",
+    "estoque": "24,000",
     "success": true
   },
   "8246": {
@@ -7432,11 +7448,11 @@
     "success": true
   },
   "8250": {
-    "estoque": "42,000",
+    "estoque": "29,000",
     "success": true
   },
   "8251": {
-    "estoque": "3,000",
+    "estoque": "0,000",
     "success": true
   },
   "8256": {
@@ -7456,19 +7472,19 @@
     "success": true
   },
   "8272": {
-    "estoque": "136,000",
+    "estoque": "135,000",
     "success": true
   },
   "8273": {
-    "estoque": "212,000",
+    "estoque": "202,000",
     "success": true
   },
   "8279": {
-    "estoque": "118,000",
+    "estoque": "105,000",
     "success": true
   },
   "8280": {
-    "estoque": "34,000",
+    "estoque": "30,000",
     "success": true
   },
   "8281": {
@@ -7480,15 +7496,15 @@
     "success": true
   },
   "8285": {
-    "estoque": "220,000",
+    "estoque": "222,000",
     "success": true
   },
   "8288": {
-    "estoque": "279,000",
+    "estoque": "243,000",
     "success": true
   },
   "8289": {
-    "estoque": "164,000",
+    "estoque": "162,000",
     "success": true
   },
   "8290": {
@@ -7504,7 +7520,7 @@
     "success": true
   },
   "8308": {
-    "estoque": "1.736,000",
+    "estoque": "1.707,000",
     "success": true
   },
   "8310": {
@@ -7512,27 +7528,27 @@
     "success": true
   },
   "8312": {
-    "estoque": "628,000",
+    "estoque": "622,000",
     "success": true
   },
   "8314": {
-    "estoque": "2.044,000",
+    "estoque": "1.969,000",
     "success": true
   },
   "8317": {
-    "estoque": "220,678",
+    "estoque": "197,038",
     "success": true
   },
   "8318": {
-    "estoque": "3,000",
+    "estoque": "1,000",
     "success": true
   },
   "8320": {
-    "estoque": "108,000",
+    "estoque": "103,000",
     "success": true
   },
   "8321": {
-    "estoque": "1.940,000",
+    "estoque": "1.939,000",
     "success": true
   },
   "8322": {
@@ -7540,7 +7556,7 @@
     "success": true
   },
   "8324": {
-    "estoque": "172,000",
+    "estoque": "158,000",
     "success": true
   },
   "8325": {
@@ -7548,15 +7564,19 @@
     "success": true
   },
   "8326": {
-    "estoque": "4.316,260",
+    "estoque": "16.687,460",
     "success": true
   },
   "8331": {
-    "estoque": "460,000",
+    "estoque": "435,000",
     "success": true
   },
   "8332": {
-    "estoque": "1.621,000",
+    "estoque": "1.555,000",
+    "success": true
+  },
+  "8334": {
+    "estoque": "83,000",
     "success": true
   },
   "8335": {
@@ -7564,23 +7584,23 @@
     "success": true
   },
   "8336": {
-    "estoque": "32,000",
+    "estoque": "55,000",
     "success": true
   },
   "8342": {
-    "estoque": "7.776,650",
+    "estoque": "7.647,030",
     "success": true
   },
   "8343": {
-    "estoque": "562,000",
+    "estoque": "545,000",
     "success": true
   },
   "8344": {
-    "estoque": "169,000",
+    "estoque": "163,000",
     "success": true
   },
   "8349": {
-    "estoque": "44,000",
+    "estoque": "41,000",
     "success": true
   },
   "8352": {
@@ -7596,11 +7616,11 @@
     "success": true
   },
   "8359": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "8361": {
-    "estoque": "99,000",
+    "estoque": "96,000",
     "success": true
   },
   "8362": {
@@ -7608,23 +7628,23 @@
     "success": true
   },
   "8363": {
-    "estoque": "28,000",
+    "estoque": "26,000",
     "success": true
   },
   "8364": {
-    "estoque": "555,000",
+    "estoque": "548,000",
     "success": true
   },
   "8365": {
-    "estoque": "556,000",
+    "estoque": "555,000",
     "success": true
   },
   "8368": {
-    "estoque": "220,000",
+    "estoque": "217,000",
     "success": true
   },
   "8370": {
-    "estoque": "836,000",
+    "estoque": "826,000",
     "success": true
   },
   "8371": {
@@ -7636,19 +7656,19 @@
     "success": true
   },
   "8375": {
-    "estoque": "80,000",
+    "estoque": "79,000",
     "success": true
   },
   "8376": {
-    "estoque": "165,000",
+    "estoque": "245,000",
     "success": true
   },
   "8377": {
-    "estoque": "76,000",
+    "estoque": "96,000",
     "success": true
   },
   "8378": {
-    "estoque": "150,000",
+    "estoque": "170,000",
     "success": true
   },
   "8379": {
@@ -7656,7 +7676,7 @@
     "success": true
   },
   "8380": {
-    "estoque": "1.021,000",
+    "estoque": "1.020,000",
     "success": true
   },
   "8381": {
@@ -7664,7 +7684,7 @@
     "success": true
   },
   "8382": {
-    "estoque": "66,000",
+    "estoque": "65,000",
     "success": true
   },
   "8383": {
@@ -7676,7 +7696,7 @@
     "success": true
   },
   "8386": {
-    "estoque": "85,000",
+    "estoque": "84,000",
     "success": true
   },
   "8387": {
@@ -7696,7 +7716,7 @@
     "success": true
   },
   "8394": {
-    "estoque": "546,000",
+    "estoque": "499,000",
     "success": true
   },
   "8397": {
@@ -7704,19 +7724,19 @@
     "success": true
   },
   "8399": {
-    "estoque": "74,000",
+    "estoque": "104,000",
     "success": true
   },
   "8400": {
-    "estoque": "518,380",
+    "estoque": "424,280",
     "success": true
   },
   "8401": {
-    "estoque": "382,000",
+    "estoque": "368,000",
     "success": true
   },
   "8404": {
-    "estoque": "0,400",
+    "estoque": "0,000",
     "success": true
   },
   "8407": {
@@ -7724,7 +7744,7 @@
     "success": true
   },
   "8413": {
-    "estoque": "4.418,000",
+    "estoque": "4.310,000",
     "success": true
   },
   "8415": {
@@ -7740,15 +7760,15 @@
     "success": true
   },
   "8420": {
-    "estoque": "460,000",
+    "estoque": "457,000",
     "success": true
   },
   "8422": {
-    "estoque": "500,000",
+    "estoque": "480,000",
     "success": true
   },
   "8423": {
-    "estoque": "2.700,000",
+    "estoque": "2.677,000",
     "success": true
   },
   "8425": {
@@ -7760,19 +7780,19 @@
     "success": true
   },
   "8428": {
-    "estoque": "146,000",
+    "estoque": "140,000",
     "success": true
   },
   "8437": {
-    "estoque": "21,000",
+    "estoque": "19,000",
     "success": true
   },
   "8438": {
-    "estoque": "306,000",
+    "estoque": "276,000",
     "success": true
   },
   "8439": {
-    "estoque": "111,000",
+    "estoque": "70,000",
     "success": true
   },
   "8442": {
@@ -7796,7 +7816,7 @@
     "success": true
   },
   "8465": {
-    "estoque": "141,000",
+    "estoque": "261,000",
     "success": true
   },
   "8466": {
@@ -7816,7 +7836,7 @@
     "success": true
   },
   "8484": {
-    "estoque": "23,826",
+    "estoque": "23,526",
     "success": true
   },
   "8485": {
@@ -7824,7 +7844,7 @@
     "success": true
   },
   "8486": {
-    "estoque": "3.995,000",
+    "estoque": "3.923,000",
     "success": true
   },
   "8487": {
@@ -7832,7 +7852,7 @@
     "success": true
   },
   "8488": {
-    "estoque": "92,000",
+    "estoque": "80,000",
     "success": true
   },
   "8495": {
@@ -7864,7 +7884,7 @@
     "success": true
   },
   "8519": {
-    "estoque": "1.533,000",
+    "estoque": "1.523,000",
     "success": true
   },
   "8520": {
@@ -7872,7 +7892,7 @@
     "success": true
   },
   "8523": {
-    "estoque": "258,000",
+    "estoque": "250,000",
     "success": true
   },
   "8524": {
@@ -7892,11 +7912,11 @@
     "success": true
   },
   "8549": {
-    "estoque": "1.216,000",
+    "estoque": "1.209,000",
     "success": true
   },
   "8550": {
-    "estoque": "113,000",
+    "estoque": "111,000",
     "success": true
   },
   "8551": {
@@ -7908,11 +7928,11 @@
     "success": true
   },
   "8556": {
-    "estoque": "5.291,000",
+    "estoque": "5.229,000",
     "success": true
   },
   "8560": {
-    "estoque": "10.854,000",
+    "estoque": "10.365,000",
     "success": true
   },
   "8562": {
@@ -7928,15 +7948,15 @@
     "success": true
   },
   "8566": {
-    "estoque": "72,000",
+    "estoque": "67,000",
     "success": true
   },
   "8567": {
-    "estoque": "398,000",
+    "estoque": "386,000",
     "success": true
   },
   "8568": {
-    "estoque": "1.407,000",
+    "estoque": "1.347,000",
     "success": true
   },
   "8569": {
@@ -7956,27 +7976,27 @@
     "success": true
   },
   "8583": {
-    "estoque": "45,000",
+    "estoque": "44,000",
     "success": true
   },
   "8584": {
-    "estoque": "2.421,046",
+    "estoque": "4.589,566",
     "success": true
   },
   "8585": {
-    "estoque": "50,000",
+    "estoque": "65,000",
     "success": true
   },
   "8586": {
-    "estoque": "10,000",
+    "estoque": "20,000",
     "success": true
   },
   "8587": {
-    "estoque": "209,000",
+    "estoque": "190,000",
     "success": true
   },
   "8588": {
-    "estoque": "205,000",
+    "estoque": "197,000",
     "success": true
   },
   "8589": {
@@ -7988,11 +8008,11 @@
     "success": true
   },
   "8599": {
-    "estoque": "471,000",
+    "estoque": "470,000",
     "success": true
   },
   "8600": {
-    "estoque": "26,000",
+    "estoque": "28,000",
     "success": true
   },
   "8603": {
@@ -8008,19 +8028,19 @@
     "success": true
   },
   "8613": {
-    "estoque": "479,000",
+    "estoque": "481,000",
     "success": true
   },
   "8614": {
-    "estoque": "190,000",
+    "estoque": "188,000",
     "success": true
   },
   "8615": {
-    "estoque": "112,000",
+    "estoque": "111,000",
     "success": true
   },
   "8616": {
-    "estoque": "982,000",
+    "estoque": "937,000",
     "success": true
   },
   "8620": {
@@ -8032,19 +8052,19 @@
     "success": true
   },
   "8634": {
-    "estoque": "166,000",
+    "estoque": "165,000",
     "success": true
   },
   "8635": {
-    "estoque": "188,000",
+    "estoque": "182,000",
     "success": true
   },
   "8636": {
-    "estoque": "214,000",
+    "estoque": "213,000",
     "success": true
   },
   "8637": {
-    "estoque": "22,000",
+    "estoque": "21,000",
     "success": true
   },
   "8638": {
@@ -8052,11 +8072,11 @@
     "success": true
   },
   "8640": {
-    "estoque": "71,000",
+    "estoque": "68,000",
     "success": true
   },
   "8641": {
-    "estoque": "103,000",
+    "estoque": "102,000",
     "success": true
   },
   "8643": {
@@ -8064,7 +8084,7 @@
     "success": true
   },
   "8645": {
-    "estoque": "39,000",
+    "estoque": "38,000",
     "success": true
   },
   "8646": {
@@ -8072,7 +8092,7 @@
     "success": true
   },
   "8648": {
-    "estoque": "34,000",
+    "estoque": "23,000",
     "success": true
   },
   "8649": {
@@ -8080,7 +8100,7 @@
     "success": true
   },
   "8652": {
-    "estoque": "7.127,000",
+    "estoque": "7.018,000",
     "success": true
   },
   "8654": {
@@ -8092,7 +8112,7 @@
     "success": true
   },
   "8659": {
-    "estoque": "113,355",
+    "estoque": "101,475",
     "success": true
   },
   "8660": {
@@ -8100,7 +8120,7 @@
     "success": true
   },
   "8661": {
-    "estoque": "22,000",
+    "estoque": "20,000",
     "success": true
   },
   "8662": {
@@ -8116,7 +8136,7 @@
     "success": true
   },
   "8671": {
-    "estoque": "46,000",
+    "estoque": "41,000",
     "success": true
   },
   "8672": {
@@ -8128,7 +8148,7 @@
     "success": true
   },
   "8680": {
-    "estoque": "131,000",
+    "estoque": "115,000",
     "success": true
   },
   "8682": {
@@ -8140,11 +8160,11 @@
     "success": true
   },
   "8684": {
-    "estoque": "5,000",
+    "estoque": "6,000",
     "success": true
   },
   "8687": {
-    "estoque": "74,000",
+    "estoque": "72,000",
     "success": true
   },
   "8689": {
@@ -8172,7 +8192,7 @@
     "success": true
   },
   "8700": {
-    "estoque": "624,000",
+    "estoque": "622,000",
     "success": true
   },
   "8702": {
@@ -8180,11 +8200,11 @@
     "success": true
   },
   "8703": {
-    "estoque": "29,000",
+    "estoque": "39,000",
     "success": true
   },
   "8706": {
-    "estoque": "269,000",
+    "estoque": "254,000",
     "success": true
   },
   "8707": {
@@ -8204,7 +8224,7 @@
     "success": true
   },
   "8722": {
-    "estoque": "280,000",
+    "estoque": "264,000",
     "success": true
   },
   "8737": {
@@ -8216,7 +8236,7 @@
     "success": true
   },
   "8746": {
-    "estoque": "162,000",
+    "estoque": "159,000",
     "success": true
   },
   "8747": {
@@ -8228,11 +8248,11 @@
     "success": true
   },
   "8749": {
-    "estoque": "338,000",
+    "estoque": "319,000",
     "success": true
   },
   "8750": {
-    "estoque": "146,000",
+    "estoque": "123,000",
     "success": true
   },
   "8751": {
@@ -8240,15 +8260,15 @@
     "success": true
   },
   "8752": {
-    "estoque": "743,000",
+    "estoque": "716,000",
     "success": true
   },
   "8753": {
-    "estoque": "266,000",
+    "estoque": "248,000",
     "success": true
   },
   "8755": {
-    "estoque": "380,000",
+    "estoque": "362,000",
     "success": true
   },
   "8757": {
@@ -8256,15 +8276,15 @@
     "success": true
   },
   "8760": {
-    "estoque": "132,000",
+    "estoque": "246,000",
     "success": true
   },
   "8762": {
-    "estoque": "2,900",
+    "estoque": "0,000",
     "success": true
   },
   "8763": {
-    "estoque": "127,000",
+    "estoque": "103,000",
     "success": true
   },
   "8764": {
@@ -8288,7 +8308,7 @@
     "success": true
   },
   "8775": {
-    "estoque": "308,000",
+    "estoque": "307,000",
     "success": true
   },
   "8777": {
@@ -8300,7 +8320,7 @@
     "success": true
   },
   "8781": {
-    "estoque": "10,000",
+    "estoque": "8,000",
     "success": true
   },
   "8790": {
@@ -8308,7 +8328,7 @@
     "success": true
   },
   "8791": {
-    "estoque": "521,190",
+    "estoque": "506,290",
     "success": true
   },
   "8793": {
@@ -8320,11 +8340,11 @@
     "success": true
   },
   "8800": {
-    "estoque": "0,000",
+    "estoque": "88,000",
     "success": true
   },
   "8801": {
-    "estoque": "12,000",
+    "estoque": "9,000",
     "success": true
   },
   "8802": {
@@ -8336,7 +8356,7 @@
     "success": true
   },
   "8806": {
-    "estoque": "0,000",
+    "estoque": "383,000",
     "success": true
   },
   "8807": {
@@ -8352,11 +8372,11 @@
     "success": true
   },
   "8815": {
-    "estoque": "1.176,000",
+    "estoque": "1.104,000",
     "success": true
   },
   "8818": {
-    "estoque": "1.217,000",
+    "estoque": "1.223,000",
     "success": true
   },
   "8828": {
@@ -8380,7 +8400,7 @@
     "success": true
   },
   "8835": {
-    "estoque": "82,000",
+    "estoque": "76,000",
     "success": true
   },
   "8836": {
@@ -8396,7 +8416,7 @@
     "success": true
   },
   "8845": {
-    "estoque": "939,000",
+    "estoque": "944,000",
     "success": true
   },
   "8848": {
@@ -8424,7 +8444,7 @@
     "success": true
   },
   "8862": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "8867": {
@@ -8432,15 +8452,15 @@
     "success": true
   },
   "8871": {
-    "estoque": "5.646,000",
+    "estoque": "5.090,000",
     "success": true
   },
   "8872": {
-    "estoque": "1.179,000",
+    "estoque": "1.127,000",
     "success": true
   },
   "8874": {
-    "estoque": "3.887,000",
+    "estoque": "3.638,000",
     "success": true
   },
   "8875": {
@@ -8464,7 +8484,7 @@
     "success": true
   },
   "8880": {
-    "estoque": "1.848,080",
+    "estoque": "1.626,420",
     "success": true
   },
   "8882": {
@@ -8472,35 +8492,35 @@
     "success": true
   },
   "8887": {
-    "estoque": "550,000",
+    "estoque": "570,000",
     "success": true
   },
   "8891": {
-    "estoque": "5.033,000",
+    "estoque": "4.910,000",
     "success": true
   },
   "8892": {
-    "estoque": "166,000",
+    "estoque": "137,000",
     "success": true
   },
   "8894": {
-    "estoque": "2.462,000",
+    "estoque": "2.379,000",
     "success": true
   },
   "8895": {
-    "estoque": "764,000",
+    "estoque": "776,000",
     "success": true
   },
   "8896": {
-    "estoque": "356,000",
+    "estoque": "348,000",
     "success": true
   },
   "8897": {
-    "estoque": "637,000",
+    "estoque": "628,000",
     "success": true
   },
   "8898": {
-    "estoque": "841,000",
+    "estoque": "831,000",
     "success": true
   },
   "8904": {
@@ -8512,7 +8532,7 @@
     "success": true
   },
   "8910": {
-    "estoque": "4.740,570",
+    "estoque": "4.388,730",
     "success": true
   },
   "8912": {
@@ -8524,23 +8544,23 @@
     "success": true
   },
   "8915": {
-    "estoque": "757,000",
+    "estoque": "741,000",
     "success": true
   },
   "8916": {
-    "estoque": "2.512,000",
+    "estoque": "2.508,000",
     "success": true
   },
   "8917": {
-    "estoque": "1.814,000",
+    "estoque": "1.784,000",
     "success": true
   },
   "8918": {
-    "estoque": "354,000",
+    "estoque": "329,000",
     "success": true
   },
   "8920": {
-    "estoque": "3.554,000",
+    "estoque": "3.444,000",
     "success": true
   },
   "8926": {
@@ -8588,7 +8608,7 @@
     "success": true
   },
   "8939": {
-    "estoque": "21,000",
+    "estoque": "20,000",
     "success": true
   },
   "8942": {
@@ -8596,7 +8616,7 @@
     "success": true
   },
   "8943": {
-    "estoque": "177,000",
+    "estoque": "174,000",
     "success": true
   },
   "8946": {
@@ -8612,11 +8632,11 @@
     "success": true
   },
   "8952": {
-    "estoque": "12,000",
+    "estoque": "62,000",
     "success": true
   },
   "8953": {
-    "estoque": "54,000",
+    "estoque": "368,000",
     "success": true
   },
   "8954": {
@@ -8624,11 +8644,11 @@
     "success": true
   },
   "8955": {
-    "estoque": "87,000",
+    "estoque": "84,000",
     "success": true
   },
   "8957": {
-    "estoque": "43,000",
+    "estoque": "45,000",
     "success": true
   },
   "8958": {
@@ -8636,7 +8656,7 @@
     "success": true
   },
   "8959": {
-    "estoque": "36,000",
+    "estoque": "35,000",
     "success": true
   },
   "8960": {
@@ -8648,7 +8668,7 @@
     "success": true
   },
   "8963": {
-    "estoque": "7,000",
+    "estoque": "8,000",
     "success": true
   },
   "8964": {
@@ -8664,7 +8684,7 @@
     "success": true
   },
   "8967": {
-    "estoque": "79,000",
+    "estoque": "78,000",
     "success": true
   },
   "8968": {
@@ -8676,7 +8696,7 @@
     "success": true
   },
   "8976": {
-    "estoque": "1.873,480",
+    "estoque": "1.855,420",
     "success": true
   },
   "8978": {
@@ -8684,15 +8704,15 @@
     "success": true
   },
   "8981": {
-    "estoque": "33,000",
+    "estoque": "23,000",
     "success": true
   },
   "8982": {
-    "estoque": "44,900",
+    "estoque": "17,440",
     "success": true
   },
   "8983": {
-    "estoque": "22,000",
+    "estoque": "14,000",
     "success": true
   },
   "8986": {
@@ -8704,11 +8724,11 @@
     "success": true
   },
   "8991": {
-    "estoque": "3.362,000",
+    "estoque": "3.324,000",
     "success": true
   },
   "8997": {
-    "estoque": "698,000",
+    "estoque": "686,000",
     "success": true
   },
   "8998": {
@@ -8720,15 +8740,15 @@
     "success": true
   },
   "9003": {
-    "estoque": "152,000",
+    "estoque": "147,000",
     "success": true
   },
   "9004": {
-    "estoque": "55,000",
+    "estoque": "57,000",
     "success": true
   },
   "9005": {
-    "estoque": "147,000",
+    "estoque": "149,000",
     "success": true
   },
   "9006": {
@@ -8752,7 +8772,7 @@
     "success": true
   },
   "9016": {
-    "estoque": "919,000",
+    "estoque": "1.468,000",
     "success": true
   },
   "9018": {
@@ -8764,7 +8784,7 @@
     "success": true
   },
   "9020": {
-    "estoque": "15,000",
+    "estoque": "87,000",
     "success": true
   },
   "9022": {
@@ -8772,15 +8792,15 @@
     "success": true
   },
   "9029": {
-    "estoque": "955,000",
+    "estoque": "956,000",
     "success": true
   },
   "9030": {
-    "estoque": "0,000",
+    "estoque": "492,000",
     "success": true
   },
   "9031": {
-    "estoque": "85,000",
+    "estoque": "89,000",
     "success": true
   },
   "9033": {
@@ -8820,7 +8840,7 @@
     "success": true
   },
   "9056": {
-    "estoque": "1.148,000",
+    "estoque": "1.139,000",
     "success": true
   },
   "9057": {
@@ -8832,7 +8852,7 @@
     "success": true
   },
   "9068": {
-    "estoque": "2.443,000",
+    "estoque": "2.344,000",
     "success": true
   },
   "9069": {
@@ -8848,7 +8868,7 @@
     "success": true
   },
   "9076": {
-    "estoque": "9,000",
+    "estoque": "7,000",
     "success": true
   },
   "9078": {
@@ -8868,15 +8888,15 @@
     "success": true
   },
   "9082": {
-    "estoque": "381,000",
+    "estoque": "370,000",
     "success": true
   },
   "9083": {
-    "estoque": "215,000",
+    "estoque": "214,000",
     "success": true
   },
   "9086": {
-    "estoque": "753,000",
+    "estoque": "722,000",
     "success": true
   },
   "9088": {
@@ -8896,7 +8916,7 @@
     "success": true
   },
   "9092": {
-    "estoque": "89,000",
+    "estoque": "61,000",
     "success": true
   },
   "9095": {
@@ -8908,7 +8928,7 @@
     "success": true
   },
   "9097": {
-    "estoque": "0,000",
+    "estoque": "1,000",
     "success": true
   },
   "9098": {
@@ -8920,7 +8940,7 @@
     "success": true
   },
   "9100": {
-    "estoque": "260,000",
+    "estoque": "257,000",
     "success": true
   },
   "9104": {
@@ -8940,7 +8960,7 @@
     "success": true
   },
   "9108": {
-    "estoque": "3,000",
+    "estoque": "0,000",
     "success": true
   },
   "9109": {
@@ -8964,11 +8984,11 @@
     "success": true
   },
   "9116": {
-    "estoque": "3.500,000",
+    "estoque": "3.490,000",
     "success": true
   },
   "9117": {
-    "estoque": "196,000",
+    "estoque": "195,000",
     "success": true
   },
   "9118": {
@@ -8980,7 +9000,7 @@
     "success": true
   },
   "9120": {
-    "estoque": "609,000",
+    "estoque": "583,000",
     "success": true
   },
   "9121": {
@@ -9004,7 +9024,7 @@
     "success": true
   },
   "9127": {
-    "estoque": "3.549,000",
+    "estoque": "3.511,000",
     "success": true
   },
   "9128": {
@@ -9040,7 +9060,7 @@
     "success": true
   },
   "9138": {
-    "estoque": "570,000",
+    "estoque": "109,000",
     "success": true
   },
   "9139": {
@@ -9048,11 +9068,11 @@
     "success": true
   },
   "9140": {
-    "estoque": "1.149,000",
+    "estoque": "1.146,000",
     "success": true
   },
   "9142": {
-    "estoque": "465,000",
+    "estoque": "464,000",
     "success": true
   },
   "9143": {
@@ -9064,7 +9084,7 @@
     "success": true
   },
   "9146": {
-    "estoque": "47,000",
+    "estoque": "116,000",
     "success": true
   },
   "9150": {
@@ -9076,7 +9096,7 @@
     "success": true
   },
   "9152": {
-    "estoque": "54,000",
+    "estoque": "50,000",
     "success": true
   },
   "9162": {
@@ -9084,7 +9104,7 @@
     "success": true
   },
   "9164": {
-    "estoque": "3.647,000",
+    "estoque": "3.569,000",
     "success": true
   },
   "9165": {
@@ -9096,7 +9116,7 @@
     "success": true
   },
   "9168": {
-    "estoque": "11,000",
+    "estoque": "9,000",
     "success": true
   },
   "9169": {
@@ -9104,7 +9124,7 @@
     "success": true
   },
   "9171": {
-    "estoque": "0,000",
+    "estoque": "1,000",
     "success": true
   },
   "9173": {
@@ -9120,11 +9140,11 @@
     "success": true
   },
   "9177": {
-    "estoque": "526,000",
+    "estoque": "503,000",
     "success": true
   },
   "9178": {
-    "estoque": "108,000",
+    "estoque": "106,000",
     "success": true
   },
   "9179": {
@@ -9136,7 +9156,7 @@
     "success": true
   },
   "9181": {
-    "estoque": "196,000",
+    "estoque": "194,000",
     "success": true
   },
   "9206": {
@@ -9160,15 +9180,15 @@
     "success": true
   },
   "9425": {
-    "estoque": "158,000",
+    "estoque": "113,000",
     "success": true
   },
   "9476": {
-    "estoque": "331,000",
+    "estoque": "312,000",
     "success": true
   },
   "9477": {
-    "estoque": "131,000",
+    "estoque": "127,000",
     "success": true
   },
   "9590": {
@@ -9180,11 +9200,11 @@
     "success": true
   },
   "9592": {
-    "estoque": "54,000",
+    "estoque": "42,000",
     "success": true
   },
   "9593": {
-    "estoque": "73,000",
+    "estoque": "72,000",
     "success": true
   },
   "9598": {
@@ -9204,11 +9224,11 @@
     "success": true
   },
   "9608": {
-    "estoque": "345,000",
+    "estoque": "342,000",
     "success": true
   },
   "9610": {
-    "estoque": "128,000",
+    "estoque": "228,000",
     "success": true
   },
   "9611": {
@@ -9216,7 +9236,7 @@
     "success": true
   },
   "9613": {
-    "estoque": "1.565,765",
+    "estoque": "1.484,175",
     "success": true
   },
   "9627": {
@@ -9224,7 +9244,7 @@
     "success": true
   },
   "9631": {
-    "estoque": "313,000",
+    "estoque": "307,000",
     "success": true
   },
   "9632": {
@@ -9256,7 +9276,7 @@
     "success": true
   },
   "9642": {
-    "estoque": "99,000",
+    "estoque": "101,000",
     "success": true
   },
   "9648": {
@@ -9264,7 +9284,7 @@
     "success": true
   },
   "9649": {
-    "estoque": "256,000",
+    "estoque": "250,000",
     "success": true
   },
   "9650": {
@@ -9280,7 +9300,7 @@
     "success": true
   },
   "9654": {
-    "estoque": "65,000",
+    "estoque": "66,000",
     "success": true
   },
   "9656": {
@@ -9288,7 +9308,7 @@
     "success": true
   },
   "9658": {
-    "estoque": "55,000",
+    "estoque": "49,000",
     "success": true
   },
   "9659": {
@@ -9304,7 +9324,7 @@
     "success": true
   },
   "9662": {
-    "estoque": "166,000",
+    "estoque": "163,000",
     "success": true
   },
   "9663": {
@@ -9336,11 +9356,11 @@
     "success": true
   },
   "9670": {
-    "estoque": "344,000",
+    "estoque": "345,000",
     "success": true
   },
   "9671": {
-    "estoque": "3,000",
+    "estoque": "5,000",
     "success": true
   },
   "9672": {
@@ -9348,7 +9368,7 @@
     "success": true
   },
   "9674": {
-    "estoque": "4.417,000",
+    "estoque": "7.335,000",
     "success": true
   },
   "9676": {
@@ -9360,7 +9380,7 @@
     "success": true
   },
   "9679": {
-    "estoque": "229,000",
+    "estoque": "223,000",
     "success": true
   },
   "9680": {
@@ -9368,11 +9388,11 @@
     "success": true
   },
   "9681": {
-    "estoque": "31,000",
+    "estoque": "130,000",
     "success": true
   },
   "9683": {
-    "estoque": "3.064,000",
+    "estoque": "2.990,000",
     "success": true
   },
   "9684": {
@@ -9380,7 +9400,7 @@
     "success": true
   },
   "9685": {
-    "estoque": "118,000",
+    "estoque": "116,000",
     "success": true
   },
   "9686": {
@@ -9388,15 +9408,15 @@
     "success": true
   },
   "9691": {
-    "estoque": "4,000",
+    "estoque": "0,000",
     "success": true
   },
   "9692": {
-    "estoque": "94,000",
+    "estoque": "91,000",
     "success": true
   },
   "9695": {
-    "estoque": "35.501,000",
+    "estoque": "44.014,000",
     "success": true
   },
   "9696": {
@@ -9420,7 +9440,7 @@
     "success": true
   },
   "9724": {
-    "estoque": "636,000",
+    "estoque": "758,000",
     "success": true
   },
   "9726": {
@@ -9428,7 +9448,7 @@
     "success": true
   },
   "9729": {
-    "estoque": "374,000",
+    "estoque": "364,000",
     "success": true
   },
   "9733": {
@@ -9436,7 +9456,7 @@
     "success": true
   },
   "9738": {
-    "estoque": "158,000",
+    "estoque": "159,000",
     "success": true
   },
   "9739": {
@@ -9472,11 +9492,11 @@
     "success": true
   },
   "9747": {
-    "estoque": "149,000",
+    "estoque": "147,000",
     "success": true
   },
   "9750": {
-    "estoque": "287,000",
+    "estoque": "266,000",
     "success": true
   },
   "9753": {
@@ -9484,7 +9504,7 @@
     "success": true
   },
   "9754": {
-    "estoque": "909,000",
+    "estoque": "904,000",
     "success": true
   },
   "9756": {
@@ -9496,11 +9516,11 @@
     "success": true
   },
   "9758": {
-    "estoque": "1.766,000",
+    "estoque": "1.781,000",
     "success": true
   },
   "9759": {
-    "estoque": "110,000",
+    "estoque": "116,000",
     "success": true
   },
   "9760": {
@@ -9544,7 +9564,7 @@
     "success": true
   },
   "9771": {
-    "estoque": "213,000",
+    "estoque": "202,000",
     "success": true
   },
   "9776": {
@@ -9552,7 +9572,7 @@
     "success": true
   },
   "9777": {
-    "estoque": "54,000",
+    "estoque": "49,000",
     "success": true
   },
   "9778": {
@@ -9584,7 +9604,7 @@
     "success": true
   },
   "9785": {
-    "estoque": "122,000",
+    "estoque": "121,000",
     "success": true
   },
   "9788": {
@@ -9632,7 +9652,7 @@
     "success": true
   },
   "9802": {
-    "estoque": "603,000",
+    "estoque": "596,000",
     "success": true
   },
   "9803": {
@@ -9652,7 +9672,7 @@
     "success": true
   },
   "9807": {
-    "estoque": "56,000",
+    "estoque": "53,000",
     "success": true
   },
   "9808": {
@@ -9668,7 +9688,7 @@
     "success": true
   },
   "9811": {
-    "estoque": "296,000",
+    "estoque": "295,000",
     "success": true
   },
   "9812": {
@@ -9704,7 +9724,7 @@
     "success": true
   },
   "9823": {
-    "estoque": "530,000",
+    "estoque": "502,000",
     "success": true
   },
   "9825": {
@@ -9724,7 +9744,7 @@
     "success": true
   },
   "9829": {
-    "estoque": "17,000",
+    "estoque": "79,000",
     "success": true
   },
   "9830": {
@@ -9736,11 +9756,11 @@
     "success": true
   },
   "9832": {
-    "estoque": "2,000",
+    "estoque": "22,000",
     "success": true
   },
   "9833": {
-    "estoque": "30,000",
+    "estoque": "35,000",
     "success": true
   },
   "9834": {
@@ -9748,7 +9768,7 @@
     "success": true
   },
   "9835": {
-    "estoque": "236,000",
+    "estoque": "235,000",
     "success": true
   },
   "9836": {
@@ -9776,7 +9796,7 @@
     "success": true
   },
   "9844": {
-    "estoque": "873,000",
+    "estoque": "862,000",
     "success": true
   },
   "9845": {
@@ -9784,7 +9804,7 @@
     "success": true
   },
   "9846": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "9849": {
@@ -9880,11 +9900,11 @@
     "success": true
   },
   "9876": {
-    "estoque": "1.234,000",
+    "estoque": "1.233,000",
     "success": true
   },
   "9877": {
-    "estoque": "516,000",
+    "estoque": "518,000",
     "success": true
   },
   "9883": {
@@ -9904,7 +9924,7 @@
     "success": true
   },
   "9897": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "9901": {
@@ -9948,19 +9968,19 @@
     "success": true
   },
   "9914": {
-    "estoque": "525,000",
+    "estoque": "362,000",
     "success": true
   },
   "9915": {
-    "estoque": "2.894,000",
+    "estoque": "2.874,000",
     "success": true
   },
   "9916": {
-    "estoque": "738,000",
+    "estoque": "737,000",
     "success": true
   },
   "9917": {
-    "estoque": "142,710",
+    "estoque": "112,710",
     "success": true
   },
   "9918": {
@@ -9996,7 +10016,7 @@
     "success": true
   },
   "9926": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "9927": {
@@ -10004,7 +10024,7 @@
     "success": true
   },
   "9928": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "9929": {
@@ -10012,11 +10032,11 @@
     "success": true
   },
   "9930": {
-    "estoque": "716,000",
+    "estoque": "713,000",
     "success": true
   },
   "9931": {
-    "estoque": "18.620,560",
+    "estoque": "18.535,450",
     "success": true
   },
   "9932": {
@@ -10040,15 +10060,15 @@
     "success": true
   },
   "9939": {
-    "estoque": "254,000",
+    "estoque": "247,000",
     "success": true
   },
   "9940": {
-    "estoque": "90,000",
+    "estoque": "84,000",
     "success": true
   },
   "9941": {
-    "estoque": "143,000",
+    "estoque": "101,000",
     "success": true
   },
   "9942": {
@@ -10064,19 +10084,19 @@
     "success": true
   },
   "9946": {
-    "estoque": "181,720",
+    "estoque": "84,240",
     "success": true
   },
   "9947": {
-    "estoque": "613,000",
+    "estoque": "595,000",
     "success": true
   },
   "9948": {
-    "estoque": "342,830",
+    "estoque": "304,430",
     "success": true
   },
   "9949": {
-    "estoque": "150,662",
+    "estoque": "360,362",
     "success": true
   },
   "9950": {
@@ -10152,11 +10172,11 @@
     "success": true
   },
   "9969": {
-    "estoque": "17,000",
+    "estoque": "0,000",
     "success": true
   },
   "9970": {
-    "estoque": "4.291,520",
+    "estoque": "3.834,700",
     "success": true
   },
   "9971": {
@@ -10164,7 +10184,7 @@
     "success": true
   },
   "9972": {
-    "estoque": "465,000",
+    "estoque": "191,000",
     "success": true
   },
   "9973": {
@@ -10172,11 +10192,11 @@
     "success": true
   },
   "9974": {
-    "estoque": "106,000",
+    "estoque": "104,000",
     "success": true
   },
   "9975": {
-    "estoque": "234,000",
+    "estoque": "231,000",
     "success": true
   },
   "9976": {
@@ -10196,7 +10216,7 @@
     "success": true
   },
   "9980": {
-    "estoque": "189,000",
+    "estoque": "179,000",
     "success": true
   },
   "9981": {
@@ -10212,19 +10232,19 @@
     "success": true
   },
   "9989": {
-    "estoque": "198,000",
+    "estoque": "184,000",
     "success": true
   },
   "9990": {
-    "estoque": "153,000",
+    "estoque": "128,000",
     "success": true
   },
   "9991": {
-    "estoque": "812,000",
+    "estoque": "808,000",
     "success": true
   },
   "9992": {
-    "estoque": "52,000",
+    "estoque": "51,000",
     "success": true
   },
   "9993": {
@@ -10232,7 +10252,7 @@
     "success": true
   },
   "9994": {
-    "estoque": "265,480",
+    "estoque": "257,540",
     "success": true
   },
   "9995": {
@@ -10240,11 +10260,11 @@
     "success": true
   },
   "9996": {
-    "estoque": "3.378,000",
+    "estoque": "3.346,000",
     "success": true
   },
   "9997": {
-    "estoque": "1.001,000",
+    "estoque": "969,000",
     "success": true
   },
   "9998": {
@@ -10264,7 +10284,7 @@
     "success": true
   },
   "10003": {
-    "estoque": "3,000",
+    "estoque": "1,000",
     "success": true
   },
   "10004": {
@@ -10272,15 +10292,15 @@
     "success": true
   },
   "10006": {
-    "estoque": "140,000",
+    "estoque": "118,000",
     "success": true
   },
   "10007": {
-    "estoque": "1,000",
+    "estoque": "0,000",
     "success": true
   },
   "10008": {
-    "estoque": "16,000",
+    "estoque": "17,000",
     "success": true
   },
   "10009": {
@@ -10288,7 +10308,7 @@
     "success": true
   },
   "10010": {
-    "estoque": "8,000",
+    "estoque": "0,000",
     "success": true
   },
   "10011": {
@@ -10300,11 +10320,11 @@
     "success": true
   },
   "10013": {
-    "estoque": "30,000",
+    "estoque": "18,000",
     "success": true
   },
   "10014": {
-    "estoque": "1.014,000",
+    "estoque": "1.214,000",
     "success": true
   },
   "10015": {
@@ -10320,7 +10340,7 @@
     "success": true
   },
   "10018": {
-    "estoque": "302,000",
+    "estoque": "464,000",
     "success": true
   },
   "10019": {
@@ -10332,7 +10352,7 @@
     "success": true
   },
   "10021": {
-    "estoque": "42,000",
+    "estoque": "48,000",
     "success": true
   },
   "10023": {
@@ -10348,7 +10368,7 @@
     "success": true
   },
   "10026": {
-    "estoque": "17,000",
+    "estoque": "13,000",
     "success": true
   },
   "10027": {
@@ -10360,7 +10380,7 @@
     "success": true
   },
   "10029": {
-    "estoque": "1,000",
+    "estoque": "4,000",
     "success": true
   },
   "10030": {
@@ -10368,7 +10388,7 @@
     "success": true
   },
   "10031": {
-    "estoque": "49,000",
+    "estoque": "45,000",
     "success": true
   },
   "10032": {
@@ -10376,7 +10396,7 @@
     "success": true
   },
   "10033": {
-    "estoque": "39,000",
+    "estoque": "23,000",
     "success": true
   },
   "10036": {
@@ -10384,11 +10404,11 @@
     "success": true
   },
   "10037": {
-    "estoque": "776,000",
+    "estoque": "771,000",
     "success": true
   },
   "10038": {
-    "estoque": "670,000",
+    "estoque": "1.367,000",
     "success": true
   },
   "10039": {
@@ -10400,7 +10420,7 @@
     "success": true
   },
   "10044": {
-    "estoque": "64,000",
+    "estoque": "57,000",
     "success": true
   },
   "10045": {
@@ -10424,11 +10444,11 @@
     "success": true
   },
   "10051": {
-    "estoque": "4,000",
+    "estoque": "8,000",
     "success": true
   },
   "10052": {
-    "estoque": "260,000",
+    "estoque": "251,000",
     "success": true
   },
   "10053": {
@@ -10440,7 +10460,7 @@
     "success": true
   },
   "10056": {
-    "estoque": "3,000",
+    "estoque": "0,000",
     "success": true
   },
   "10057": {
@@ -10456,11 +10476,11 @@
     "success": true
   },
   "10060": {
-    "estoque": "1.355,000",
+    "estoque": "2.586,000",
     "success": true
   },
   "10061": {
-    "estoque": "1.158,000",
+    "estoque": "1.564,000",
     "success": true
   },
   "10062": {
@@ -10468,7 +10488,7 @@
     "success": true
   },
   "10063": {
-    "estoque": "127,000",
+    "estoque": "115,000",
     "success": true
   },
   "10064": {
@@ -10492,7 +10512,7 @@
     "success": true
   },
   "10069": {
-    "estoque": "101,000",
+    "estoque": "97,000",
     "success": true
   },
   "10070": {
@@ -10500,7 +10520,7 @@
     "success": true
   },
   "10071": {
-    "estoque": "854,000",
+    "estoque": "842,000",
     "success": true
   },
   "10072": {
@@ -10524,7 +10544,7 @@
     "success": true
   },
   "10087": {
-    "estoque": "984,000",
+    "estoque": "974,000",
     "success": true
   },
   "10088": {
@@ -10540,7 +10560,7 @@
     "success": true
   },
   "10093": {
-    "estoque": "7,000",
+    "estoque": "6,000",
     "success": true
   },
   "10094": {
@@ -10548,7 +10568,7 @@
     "success": true
   },
   "10095": {
-    "estoque": "849,000",
+    "estoque": "836,000",
     "success": true
   },
   "10096": {
@@ -10556,7 +10576,7 @@
     "success": true
   },
   "10097": {
-    "estoque": "5.306,000",
+    "estoque": "5.310,000",
     "success": true
   },
   "10098": {
@@ -10572,7 +10592,7 @@
     "success": true
   },
   "10102": {
-    "estoque": "0,000",
+    "estoque": "1.200,000",
     "success": true
   },
   "10104": {
@@ -10580,15 +10600,15 @@
     "success": true
   },
   "10105": {
-    "estoque": "52,000",
+    "estoque": "49,000",
     "success": true
   },
   "10106": {
-    "estoque": "3,000",
+    "estoque": "0,000",
     "success": true
   },
   "10107": {
-    "estoque": "104,000",
+    "estoque": "103,000",
     "success": true
   },
   "10108": {
@@ -10604,23 +10624,23 @@
     "success": true
   },
   "10111": {
-    "estoque": "14,000",
+    "estoque": "16,000",
     "success": true
   },
   "10114": {
-    "estoque": "104,000",
+    "estoque": "102,000",
     "success": true
   },
   "10115": {
-    "estoque": "2.264,000",
+    "estoque": "2.232,000",
     "success": true
   },
   "10116": {
-    "estoque": "156,000",
+    "estoque": "153,000",
     "success": true
   },
   "10117": {
-    "estoque": "237,000",
+    "estoque": "235,000",
     "success": true
   },
   "10118": {
@@ -10628,7 +10648,7 @@
     "success": true
   },
   "10119": {
-    "estoque": "21,000",
+    "estoque": "22,000",
     "success": true
   },
   "10120": {
@@ -10656,11 +10676,11 @@
     "success": true
   },
   "10126": {
-    "estoque": "1.793,000",
+    "estoque": "1.731,000",
     "success": true
   },
   "10127": {
-    "estoque": "276,800",
+    "estoque": "276,750",
     "success": true
   },
   "10128": {
@@ -10672,15 +10692,15 @@
     "success": true
   },
   "10130": {
-    "estoque": "3,000",
+    "estoque": "0,000",
     "success": true
   },
   "10131": {
-    "estoque": "122,000",
+    "estoque": "114,000",
     "success": true
   },
   "10135": {
-    "estoque": "59,000",
+    "estoque": "54,000",
     "success": true
   },
   "10136": {
@@ -10692,7 +10712,7 @@
     "success": true
   },
   "10138": {
-    "estoque": "11,000",
+    "estoque": "5,000",
     "success": true
   },
   "10139": {
@@ -10720,7 +10740,7 @@
     "success": true
   },
   "10145": {
-    "estoque": "5.609,000",
+    "estoque": "4.975,000",
     "success": true
   },
   "10146": {
@@ -10728,7 +10748,7 @@
     "success": true
   },
   "10147": {
-    "estoque": "75,000",
+    "estoque": "70,000",
     "success": true
   },
   "10148": {
@@ -10744,7 +10764,7 @@
     "success": true
   },
   "10151": {
-    "estoque": "1.303,000",
+    "estoque": "1.291,000",
     "success": true
   },
   "10152": {
@@ -10756,11 +10776,11 @@
     "success": true
   },
   "10154": {
-    "estoque": "194,000",
+    "estoque": "193,000",
     "success": true
   },
   "10155": {
-    "estoque": "80,000",
+    "estoque": "79,000",
     "success": true
   },
   "10156": {
@@ -10776,7 +10796,7 @@
     "success": true
   },
   "10159": {
-    "estoque": "13,690",
+    "estoque": "4,900",
     "success": true
   },
   "10160": {
@@ -10792,7 +10812,7 @@
     "success": true
   },
   "10163": {
-    "estoque": "566,000",
+    "estoque": "564,000",
     "success": true
   },
   "10165": {
@@ -10812,11 +10832,11 @@
     "success": true
   },
   "10169": {
-    "estoque": "208,000",
+    "estoque": "147,000",
     "success": true
   },
   "10170": {
-    "estoque": "333,000",
+    "estoque": "189,000",
     "success": true
   },
   "10171": {
@@ -10824,7 +10844,7 @@
     "success": true
   },
   "10172": {
-    "estoque": "3,000",
+    "estoque": "4,000",
     "success": true
   },
   "10173": {
@@ -10836,19 +10856,19 @@
     "success": true
   },
   "10175": {
-    "estoque": "0,480",
+    "estoque": "0,000",
     "success": true
   },
   "10176": {
-    "estoque": "7,860",
+    "estoque": "2,400",
     "success": true
   },
   "10177": {
-    "estoque": "13,797",
+    "estoque": "20,687",
     "success": true
   },
   "10178": {
-    "estoque": "0,000",
+    "estoque": "48,000",
     "success": true
   },
   "10180": {
@@ -10888,15 +10908,15 @@
     "success": true
   },
   "10189": {
-    "estoque": "84,000",
+    "estoque": "90,000",
     "success": true
   },
   "10191": {
-    "estoque": "134,000",
+    "estoque": "133,000",
     "success": true
   },
   "10192": {
-    "estoque": "41,000",
+    "estoque": "29,000",
     "success": true
   },
   "10193": {
@@ -10904,15 +10924,15 @@
     "success": true
   },
   "10195": {
-    "estoque": "2,720",
+    "estoque": "6,050",
     "success": true
   },
   "10196": {
-    "estoque": "12,000",
+    "estoque": "7,000",
     "success": true
   },
   "10197": {
-    "estoque": "3.405,000",
+    "estoque": "3.395,000",
     "success": true
   },
   "10198": {
@@ -10960,7 +10980,7 @@
     "success": true
   },
   "10209": {
-    "estoque": "37,000",
+    "estoque": "34,000",
     "success": true
   },
   "10210": {
@@ -11036,7 +11056,19 @@
     "success": true
   },
   "10229": {
-    "estoque": "29,000",
+    "estoque": "27,000",
+    "success": true
+  },
+  "10230": {
+    "estoque": "4,000",
+    "success": true
+  },
+  "10231": {
+    "estoque": "4,000",
+    "success": true
+  },
+  "10233": {
+    "estoque": "4,000",
     "success": true
   },
   "10236": {
@@ -11064,15 +11096,19 @@
     "success": true
   },
   "10244": {
-    "estoque": "137,000",
+    "estoque": "129,000",
+    "success": true
+  },
+  "10245": {
+    "estoque": "1.374,650",
     "success": true
   },
   "10246": {
-    "estoque": "89,984",
+    "estoque": "89,104",
     "success": true
   },
   "10248": {
-    "estoque": "32,813",
+    "estoque": "22,003",
     "success": true
   },
   "10249": {
@@ -11083,12 +11119,16 @@
     "estoque": "10,000",
     "success": true
   },
+  "10251": {
+    "estoque": "50,000",
+    "success": true
+  },
   "10255": {
-    "estoque": "8,000",
+    "estoque": "20,000",
     "success": true
   },
   "10256": {
-    "estoque": "594,000",
+    "estoque": "558,000",
     "success": true
   },
   "10257": {
@@ -11096,7 +11136,7 @@
     "success": true
   },
   "10258": {
-    "estoque": "998,000",
+    "estoque": "996,000",
     "success": true
   },
   "10259": {
@@ -11108,7 +11148,7 @@
     "success": true
   },
   "10261": {
-    "estoque": "556,000",
+    "estoque": "528,000",
     "success": true
   },
   "10264": {
@@ -11136,11 +11176,19 @@
     "success": true
   },
   "10270": {
-    "estoque": "4,000",
+    "estoque": "1,000",
     "success": true
   },
   "10271": {
-    "estoque": "130,000",
+    "estoque": "128,000",
+    "success": true
+  },
+  "10272": {
+    "estoque": "0,000",
+    "success": true
+  },
+  "10273": {
+    "estoque": "0,000",
     "success": true
   },
   "10274": {
@@ -11148,7 +11196,27 @@
     "success": true
   },
   "10276": {
-    "estoque": "272,880",
+    "estoque": "273,760",
+    "success": true
+  },
+  "10281": {
+    "estoque": "512,000",
+    "success": true
+  },
+  "10283": {
+    "estoque": "200,000",
+    "success": true
+  },
+  "10285": {
+    "estoque": "198,000",
+    "success": true
+  },
+  "10286": {
+    "estoque": "105,000",
+    "success": true
+  },
+  "10288": {
+    "estoque": "127,960",
     "success": true
   }
 }
