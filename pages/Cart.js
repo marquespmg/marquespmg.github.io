@@ -64,7 +64,7 @@ const CART_STORAGE_KEY = 'cart_data';
 
 // ==============================================
 // ✅ FUNÇÃO PARA FILTRAR PRODUTOS INDISPONÍVEIS
-// (preço zerado OU estoque 0-3)
+// (preço zerado OU estoque 0)
 // ==============================================
 const filtrarProdutosZerados = (cartItems, temEstoque) => {
   if (!cartItems || cartItems.length === 0) return cartItems;
@@ -121,7 +121,7 @@ const verificarCampanha = (cartItems) => {
 };
 
 // ==============================================
-// ✅ FUNÇÃO PARA CALCULAR DESCONTO DA CAMPANHA (VERSÃO DUAS CAMPANHAS)
+// ✅ FUNÇÃO PARA CALCULAR DESCONTO DA CAMPANHA
 // ==============================================
 const calcularDescontoCampanha = (cartItems, groupedItems) => {
   const campanhaInfo = verificarCampanha(cartItems);
@@ -130,7 +130,6 @@ const calcularDescontoCampanha = (cartItems, groupedItems) => {
     return { totalDesconto: 0, itensComDesconto: {}, nomeCampanha: '' };
   }
 
-  // ⭐ FILTRA OS ITENS ELEGÍVEIS (NÃO ESTÃO EM OFERTA E NÃO SÃO OFERTA RELÂMPAGO)
   const itensElegiveis = groupedItems.filter(
     item => !PRODUTOS_EM_OFERTA.includes(item.id) && !isOfertaRelampago(item.id)
   );
@@ -172,10 +171,10 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
   const [cupomExpanded, setCupomExpanded] = useState(false);
   const [finalizando, setFinalizando] = useState(false);
 
-  // ✅ NOVO: Estado para controle da mensagem de login
+  // ✅ Estado para controle da mensagem de login
   const [showLoginMessage, setShowLoginMessage] = useState(false);
   
-  // ✅ ADICIONE ESTA LINHA AQUI:
+  // ✅ Estado para quantidades digitadas
   const [inputQuantities, setInputQuantities] = useState({});
 
   // Estados para cupom
@@ -183,24 +182,22 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
   const [cupomAplicado, setCupomAplicado] = useState(null);
   const [mensagemCupom, setMensagemCupom] = useState({ texto: '', tipo: '' });
 
-  // Hook para validade dos produtos
+  // ==============================================
+  // ✅ HOOKS
+  // ==============================================
   const { getIdPmg, loading: loadingIdPmg } = useProdutoIdPmg();
-  const { temEstoque, loading: loadingEstoque } = useEstoque();
+  const { temEstoque, getQuantidade, getPesoKg, loading: loadingEstoque } = useEstoque();
 
   // ==============================================
   // ✅ FUNÇÃO PARA REMOVER DO CARRINHO COM VERIFICAÇÃO DE CUPOM
   // ==============================================
   const handleRemoveFromCart = (productId) => {
-    // 1️⃣ Chama a função original para remover
     removeFromCart(productId);
     
-    // 2️⃣ Verifica se o cupom ainda é válido após remover
     setTimeout(() => {
       if (cupomAplicado) {
-        // Pega o carrinho atualizado (já sem o produto)
         const cartAtual = cart.filter(item => item.id !== productId);
         
-        // Recalcula o total
         const newGrouped = cartAtual.reduce((acc, product) => {
           const existing = acc.find(p => p.id === product.id);
           const calculated = calculateProductPrice(product);
@@ -221,7 +218,6 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
         
         const novoTotal = newGrouped.reduce((sum, item) => sum + item.totalPrice, 0);
         
-        // ⭐ VERIFICA SE O TOTAL AINDA ATENDE O MÍNIMO DO CUPOM
         if (novoTotal < cupomAplicado.minimo) {
           setMensagemCupom({
             texto: `⚠️ Cupom ${cupomAplicado.nome} removido: pedido abaixo de R$ ${cupomAplicado.minimo.toFixed(2)}`,
@@ -237,77 +233,86 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
     }, 100);
   };
 
-// ==============================================
-// ✅ FUNÇÃO PARA ALTERAR QUANTIDADE DIGITADA
-// ==============================================
-const handleQuantityChange = (productId, newQuantity) => {
-  // Se for 0 ou negativo, remove o produto
-  if (newQuantity <= 0) {
-    handleRemoveFromCart(productId);
-    // Limpa o estado local
-    setInputQuantities(prev => ({
-      ...prev,
-      [productId]: undefined
-    }));
-    return;
-  }
-
-  // Limita a 999 (máximo razoável)
-  if (newQuantity > 999) {
-    newQuantity = 999;
-  }
-
-  // Encontra o produto no carrinho
-  const productIndex = cart.findIndex(item => item.id === productId);
-  if (productIndex === -1) return;
-
-  // Cria novo carrinho com a quantidade atualizada
-  const newCart = [...cart];
-  newCart[productIndex] = {
-    ...newCart[productIndex],
-    quantity: newQuantity
-  };
-
-  // Atualiza o estado
-  setCart(newCart);
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(newCart));
-
-  // ✅ VERIFICA SE O CUPOM AINDA É VÁLIDO
-  if (cupomAplicado) {
-    // Recalcula o total
-    const newGrouped = newCart.reduce((acc, product) => {
-      const existing = acc.find(p => p.id === product.id);
-      const calculated = calculateProductPrice(product);
-      const quantity = product.quantity || 1;
-      
-      if (existing) {
-        existing.quantity += quantity;
-        existing.totalPrice += calculated.totalPrice * quantity;
-      } else {
-        acc.push({
-          ...product,
-          quantity: quantity,
-          totalPrice: calculated.totalPrice * quantity
-        });
-      }
-      return acc;
-    }, []);
-    
-    const novoTotal = newGrouped.reduce((sum, item) => sum + item.totalPrice, 0);
-    
-    if (novoTotal < cupomAplicado.minimo) {
-      setMensagemCupom({
-        texto: `⚠️ Cupom ${cupomAplicado.nome} removido: pedido abaixo de R$ ${cupomAplicado.minimo.toFixed(2)}`,
-        tipo: 'info'
-      });
-      setCupomAplicado(null);
-      
-      setTimeout(() => {
-        setMensagemCupom({ texto: '', tipo: '' });
-      }, 4000);
+  // ==============================================
+  // ✅ FUNÇÃO PARA ALTERAR QUANTIDADE DIGITADA
+  // (COM TRAVA DE ESTOQUE)
+  // ==============================================
+  const handleQuantityChange = (productId, newQuantity) => {
+    // Se for 0 ou negativo, remove o produto
+    if (newQuantity <= 0) {
+      handleRemoveFromCart(productId);
+      setInputQuantities(prev => ({
+        ...prev,
+        [productId]: undefined
+      }));
+      return;
     }
-  }
-};
+
+    // Limita a 999 (máximo razoável)
+    if (newQuantity > 999) {
+      newQuantity = 999;
+    }
+
+    // 🔒 TRAVA NO ESTOQUE DISPONÍVEL
+    const qtdDisponivel = getQuantidade(productId);
+    if (qtdDisponivel !== null && newQuantity > qtdDisponivel) {
+      newQuantity = qtdDisponivel;
+      setInputQuantities(prev => ({
+        ...prev,
+        [productId]: String(qtdDisponivel)
+      }));
+    }
+
+    // Encontra o produto no carrinho
+    const productIndex = cart.findIndex(item => item.id === productId);
+    if (productIndex === -1) return;
+
+    // Cria novo carrinho com a quantidade atualizada
+    const newCart = [...cart];
+    newCart[productIndex] = {
+      ...newCart[productIndex],
+      quantity: newQuantity
+    };
+
+    // Atualiza o estado
+    setCart(newCart);
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(newCart));
+
+    // ✅ VERIFICA SE O CUPOM AINDA É VÁLIDO
+    if (cupomAplicado) {
+      const newGrouped = newCart.reduce((acc, product) => {
+        const existing = acc.find(p => p.id === product.id);
+        const calculated = calculateProductPrice(product);
+        const quantity = product.quantity || 1;
+        
+        if (existing) {
+          existing.quantity += quantity;
+          existing.totalPrice += calculated.totalPrice * quantity;
+        } else {
+          acc.push({
+            ...product,
+            quantity: quantity,
+            totalPrice: calculated.totalPrice * quantity
+          });
+        }
+        return acc;
+      }, []);
+      
+      const novoTotal = newGrouped.reduce((sum, item) => sum + item.totalPrice, 0);
+      
+      if (novoTotal < cupomAplicado.minimo) {
+        setMensagemCupom({
+          texto: `⚠️ Cupom ${cupomAplicado.nome} removido: pedido abaixo de R$ ${cupomAplicado.minimo.toFixed(2)}`,
+          tipo: 'info'
+        });
+        setCupomAplicado(null);
+        
+        setTimeout(() => {
+          setMensagemCupom({ texto: '', tipo: '' });
+        }, 4000);
+      }
+    }
+  };
 
   // ==============================================
   // ✅ FUNÇÃO - USA produtosArray (ATUALIZADA COM FILTRO DE ZERADOS)
@@ -335,11 +340,9 @@ const handleQuantityChange = (productId, newQuantity) => {
       let mudou = false;
       let itensZerados = [];
       
-      // ✅ FILTRA PRODUTOS COM PREÇO ZERADO OU INDISPONÍVEL
       const cartFiltrado = currentCart.filter(item => {
         const productData = priceMap[item.id];
         
-        // Se o produto existe no catálogo E está com preço zerado
         if (productData && productData.price <= 0) {
           itensZerados.push({ id: item.id, name: item.name });
           console.log(`🗑️ Produto ID ${item.id} - ${item.name} está com preço zerado, removendo...`);
@@ -347,7 +350,6 @@ const handleQuantityChange = (productId, newQuantity) => {
           return false;
         }
         
-        // Se o produto NÃO existe no catálogo (foi removido)
         if (!productData) {
           itensZerados.push({ id: item.id, name: item.name || 'Produto removido' });
           console.log(`🗑️ Produto ID ${item.id} não encontrado no catálogo, removendo...`);
@@ -358,39 +360,33 @@ const handleQuantityChange = (productId, newQuantity) => {
         return true;
       });
 
-      // Se houver itens zerados, mostra alerta visual
       if (itensZerados.length > 0) {
         const nomesProdutos = itensZerados.map(p => p.name).join(', ');
         console.log(`⚠️ Produtos removidos por indisponibilidade: ${nomesProdutos}`);
         
-        // Mostra mensagem para o usuário
         if (typeof window !== 'undefined') {
           console.warn(`🛒 ${itensZerados.length} produto(s) foram removidos do carrinho por estarem indisponíveis.`);
         }
       }
 
-      // Atualiza os preços dos produtos que sobraram
       const updatedCart = cartFiltrado.map(item => {
         const updatedProduct = priceMap[item.id];
         if (updatedProduct) {
           let itemModificado = false;
           let novoItem = { ...item };
           
-          // ✅ ATUALIZA O PREÇO
           if (updatedProduct.price !== item.price) {
             console.log(`🔄 Produto ${item.id}: R$ ${item.price} → R$ ${updatedProduct.price}`);
             novoItem.price = updatedProduct.price;
             itemModificado = true;
           }
           
-          // ✅ ATUALIZA O NOME
           if (updatedProduct.name !== item.name) {
             console.log(`🔄 Produto ${item.id}: "${item.name}" → "${updatedProduct.name}"`);
             novoItem.name = updatedProduct.name;
             itemModificado = true;
           }
           
-          // ✅ ATUALIZA A IMAGEM
           if (updatedProduct.image && updatedProduct.image !== item.image) {
             console.log(`🔄 Produto ${item.id}: imagem atualizada`);
             novoItem.image = updatedProduct.image;
@@ -425,7 +421,7 @@ const handleQuantityChange = (productId, newQuantity) => {
   };
 
   // ==============================================
-  // ✅ LOAD INICIAL - Carrega e atualiza preços (COM FILTRO)
+  // ✅ LOAD INICIAL - Carrega e atualiza preços
   // ==============================================
   useEffect(() => {
     const initializeCart = () => {
@@ -434,18 +430,16 @@ const handleQuantityChange = (productId, newQuantity) => {
         try {
           const parsedCart = JSON.parse(savedCart);
           
-          // ✅ PRIMEIRO: FILTRA PRODUTOS ZERADOS
+          // ✅ FILTRA PRODUTOS ZERADOS
           const cartSemZerados = filtrarProdutosZerados(parsedCart, temEstoque);  
 		  
-          // ✅ SEGUNDO: ATUALIZA PREÇOS
+          // ✅ ATUALIZA PREÇOS
           const updatedCart = updateCartPrices(cartSemZerados);
           
-          // Se houver diferença, atualiza o localStorage
           if (updatedCart.length !== parsedCart.length) {
             console.log('🔄 Carrinho atualizado: produtos zerados removidos');
             localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedCart));
             
-            // Exibe mensagem para o usuário
             if (updatedCart.length < parsedCart.length) {
               const removidos = parsedCart.length - updatedCart.length;
               console.log(`🔔 ${removidos} produto(s) indisponível(eis) removido(s) do carrinho`);
@@ -460,7 +454,7 @@ const handleQuantityChange = (productId, newQuantity) => {
     };
     
     initializeCart();
-  }, [loadingEstoque]);   // ← ⬅️ SÓ ISSO MUDA
+  }, [loadingEstoque]);
 
   // Verificação de mobile
   useEffect(() => {
@@ -494,20 +488,16 @@ const handleQuantityChange = (productId, newQuantity) => {
     return () => subscription.unsubscribe();
   }, [cart]);
 
-  // Atualiza preços quando abre o carrinho (COM FILTRO)
+  // Atualiza preços quando abre o carrinho
   useEffect(() => {
     const isCartOpen = isMobile ? isOpen : !isCollapsed;
     
     if (isCartOpen && cart.length > 0) {
       console.log('🛒 Carrinho aberto, verificando preços...');
       
-      // ✅ PRIMEIRO: FILTRA PRODUTOS ZERADOS
       const cartSemZerados = filtrarProdutosZerados(cart, temEstoque);
-      
-      // ✅ SEGUNDO: ATUALIZA PREÇOS
       const updatedCart = updateCartPrices(cartSemZerados);
       
-      // Verifica se houve mudança
       const mudou = updatedCart.length !== cart.length || 
                     JSON.stringify(updatedCart) !== JSON.stringify(cart);
       
@@ -533,15 +523,13 @@ const handleQuantityChange = (productId, newQuantity) => {
     }
   }, [isOpen, isCollapsed, isMobile, cart, user, loadingEstoque]);
   
-  // Sincroniza com Supabase (COM FILTRO)
+  // Sincroniza com Supabase
   useEffect(() => {
     const syncWithSupabase = async () => {
       if (!user || cart.length === 0 || isSyncing) return;
       
-      // ✅ FILTRA PRODUTOS ZERADOS ANTES DE SALVAR
       const cartFiltrado = filtrarProdutosZerados(cart, temEstoque);
       
-      // Se o carrinho filtrado é diferente, atualiza o estado
       if (cartFiltrado.length !== cart.length) {
         console.log('🔄 Removendo produtos zerados durante sincronização');
         setCart(cartFiltrado);
@@ -585,25 +573,20 @@ const handleQuantityChange = (productId, newQuantity) => {
   };
 
   // ==============================================
-  // ✅ FUNÇÃO MODIFICADA: verificarLoginERedirecionar
+  // ✅ FUNÇÃO: verificarLoginERedirecionar
   // ==============================================
   const verificarLoginERedirecionar = async () => {
     const { data: { user: currentUser } } = await supabase.auth.getUser();
     
-    // Se NÃO estiver logado
     if (!currentUser) {
-      // 🔥 SALVA A PÁGINA ATUAL (onde o cliente está)
       const currentPath = window.location.pathname;
       const currentUrl = window.location.href;
       
-      // Salva a página atual para redirecionar depois do login
       sessionStorage.setItem('redirectAfterLogin', currentPath);
       sessionStorage.setItem('redirectAfterLoginFull', currentUrl);
       
-      // Mostra mensagem informativa
       setShowLoginMessage(true);
       
-      // 🔥 Redireciona para a página de login com a página atual como destino
       setTimeout(() => {
         router.push(`/produtos?login=required&redirect=${encodeURIComponent(currentPath)}`);
       }, 1500);
@@ -611,12 +594,11 @@ const handleQuantityChange = (productId, newQuantity) => {
       return false;
     }
     
-    // Se estiver logado, retorna true
     return true;
   };
 
   // ==============================================
-  // ✅ FUNÇÃO MODIFICADA: finalizarPedido (OTIMIZADA)
+  // ✅ FUNÇÃO: finalizarPedido (COM RESERVA DE ESTOQUE)
   // ==============================================
   const finalizarPedido = async () => {
     if (!isTotalValid || !paymentMethod) {
@@ -633,10 +615,10 @@ const handleQuantityChange = (productId, newQuantity) => {
     setFinalizando(true);
 
     try {
-      // 1️⃣ GERA O LINK DO WHATSAPP PRIMEIRO (MAIS RÁPIDO)
+      // 1️⃣ GERA O LINK DO WHATSAPP PRIMEIRO
       const whatsappUrl = generateWhatsAppMessage();
       
-      // 2️⃣ ABRE O WHATSAPP IMEDIATAMENTE (NÃO ESPERA O BANCO DE DADOS)
+      // 2️⃣ ABRE O WHATSAPP IMEDIATAMENTE
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
       if (isIOS) {
         window.location.href = whatsappUrl;
@@ -663,11 +645,12 @@ const handleQuantityChange = (productId, newQuantity) => {
         total_amount: totalComDesconto,
         payment_method: paymentMethod,
         cupom_applied: cupomAplicado?.nome || null,
-        campanha_applied: campanhaAtiva ? (dadosDesconto?.nomeCampanha || 'McCain') : null,        discount_amount: cupomAplicado?.desconto || (campanhaAtiva ? 2 : 0),
+        campanha_applied: campanhaAtiva ? (dadosDesconto?.nomeCampanha || 'McCain') : null,
+        discount_amount: cupomAplicado?.desconto || (campanhaAtiva ? 2 : 0),
         status: 'completed'
       };
 
-      // 5️⃣ SALVA O PEDIDO EM SEGUNDO PLANO (SEM TRAVAR A TELA)
+      // 5️⃣ SALVA O PEDIDO EM SEGUNDO PLANO
       fetch('/api/finalizar-pedido', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -675,6 +658,36 @@ const handleQuantityChange = (productId, newQuantity) => {
       }).catch(error => {
         console.error('❌ Erro ao salvar pedido:', error);
       });
+
+      // ================================================
+      // 5️⃣.5 🆕 RESERVA O ESTOQUE NO SUPABASE (TEMPO REAL)
+      // ================================================
+      try {
+        const itensParaReservar = groupedCart
+          .map(product => {
+            const idPMG = getIdPmg(product.id);
+            const pesoKg = getPesoKg(product.id); // 1 = não pesável, 4 = muçarela, etc.
+            return {
+              id_pmg: idPMG,
+              quantidade_kg: product.quantity * pesoKg,
+            };
+          })
+          .filter(item => item.id_pmg); // ignora itens sem mapa
+
+        if (itensParaReservar.length > 0) {
+          const { data: reservaData, error: reservaError } = await supabase.rpc('reservar_estoque', {
+            p_itens: itensParaReservar,
+          });
+
+          if (reservaError) {
+            console.error('❌ Erro ao reservar estoque:', reservaError);
+          } else {
+            console.log('✅ Estoque reservado:', reservaData);
+          }
+        }
+      } catch (reservaErr) {
+        console.error('❌ Erro inesperado ao reservar estoque:', reservaErr);
+      }
 
       // 6️⃣ LIMPA O CARRINHO E O SUPABASE (EM SEGUNDO PLANO)
       setCart([]);
@@ -694,7 +707,6 @@ const handleQuantityChange = (productId, newQuantity) => {
       setCupomAplicado(null);
       setPaymentMethod('');
       
-      // Fecha o carrinho
       if (isMobile) setIsOpen(false);
       else setIsCollapsed(true);
 
@@ -714,7 +726,7 @@ const handleQuantityChange = (productId, newQuantity) => {
   };
 
   // ==============================================
-  // ✅ Função para calcular desconto do cupom (ATUALIZADA)
+  // ✅ Função para calcular desconto do cupom
   // ==============================================
   const calcularDescontoCupom = (cartItems, cupom) => {
     if (!cupom || !cartItems || cartItems.length === 0) {
@@ -747,7 +759,6 @@ const handleQuantityChange = (productId, newQuantity) => {
       return acc;
     }, []);
 
-    // ⭐ FILTRA OS ITENS ELEGÍVEIS (NÃO ESTÃO EM OFERTA E NÃO SÃO OFERTA RELÂMPAGO)
     const itensElegiveis = groupedItems.filter(
       item => !PRODUTOS_EM_OFERTA.includes(item.id) && !isOfertaRelampago(item.id)
     );
@@ -785,7 +796,7 @@ const handleQuantityChange = (productId, newQuantity) => {
   };
 
   // ==============================================
-  // ✅ Função para aplicar cupom (ATUALIZADA)
+  // ✅ Função para aplicar cupom
   // ==============================================
   const aplicarCupom = () => {
     const cupomUpper = cupomInput.toUpperCase().trim();
@@ -802,7 +813,6 @@ const handleQuantityChange = (productId, newQuantity) => {
       return;
     }
 
-    // ⭐ VERIFICA SE TEM ITENS ELEGÍVEIS (NÃO OFERTA E NÃO OFERTA RELÂMPAGO)
     const itensElegiveis = cart.filter(
       item => !PRODUTOS_EM_OFERTA.includes(item.id) && !isOfertaRelampago(item.id)
     );
@@ -938,11 +948,9 @@ const handleQuantityChange = (productId, newQuantity) => {
   let cupomAtivo = false;
   let campanhaAtiva = false;
   
-  // 1️⃣ VERIFICA CAMPANHA
   const campanhaInfo = verificarCampanha(cart);
   const dadosCampanha = calcularDescontoCampanha(cart, groupedCart);
   
-  // 2️⃣ DECIDE QUAL DESCONTO APLICAR (CUPOM OU CAMPANHA)
   if (cupomAplicado) {
     cupomAtivo = true;
     dadosDesconto = calcularDescontoCupom(cart, cupomAplicado);
@@ -955,9 +963,7 @@ const handleQuantityChange = (productId, newQuantity) => {
 
   const isTotalValid = totalComDesconto >= 900;
 
-  // Função para calcular preço com desconto de um item
   const getPrecoComDesconto = (productId, precoOriginal) => {
-    // Verifica se tem desconto (cupom ou campanha)
     if (!dadosDesconto || !dadosDesconto.itensComDesconto[productId]) {
       return precoOriginal;
     }
@@ -965,14 +971,25 @@ const handleQuantityChange = (productId, newQuantity) => {
     return precoOriginal - itemDesconto.descontoAplicado;
   };
 
-  // Função para ajustar quantidade
+  // ==============================================
+  // ✅ FUNÇÃO PARA AJUSTAR QUANTIDADE (COM TRAVA DE ESTOQUE)
+  // ==============================================
   const adjustQuantity = (productId, adjustment) => {
     const newCart = [...cart];
     let productFound = false;
 
     for (let i = 0; i < newCart.length; i++) {
       if (newCart[i].id === productId) {
-        const newQuantity = (newCart[i].quantity || 1) + adjustment;
+        let newQuantity = (newCart[i].quantity || 1) + adjustment;
+
+        // 🔒 TRAVA NO ESTOQUE (só quando for AUMENTAR)
+        if (adjustment > 0) {
+          const qtdDisponivel = getQuantidade(productId);
+          if (qtdDisponivel !== null && newQuantity > qtdDisponivel) {
+            newQuantity = qtdDisponivel;
+          }
+        }
+
         if (newQuantity <= 0) newCart.splice(i, 1);
         else newCart[i] = { ...newCart[i], quantity: newQuantity };
         productFound = true;
@@ -982,7 +999,13 @@ const handleQuantityChange = (productId, newQuantity) => {
 
     if (!productFound && adjustment > 0) {
       const productToAdd = groupedCart.find(p => p.id === productId);
-      if (productToAdd) newCart.push({ ...productToAdd, quantity: 1 });
+      if (productToAdd) {
+        const qtdDisponivel = getQuantidade(productId);
+        if (qtdDisponivel !== null && qtdDisponivel < 1) {
+          return; // não adiciona se não tem estoque
+        }
+        newCart.push({ ...productToAdd, quantity: 1 });
+      }
     }
 
     setCart(newCart);
@@ -1046,8 +1069,8 @@ const handleQuantityChange = (productId, newQuantity) => {
       : '';
 
     const campanhaText = campanhaAtiva
-  ? `\n *Campanha aplicada: ${dadosDesconto?.nomeCampanha || 'McCain'} (2% de desconto)*\n`
-  : '';
+      ? `\n *Campanha aplicada: ${dadosDesconto?.nomeCampanha || 'McCain'} (2% de desconto)*\n`
+      : '';
 
     const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     
@@ -1076,10 +1099,12 @@ const handleQuantityChange = (productId, newQuantity) => {
     return `https://wa.me/5511913572902?text=${encodeURIComponent(mensagemTexto)}`;
   };
 
-  // JSX
+  // ==============================================
+  // ✅ JSX
+  // ==============================================
   return (
     <>
-      {/* ✅ MENSAGEM INFORMATIVA DE LOGIN - ESTILO TOAST (DINÂMICA) */}
+      {/* ✅ MENSAGEM INFORMATIVA DE LOGIN */}
       {showLoginMessage && (
         <div style={{
           position: 'fixed',
@@ -1320,6 +1345,7 @@ const handleQuantityChange = (productId, newQuantity) => {
                 const isElegivel = !PRODUTOS_EM_OFERTA.includes(product.id);
                 const precoComDesconto = getPrecoComDesconto(product.id, product.totalPrice);
                 const temDesconto = precoComDesconto !== product.totalPrice;
+                const qtdDisponivel = getQuantidade(product.id);
                 
                 return (
                   <div 
@@ -1367,7 +1393,7 @@ const handleQuantityChange = (productId, newQuantity) => {
                         }}>
                           {product.name}
                           
-                          {/* ⭐ BADGE OFERTA RELÂMPAGO (VERMELHO) */}
+                          {/* BADGE OFERTA RELÂMPAGO */}
                           {isOfertaRelampago(product.id) && (
                             <span style={{
                               display: 'inline-block',
@@ -1384,7 +1410,7 @@ const handleQuantityChange = (productId, newQuantity) => {
                             </span>
                           )}
                           
-                          {/* ⭐ BADGE OFERTA NORMAL (LARANJA) */}
+                          {/* BADGE OFERTA NORMAL */}
                           {!isOfertaRelampago(product.id) && PRODUTOS_EM_OFERTA.includes(product.id) && (
                             <span style={{
                               display: 'inline-block',
@@ -1400,7 +1426,7 @@ const handleQuantityChange = (productId, newQuantity) => {
                             </span>
                           )}
                           
-                          {/* ⭐ BADGE DE DESCONTO APLICADO */}
+                          {/* BADGE DE DESCONTO APLICADO */}
                           {temDesconto && !isOfertaRelampago(product.id) && !PRODUTOS_EM_OFERTA.includes(product.id) && (cupomAtivo || campanhaAtiva) && (
                             <span style={{
                               display: 'inline-block',
@@ -1455,105 +1481,135 @@ const handleQuantityChange = (productId, newQuantity) => {
                       marginTop: '10px',
                       paddingLeft: isMobile ? '0' : '60px'
                     }}>
-                      <div style={{ 
-                        display: 'flex', 
-                        alignItems: 'center', 
-                        gap: isMobile ? '10px' : '6px',
-                        background: '#f8f9fa',
-                        borderRadius: '20px',
-                        padding: isMobile ? '6px 10px' : '4px 8px'
-                      }}>
-                        <button
-                          onClick={() => {
-                            adjustQuantity(product.id, -1);
-                            setInputQuantities(prev => ({
-                              ...prev,
-                              [product.id]: undefined
-                            }));
-                          }}
-                          className="cart-qty-btn cart-qty-minus"
-                          style={{
-                            width: isMobile ? '28px' : '24px',
-                            height: isMobile ? '28px' : '24px',
-                            fontSize: isMobile ? '16px' : '14px'
-                          }}
-                        > - </button>
-                        
-                        {/* ✅ CAMPO DE QUANTIDADE EDITÁVEL */}
-                        <input
-                          type="text"
-                          inputMode="numeric"
-                          pattern="[0-9]*"
-                          value={inputQuantities[product.id] !== undefined ? inputQuantities[product.id] : product.quantity}
-                          onChange={(e) => {
-                            const value = e.target.value.replace(/\D/g, '');
-                            
-                            setInputQuantities(prev => ({
-                              ...prev,
-                              [product.id]: value
-                            }));
-                            
-                            if (value !== '') {
-                              const newQuantity = Number(value);
-                              if (newQuantity >= 1) {
-                                handleQuantityChange(product.id, newQuantity);
-                              }
-                            }
-                          }}
-                          onBlur={(e) => {
-                            const value = e.target.value.replace(/\D/g, '');
-                            
-                            if (value === '' || parseInt(value) <= 0) {
-                              handleQuantityChange(product.id, 1);
+                      {/* Wrapper vertical: controle + mensagem de alerta */}
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                        <div style={{ 
+                          display: 'flex', 
+                          alignItems: 'center', 
+                          gap: isMobile ? '10px' : '6px',
+                          background: '#f8f9fa',
+                          borderRadius: '20px',
+                          padding: isMobile ? '6px 10px' : '4px 8px'
+                        }}>
+                          <button
+                            onClick={() => {
+                              adjustQuantity(product.id, -1);
                               setInputQuantities(prev => ({
                                 ...prev,
                                 [product.id]: undefined
                               }));
-                            } else {
-                              const newQuantity = parseInt(value);
-                              if (newQuantity > 999) {
-                                handleQuantityChange(product.id, 999);
-                                setInputQuantities(prev => ({
-                                  ...prev,
-                                  [product.id]: '999'
-                                }));
-                              } else {
-                                handleQuantityChange(product.id, newQuantity);
+                            }}
+                            className="cart-qty-btn cart-qty-minus"
+                            style={{
+                              width: isMobile ? '28px' : '24px',
+                              height: isMobile ? '28px' : '24px',
+                              fontSize: isMobile ? '16px' : '14px'
+                            }}
+                          > - </button>
+                          
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            pattern="[0-9]*"
+                            value={inputQuantities[product.id] !== undefined ? inputQuantities[product.id] : product.quantity}
+                            onChange={(e) => {
+                              const value = e.target.value.replace(/\D/g, '');
+                              
+                              setInputQuantities(prev => ({
+                                ...prev,
+                                [product.id]: value
+                              }));
+                              
+                              if (value !== '') {
+                                const newQuantity = Number(value);
+                                if (newQuantity >= 1) {
+                                  handleQuantityChange(product.id, newQuantity);
+                                }
+                              }
+                            }}
+                            onBlur={(e) => {
+                              const value = e.target.value.replace(/\D/g, '');
+                              
+                              if (value === '' || parseInt(value) <= 0) {
+                                handleQuantityChange(product.id, 1);
                                 setInputQuantities(prev => ({
                                   ...prev,
                                   [product.id]: undefined
                                 }));
+                              } else {
+                                const newQuantity = parseInt(value);
+                                if (newQuantity > 999) {
+                                  handleQuantityChange(product.id, 999);
+                                  setInputQuantities(prev => ({
+                                    ...prev,
+                                    [product.id]: '999'
+                                  }));
+                                } else {
+                                  handleQuantityChange(product.id, newQuantity);
+                                  setInputQuantities(prev => ({
+                                    ...prev,
+                                    [product.id]: undefined
+                                  }));
+                                }
                               }
-                            }
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') {
-                              e.target.blur();
-                            }
-                          }}
-                          className="cart-qty-input"
-                          style={{
-                            width: isMobile ? '40px' : '35px',
-                            padding: isMobile ? '6px 2px' : '4px 2px',
-                            fontSize: isMobile ? '14px' : '12px'
-                          }}
-                        />
-                        
-                        <button
-                          onClick={() => {
-                            adjustQuantity(product.id, 1);
-                            setInputQuantities(prev => ({
-                              ...prev,
-                              [product.id]: undefined
-                            }));
-                          }}
-                          className="cart-qty-btn cart-qty-plus"
-                          style={{
-                            width: isMobile ? '28px' : '24px',
-                            height: isMobile ? '28px' : '24px',
-                            fontSize: isMobile ? '16px' : '14px'
-                          }}
-                        > + </button>
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.target.blur();
+                              }
+                            }}
+                            className="cart-qty-input"
+                            style={{
+                              width: isMobile ? '40px' : '35px',
+                              padding: isMobile ? '6px 2px' : '4px 2px',
+                              fontSize: isMobile ? '14px' : '12px'
+                            }}
+                          />
+                          
+                          <button
+                            onClick={() => {
+                              adjustQuantity(product.id, 1);
+                              setInputQuantities(prev => ({
+                                ...prev,
+                                [product.id]: undefined
+                              }));
+                            }}
+                            className="cart-qty-btn cart-qty-plus"
+                            style={{
+                              width: isMobile ? '28px' : '24px',
+                              height: isMobile ? '28px' : '24px',
+                              fontSize: isMobile ? '16px' : '14px'
+                            }}
+                          > + </button>
+                        </div>
+
+                        {/* 🔔 MENSAGEM DE ALERTA DE ESTOQUE */}
+                        {(() => {
+                          const noLimite = qtdDisponivel !== null && product.quantity >= qtdDisponivel;
+                          const estoqueBaixo = qtdDisponivel !== null && qtdDisponivel < 10;
+
+                          if (!noLimite && !estoqueBaixo) return null;
+
+                          return (
+                            <div style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              fontSize: '11px',
+                              color: '#E74C3C',
+                              fontWeight: '600',
+                              paddingLeft: '8px',
+                              lineHeight: '1.2'
+                            }}>
+                              <span style={{ fontSize: '12px' }}>⚠️</span>
+                              <span>
+                                {noLimite
+                                  ? `Máximo em estoque: ${qtdDisponivel} un`
+                                  : `Apenas ${qtdDisponivel} un em estoque`}
+                              </span>
+                            </div>
+                          );
+                        })()}
                       </div>
                       
                       <div style={{ 
@@ -1635,7 +1691,7 @@ const handleQuantityChange = (productId, newQuantity) => {
               })}
             </div>
 
-            {/* ✅ PRIMEIRO AVISO DE PAGAMENTO (antes do resumo) */}
+            {/* AVISO DE PAGAMENTO */}
             <div style={{ 
               backgroundColor: '#FFF3E0', 
               color: '#E65100', 
@@ -1650,7 +1706,7 @@ const handleQuantityChange = (productId, newQuantity) => {
               ⚠️ Não aceitamos pagamento antecipado, pague no ato da entrega
             </div>
 
-            {/* ⭐ AVISO DA CAMPANHA ATIVA */}
+            {/* AVISO DA CAMPANHA ATIVA */}
             {CAMPANHA_MCCAIN_CART.ativa && campanhaAtiva && (
               <div style={{
                 backgroundColor: '#E8F5E8',
@@ -1687,7 +1743,6 @@ const handleQuantityChange = (productId, newQuantity) => {
                 <span style={{ fontWeight: 600, fontSize: isMobile ? '14px' : '13px' }}>R$ {totalSemDesconto.toFixed(2)}</span>
               </div>
               
-              {/* Linha de desconto do cupom ou campanha */}
               {dadosDesconto && dadosDesconto.totalDesconto > 0 && (
                 <div style={{ 
                   display: 'flex', 
@@ -1739,7 +1794,7 @@ const handleQuantityChange = (productId, newQuantity) => {
               </div>
             </div>
 
-            {/* ✅ SEÇÃO DE CUPOM */}
+            {/* SEÇÃO DE CUPOM */}
             {(!CAMPANHA_MCCAIN_CART.ativa || !campanhaAtiva) && (
               <div style={{
                 backgroundColor: '#F8F9FA',
@@ -1748,7 +1803,6 @@ const handleQuantityChange = (productId, newQuantity) => {
                 border: '2px solid #E9ECEF',
                 overflow: 'hidden'
               }}>
-                {/* Cabeçalho clicável */}
                 <div 
                   onClick={() => setCupomExpanded(!cupomExpanded)}
                   style={{
@@ -1797,7 +1851,6 @@ const handleQuantityChange = (productId, newQuantity) => {
                   </span>
                 </div>
 
-                {/* Conteúdo expansível */}
                 <div style={{
                   maxHeight: cupomExpanded ? '300px' : '0',
                   padding: cupomExpanded ? '15px' : '0 15px',
@@ -1886,7 +1939,6 @@ const handleQuantityChange = (productId, newQuantity) => {
                     </div>
                   )}
 
-                  {/* Mensagem do cupom */}
                   {mensagemCupom.texto && (
                     <div style={{
                       marginBottom: '15px',
@@ -1908,7 +1960,6 @@ const handleQuantityChange = (productId, newQuantity) => {
                     </div>
                   )}
 
-                  {/* Info dos cupons disponíveis */}
                   <div style={{
                     fontSize: isMobile ? '11px' : '10px',
                     color: '#666',
@@ -1929,7 +1980,7 @@ const handleQuantityChange = (productId, newQuantity) => {
               </div>
             )}
 
-            {/* ✅ AVISO QUANDO CAMPANHA ESTÁ ATIVA E QUALIFICADA (CUPONS BLOQUEADOS) */}
+            {/* AVISO QUANDO CAMPANHA ESTÁ ATIVA E QUALIFICADA */}
             {CAMPANHA_MCCAIN_CART.ativa && campanhaAtiva && (
               <div style={{
                 padding: '10px',
@@ -1945,7 +1996,7 @@ const handleQuantityChange = (productId, newQuantity) => {
               </div>
             )}
 
-            {/* ✅ SEGUNDO AVISO DE PAGAMENTO (antes da forma de pagamento) */}
+            {/* SEGUNDO AVISO DE PAGAMENTO */}
             <div style={{ 
               backgroundColor: '#FFF3E0', 
               color: '#E65100', 
@@ -2005,7 +2056,7 @@ const handleQuantityChange = (productId, newQuantity) => {
               </div>
             </div>
 
-            {/* ✅ BOTÃO FINALIZAR */}
+            {/* BOTÃO FINALIZAR */}
             <button
               onClick={finalizarPedido}
               disabled={!isTotalValid || !paymentMethod || finalizando}
