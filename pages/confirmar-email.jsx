@@ -52,8 +52,9 @@ const ConfirmarEmail = () => {
               💡 Dica: antes de finalizar, você pode verificar o <strong>CEP</strong> no site para saber o dia de entrega na sua região.
             </p>
 
-            <a href="/" style={{ display: 'inline-block', backgroundColor: '#095400', color: '#ffffff', padding: '14px 24px', borderRadius: '5px', textDecoration: 'none', fontWeight: 'bold', fontSize: '16px' }}>
-              Ir para o site
+            {/* Botão ajustado: agora leva para /produtos (tela de login) */}
+            <a href="/produtos" style={{ display: 'inline-block', backgroundColor: '#095400', color: '#ffffff', padding: '14px 24px', borderRadius: '5px', textDecoration: 'none', fontWeight: 'bold', fontSize: '16px' }}>
+              Ir para os Produtos
             </a>
           </>
         ) : (
