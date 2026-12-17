@@ -3838,8 +3838,8 @@ const isRunningInApp = () => {
   const [digitouConfirmacao, setDigitouConfirmacao] = useState('');
   const [excluindoConta, setExcluindoConta] = useState(false);
   const [erroExclusao, setErroExclusao] = useState('');
-  const { temEstoque, loading: loadingEstoque } = useEstoque();
-
+  const { temEstoque, getQuantidade, loading: loadingEstoque } = useEstoque();
+	
   useTrackUser(); // ← ADICIONE ESTA LINHA
 
 // ========== ESTADOS PARA EDIÇÃO DE TELEFONE E CPF ========== //
@@ -4990,50 +4990,55 @@ const handleRegister = async (e) => {
     localStorage.removeItem('cart_data');
   };
 
-  // ========== FUNÇÃO addToCart CORRIGIDA ========== //
-  const addToCart = (product) => {
-    setCart(prevCart => {
-      // Verifica se o produto já está no carrinho
-      const existingProductIndex = prevCart.findIndex(item => item.id === product.id);
-      
-      let newCart;
-      
-      if (existingProductIndex !== -1) {
-        // Incrementa a quantidade se já existir
-        newCart = [...prevCart];
-        newCart[existingProductIndex] = {
-          ...newCart[existingProductIndex],
-          quantity: (newCart[existingProductIndex].quantity || 1) + 1
-        };
-      } else {
-        // Adiciona novo produto com quantidade 1
-        newCart = [...prevCart, { ...product, quantity: 1 }];
-      }
-      
-      // Atualiza o total
-      setTotal(newCart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0));
-      
-      // SALVA NO LOCALSTORAGE IMEDIATAMENTE
-      localStorage.setItem('cart_data', JSON.stringify(newCart));
-      
-      return newCart;
-    });
-  };
+// ========== FUNÇÃO addToCart CORRIGIDA (COM TRAVA DE ESTOQUE) ========== //
+const addToCart = (product) => {
+  // 🔒 Verifica quanto tem em estoque ANTES de adicionar
+  const qtdDisponivel = getQuantidade(product.id);
 
-  // ========== FUNÇÃO removeFromCart CORRIGIDA ========== //
-  const removeFromCart = (productId) => {
-    setCart(prevCart => {
-      const newCart = prevCart.filter(item => item.id !== productId);
-      
-      // Atualiza o total
-      setTotal(newCart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0));
-      
-      // SALVA NO LOCALSTORAGE IMEDIATAMENTE
-      localStorage.setItem('cart_data', JSON.stringify(newCart));
-      
-      return newCart;
-    });
-  };
+  setCart(prevCart => {
+    const existingProductIndex = prevCart.findIndex(item => item.id === product.id);
+    const quantidadeAtual = existingProductIndex !== -1
+      ? (prevCart[existingProductIndex].quantity || 1)
+      : 0;
+
+    // 🔒 TRAVA SILENCIOSA: se já atingiu o estoque, não adiciona
+    if (qtdDisponivel !== null && quantidadeAtual >= qtdDisponivel) {
+      // Não mostra o número (regra que você pediu)
+      // Só um alert genérico
+      if (typeof window !== 'undefined') {
+        alert('⚠️ Quantidade máxima em estoque atingida para este produto.');
+      }
+      return prevCart;
+    }
+
+    let newCart;
+    
+    if (existingProductIndex !== -1) {
+      newCart = [...prevCart];
+      newCart[existingProductIndex] = {
+        ...newCart[existingProductIndex],
+        quantity: quantidadeAtual + 1
+      };
+    } else {
+      newCart = [...prevCart, { ...product, quantity: 1 }];
+    }
+    
+    setTotal(newCart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0));
+    localStorage.setItem('cart_data', JSON.stringify(newCart));
+    
+    return newCart;
+  });
+};
+
+// ========== FUNÇÃO removeFromCart (NÃO MUDA) ========== //
+const removeFromCart = (productId) => {
+  setCart(prevCart => {
+    const newCart = prevCart.filter(item => item.id !== productId);
+    setTotal(newCart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0));
+    localStorage.setItem('cart_data', JSON.stringify(newCart));
+    return newCart;
+  });
+}; 
 
   const toggleDescription = (productId) => {
     setExpandedDescriptions(prev => ({
