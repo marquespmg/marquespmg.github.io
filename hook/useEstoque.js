@@ -1,5 +1,6 @@
 // hook/useEstoque.js
 import { useState, useEffect } from 'react';
+import { supabase } from '../lib/supabaseClient';
 
 function parseEstoque(valor) {
   if (!valor) return 0;
@@ -7,62 +8,119 @@ function parseEstoque(valor) {
 }
 
 export function useEstoque() {
-  const [estoqueMap, setEstoqueMap] = useState({});   // idPMG -> { estoque, success, error? }
-  const [mapaMap, setMapaMap] = useState({});         // idSite -> idPMG
+  const [estoqueMap, setEstoqueMap] = useState({});
+  const [mapaMap, setMapaMap] = useState({});
+  const [pesosMap, setPesosMap] = useState({});
+  const [reservasMap, setReservasMap] = useState({});
   const [loading, setLoading] = useState(true);
 
+  const carregarTudo = async () => {
+    try {
+      const [estoqueRes, mapaRes, pesosRes, reservasRes] = await Promise.all([
+        fetch('/estoque.json').then(r => r.ok ? r.json() : {}),
+        fetch('/mapa.json').then(r => r.ok ? r.json() : []),
+        fetch('/pesos.json').then(r => r.ok ? r.json() : {}),
+        supabase.from('estoque_reservado').select('id_pmg, quantidade_kg'),
+      ]);
+
+      setEstoqueMap(estoqueRes || {});
+
+      const m = {};
+      (mapaRes || []).forEach(item => { m[item.idSite] = item.idPMG; });
+      setMapaMap(m);
+
+      setPesosMap(pesosRes || {});
+
+      const r = {};
+      (reservasRes.data || []).forEach(item => {
+        r[item.id_pmg] = Number(item.quantidade_kg) || 0;
+      });
+      setReservasMap(r);
+    } catch (err) {
+      console.error('Erro ao carregar estoque/mapa/pesos/reservas:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    Promise.all([
-      fetch('/estoque.json').then(r => r.ok ? r.json() : {}),
-      fetch('/mapa.json').then(r => r.ok ? r.json() : []),
-    ])
-      .then(([estoqueData, mapaData]) => {
-        setEstoqueMap(estoqueData || {});
-        const m = {};
-        (mapaData || []).forEach(item => { m[item.idSite] = item.idPMG; });
-        setMapaMap(m);
-      })
-      .catch(err => console.error('Erro ao carregar estoque/mapa:', err))
-      .finally(() => setLoading(false));
+    carregarTudo();
+
+    const channel = supabase
+      .channel('estoque_reservado_changes')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'estoque_reservado' },
+        (payload) => {
+          const novo = payload.new;
+          const antigo = payload.old;
+          const idPMG = novo?.id_pmg ?? antigo?.id_pmg;
+
+          if (idPMG) {
+            setReservasMap(prev => ({
+              ...prev,
+              [idPMG]: novo ? Number(novo.quantidade_kg) || 0 : 0,
+            }));
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
-  // Retorna true se TEM estoque (>= 4)
-  // Regras de segurança:
-  // - não achou no mapa       → não bloqueia (mantém comportamento atual)
-  // - produto sem dado        → não bloqueia
-  // - success: false (erro)   → não bloqueia (não confia em leitura falha)
-  // - success: true           → usa o valor (ok ou empty)
-  const temEstoque = (idSite) => {
+  // ========== QUANTIDADE LÍQUIDA (estoque - reservado) ==========
+  const getQuantidade = (idSite) => {
     const idPMG = mapaMap[idSite];
-    if (!idPMG) return true;
+    if (!idPMG) return null;
 
     const item = estoqueMap[idPMG];
-
-    // sem entrada no estoque.json → não bloqueia
-    if (!item) return true;
-
-    // scraper marcou como erro de leitura → não bloqueia
-    if (item.success === false) return true;
+    if (!item) return null;
+    if (item.success === false) return null;
 
     const texto = item.estoque;
+    if (texto === undefined || texto === null) return null;
 
-    // sucesso mas sem valor (não deve acontecer com o novo scraper, mas por segurança) → não bloqueia
-    if (texto === undefined || texto === null) return true;
+    const brutoKg = parseEstoque(texto);
+    const reservadoKg = reservasMap[idPMG] || 0;
+    const liquidoKg = Math.max(0, brutoKg - reservadoKg);
 
-    // valor válido → aplica a regra (>= 4 = tem estoque)
-    return parseEstoque(texto) >= 4;
+    const pesoInfo = pesosMap[idSite];
+    if (pesoInfo && pesoInfo.pesoKg && pesoInfo.pesoKg > 0) {
+      return Math.floor(liquidoKg / pesoInfo.pesoKg);
+    }
+
+    return Math.floor(liquidoKg);
   };
 
-  // Opcional: expõe um helper pra você inspecionar o status bruto (útil pra debug)
-  const getEstoqueInfo = (idSite) => {
-    const idPMG = mapaMap[idSite];
-    if (!idPMG) return { idPMG: null, item: null, status: 'sem_mapa' };
-    const item = estoqueMap[idPMG] || null;
-    if (!item) return { idPMG, item: null, status: 'sem_dado' };
-    if (item.success === false) return { idPMG, item, status: 'erro_leitura' };
-    if (item.estoque === '0,000') return { idPMG, item, status: 'zerado' };
-    return { idPMG, item, status: 'ok' };
+  const temEstoque = (idSite) => {
+    const qtd = getQuantidade(idSite);
+    if (qtd === null) return true;
+    return qtd >= 4;
   };
 
-  return { temEstoque, getEstoqueInfo, loading };
+  const estaDisponivel = (idSite) => {
+    const qtd = getQuantidade(idSite);
+    if (qtd === null) return true;
+    return qtd >= 1;
+  };
+
+  // ========== 🆕 PESO POR PEÇA (KG) ==========
+  // Retorna 1 se o produto não for pesável (unidade = kg)
+  // Retorna pesoKg (ex: 4) se for pesável (muçarela 4kg, etc.)
+  const getPesoKg = (idSite) => {
+    const pesoInfo = pesosMap[idSite];
+    return pesoInfo?.pesoKg || 1;
+  };
+
+  return {
+    temEstoque,
+    estaDisponivel,
+    getQuantidade,
+    getPesoKg,       // 🆕 AQUI!
+    loading,
+    recarregar: carregarTudo,
+  };
 }
