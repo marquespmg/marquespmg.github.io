@@ -2274,82 +2274,123 @@ const filteredProducts = uniqueProducts
                 </p>
               )}
 
-              <form onSubmit={authType === 'login' ? handleLogin : handleRegister}>
-                {authType === 'register' && (
-                  <input
-                    type="text"
-                    placeholder="Nome Completo"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    style={{ ...styles.searchInput, marginBottom: '15px' }}
-                    required
-                  />
-                )}
+<form onSubmit={authType === 'login' ? handleLogin : handleRegister}>
+  {authType === 'register' && (
+    <input
+      type="text"
+      placeholder="Nome Completo"
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+      style={{ ...styles.searchInput, marginBottom: '15px' }}
+      required
+    />
+  )}
 
-                <input
-                  type="email"
-                  placeholder="E-mail"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  style={{ ...styles.searchInput, marginBottom: '15px' }}
-                  required
-                />
+  <input
+    type="email"
+    placeholder="E-mail"
+    value={email}
+    onChange={(e) => setEmail(e.target.value)}
+    style={{ ...styles.searchInput, marginBottom: '15px' }}
+    required
+  />
 
-                {authType === 'register' && (
-                  <>
-                    <input
-                      type="tel"
-                      placeholder="Telefone"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      style={{ ...styles.searchInput, marginBottom: '15px' }}
-                      required
-                    />
-                    <input
-                      type="text"
-                      placeholder="CPF/CNPJ"
-                      value={cpfCnpj}
-                      onChange={(e) => setCpfCnpj(e.target.value)}
-                      style={{ ...styles.searchInput, marginBottom: '15px' }}
-                      required
-                    />
-                  </>
-                )}
+  {authType === 'register' && (
+    <>
+      <input
+        type="tel"
+        placeholder="Telefone"
+        value={phone}
+        onChange={(e) => setPhone(e.target.value)}
+        style={{ ...styles.searchInput, marginBottom: '15px' }}
+        required
+      />
+      <input
+        type="text"
+        placeholder="CPF/CNPJ"
+        value={cpfCnpj}
+        onChange={(e) => setCpfCnpj(e.target.value)}
+        style={{ ...styles.searchInput, marginBottom: '15px' }}
+        required
+      />
+    </>
+  )}
 
-                <input
-                  type="password"
-                  placeholder="Senha"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  style={{ ...styles.searchInput, marginBottom: '20px' }}
-                  required
-                />
+  <input
+    type="password"
+    placeholder="Senha"
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    style={{ ...styles.searchInput, marginBottom: '10px' }}
+    required
+  />
 
-                <button
-                  type="submit"
-                  style={styles.addButton}
-                >
-                  {authType === 'login' ? 'Entrar' : 'Cadastrar'}
-                </button>
+  {/* 🔑 LINK ESQUECI MINHA SENHA - SÓ NO LOGIN (IGUAL AO PRODUTOS.JS) */}
+  {authType === 'login' && (
+    <div style={{ textAlign: 'right', marginBottom: '15px' }}>
+      <button
+        type="button"
+        onClick={async () => {
+          if (!email) {
+            setAuthError('Digite seu e-mail para receber o link de recuperação.');
+            return;
+          }
+          setLoading(true);
+          setAuthError('');
+          try {
+            const { error } = await supabase.auth.resetPasswordForEmail(email, {
+              redirectTo: 'https://www.marquesvendaspmg.shop/redefinir-senha',
+            });
+            if (error) throw error;
+            alert('📧 Enviamos um link de recuperação para o seu e-mail. Verifique a caixa de entrada e o spam.');
+          } catch (err) {
+            setAuthError('Erro ao enviar e-mail: ' + err.message);
+          } finally {
+            setLoading(false);
+          }
+        }}
+        style={{
+          background: 'none',
+          border: 'none',
+          color: '#e53935',
+          fontSize: '13px',
+          fontWeight: '600',
+          cursor: 'pointer',
+          textDecoration: 'underline',
+          padding: 0,
+        }}
+      >
+        Esqueci minha senha
+      </button>
+    </div>
+  )}
 
-                <p style={{ 
-                  textAlign: 'center', 
-                  marginTop: '15px',
-                  fontSize: windowWidth > 768 ? '16px' : '14px'
-                }}>
-                  {authType === 'login' ? 'Não tem conta?' : 'Já tem conta?'}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAuthType(authType === 'login' ? 'register' : 'login');
-                      setAuthError('');
-                    }}
-                    style={styles.authToggle}
-                  >
-                    {authType === 'login' ? 'Cadastre-se' : 'Faça login'}
-                  </button>
-                </p>
-              </form>
+  <button
+    type="submit"
+    style={styles.addButton}
+    disabled={loading}
+  >
+    {loading ? 'Aguarde...' : (authType === 'login' ? 'Entrar' : 'Cadastrar')}
+  </button>
+
+  <p style={{
+    textAlign: 'center',
+    marginTop: '15px',
+    fontSize: windowWidth > 768 ? '16px' : '14px'
+  }}>
+    {authType === 'login' ? 'Não tem conta?' : 'Já tem conta?'}
+    <button
+      type="button"
+      onClick={() => {
+        setAuthType(authType === 'login' ? 'register' : 'login');
+        setAuthError('');
+      }}
+      style={styles.authToggle}
+    >
+      {authType === 'login' ? 'Cadastre-se' : 'Faça login'}
+    </button>
+  </p>
+</form>
 
               {showGoogleLogin && (
                 <div style={{ 
