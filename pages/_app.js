@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Script from 'next/script';
 import dynamic from 'next/dynamic';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import Markito from '../pages/Markito';
 import '../styles/globals.css';
 
@@ -186,53 +187,57 @@ function MyApp({ Component, pageProps }) {
   }, []);
   // ========== FIM ==========
 
-// ========== REFRESH AGENDADO POR HORÁRIO (WEB + PWA) ==========
-useEffect(() => {
-  const isPWA = window.matchMedia('(display-mode: standalone)').matches || 
-                window.navigator.standalone === true;
+  // ========== REFRESH AGENDADO POR HORÁRIO (WEB + PWA) ==========
+  useEffect(() => {
+    const isPWA = window.matchMedia('(display-mode: standalone)').matches || 
+                  window.navigator.standalone === true;
 
-  console.log(isPWA ? '📱 App PWA detectado' : '🌐 Navegador detectado');
+    console.log(isPWA ? '📱 App PWA detectado' : '🌐 Navegador detectado');
 
-  // Regras de intervalo:
-  //   00h–16h → 30 min
-  //   16h–22h → 3 min   (horário de pico, você mexendo no código)
-  //   22h–00h → 30 min
-  const getIntervalMs = () => {
-    const hour = new Date().getHours();
-    if (hour >= 16 && hour < 22) {
-      return 3 * 60 * 1000;      // 3 minutos
-    }
-    return 30 * 60 * 1000;        // 30 minutos
-  };
+    // Regras de intervalo:
+    //   00h–16h → 30 min
+    //   16h–22h → 3 min   (horário de pico, você mexendo no código)
+    //   22h–00h → 30 min
+    const getIntervalMs = () => {
+      const hour = new Date().getHours();
+      if (hour >= 16 && hour < 22) {
+        return 3 * 60 * 1000;      // 3 minutos
+      }
+      return 30 * 60 * 1000;        // 30 minutos
+    };
 
-  let refreshTimer = null;
+    let refreshTimer = null;
 
-  const scheduleRefresh = () => {
-    if (refreshTimer) clearTimeout(refreshTimer);
-    const ms = getIntervalMs();
-    console.log(`⏱️ Próximo refresh em ${ms / 60000} min (hora atual: ${new Date().getHours()}h)`);
-    refreshTimer = setTimeout(() => {
-      window.location.reload();
-    }, ms);
-  };
+    const scheduleRefresh = () => {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      const ms = getIntervalMs();
+      const horaAtual = new Date().toLocaleTimeString('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      console.log(`⏱️ Próximo refresh em ${ms / 60000} min (hora atual: ${horaAtual})`);
+      refreshTimer = setTimeout(() => {
+        window.location.reload();
+      }, ms);
+    };
 
-  scheduleRefresh();
+    scheduleRefresh();
 
-  // Reagenda o timer se a aba voltar a ficar visível
-  // (não recarrega na hora, só recalcula o intervalo com base na hora atual)
-  const handleVisibilityForTimer = () => {
-    if (!document.hidden) {
-      scheduleRefresh();
-    }
-  };
-  document.addEventListener('visibilitychange', handleVisibilityForTimer);
+    // Reagenda o timer se a aba voltar a ficar visível
+    // (não recarrega na hora, só recalcula o intervalo com base na hora atual)
+    const handleVisibilityForTimer = () => {
+      if (!document.hidden) {
+        scheduleRefresh();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityForTimer);
 
-  return () => {
-    document.removeEventListener('visibilitychange', handleVisibilityForTimer);
-    if (refreshTimer) clearTimeout(refreshTimer);
-  };
-}, []);
-// ========== FIM ==========
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityForTimer);
+      if (refreshTimer) clearTimeout(refreshTimer);
+    };
+  }, []);
+  // ========== FIM ==========
 
   // Google Analytics
   useEffect(() => {
@@ -292,6 +297,9 @@ useEffect(() => {
       />
       
       <Markito />
+
+      {/* ✅ Vercel Speed Insights (coleta dados reais de INP, LCP, CLS, etc.) */}
+      <SpeedInsights />
     </>
   );
 }
