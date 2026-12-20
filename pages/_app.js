@@ -186,33 +186,53 @@ function MyApp({ Component, pageProps }) {
   }, []);
   // ========== FIM ==========
 
-  // ========== REFRESH PWA ==========
-  useEffect(() => {
-    const isPWA = window.matchMedia('(display-mode: standalone)').matches || 
-                  window.navigator.standalone === true;
-    
-    if (isPWA) {
-      console.log('📱 App PWA detectado');
-      
-      window.addEventListener('pageshow', (event) => {
-        if (event.persisted) {
-          window.location.reload();
-        }
-      });
-      
-      const handleVisibilityChange = () => {
-        if (!document.hidden) {
-          setTimeout(() => window.location.reload(), 100);
-        }
-      };
-      document.addEventListener('visibilitychange', handleVisibilityChange);
-      
-      return () => {
-        document.removeEventListener('visibilitychange', handleVisibilityChange);
-      };
+// ========== REFRESH AGENDADO POR HORÁRIO (WEB + PWA) ==========
+useEffect(() => {
+  const isPWA = window.matchMedia('(display-mode: standalone)').matches || 
+                window.navigator.standalone === true;
+
+  console.log(isPWA ? '📱 App PWA detectado' : '🌐 Navegador detectado');
+
+  // Regras de intervalo:
+  //   00h–16h → 30 min
+  //   16h–22h → 3 min   (horário de pico, você mexendo no código)
+  //   22h–00h → 30 min
+  const getIntervalMs = () => {
+    const hour = new Date().getHours();
+    if (hour >= 16 && hour < 22) {
+      return 3 * 60 * 1000;      // 3 minutos
     }
-  }, []);
-  // ========== FIM ==========
+    return 30 * 60 * 1000;        // 30 minutos
+  };
+
+  let refreshTimer = null;
+
+  const scheduleRefresh = () => {
+    if (refreshTimer) clearTimeout(refreshTimer);
+    const ms = getIntervalMs();
+    console.log(`⏱️ Próximo refresh em ${ms / 60000} min (hora atual: ${new Date().getHours()}h)`);
+    refreshTimer = setTimeout(() => {
+      window.location.reload();
+    }, ms);
+  };
+
+  scheduleRefresh();
+
+  // Reagenda o timer se a aba voltar a ficar visível
+  // (não recarrega na hora, só recalcula o intervalo com base na hora atual)
+  const handleVisibilityForTimer = () => {
+    if (!document.hidden) {
+      scheduleRefresh();
+    }
+  };
+  document.addEventListener('visibilitychange', handleVisibilityForTimer);
+
+  return () => {
+    document.removeEventListener('visibilitychange', handleVisibilityForTimer);
+    if (refreshTimer) clearTimeout(refreshTimer);
+  };
+}, []);
+// ========== FIM ==========
 
   // Google Analytics
   useEffect(() => {
