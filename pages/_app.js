@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Script from 'next/script';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/router';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Markito from '../pages/Markito';
 import '../styles/globals.css';
@@ -58,6 +59,7 @@ if (typeof window !== 'undefined') {
 // ========== FIM ==========
 
 function MyApp({ Component, pageProps }) {
+  const router = useRouter();
   const [cart, setCart] = useState([]);
   const [total, setTotal] = useState(0);
 
@@ -187,53 +189,69 @@ function MyApp({ Component, pageProps }) {
   }, []);
   // ========== FIM ==========
 
-// ========== REFRESH AGENDADO POR HORÁRIO (WEB + PWA) ==========
-useEffect(() => {
-  const isPWA = window.matchMedia('(display-mode: standalone)').matches || 
-                window.navigator.standalone === true;
+  // ========== REFRESH AGENDADO POR HORÁRIO (WEB + PWA) ==========
+  useEffect(() => {
+    const isPWA = window.matchMedia('(display-mode: standalone)').matches || 
+                  window.navigator.standalone === true;
 
-  console.log(isPWA ? '📱 App PWA detectado' : '🌐 Navegador detectado');
+    console.log(isPWA ? '📱 App PWA detectado' : '🌐 Navegador detectado');
 
-  // Regras de intervalo:
-  //   00h–16h → 30 min
-  //   16h–22h → 3 min   (horário de pico, você mexendo no código)
-  //   22h–00h → 30 min
-  const getIntervalMs = () => {
-    const hour = new Date().getHours();
-    if (hour >= 16 && hour < 22) {
-      return 3 * 60 * 1000;      // 3 minutos
+    // Rotas que NÃO devem ter refresh agendado
+    // (adicione aqui qualquer página que você não quer que recarregue)
+    const rotasSemRefresh = [
+      '/gerador-ofertas',
+      // '/outra-pagina',  // exemplo: descomente e adicione se precisar
+    ];
+
+    // Pega a rota atual
+    const rotaAtual = router.pathname;
+
+    // Se a rota atual estiver na lista de exclusão, NÃO agenda o refresh
+    if (rotasSemRefresh.includes(rotaAtual)) {
+      console.log(`⏸️ Refresh agendado DESATIVADO para a rota: ${rotaAtual}`);
+      return;
     }
-    return 30 * 60 * 1000;        // 30 minutos
-  };
 
-  // Formata hora como HH:MM
-  const formatHora = (date) => {
-    return date.toLocaleTimeString('pt-BR', {
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
+    // Regras de intervalo:
+    //   00h–16h → 30 min
+    //   16h–22h → 3 min   (horário de pico, você mexendo no código)
+    //   22h–00h → 30 min
+    const getIntervalMs = () => {
+      const hour = new Date().getHours();
+      if (hour >= 16 && hour < 22) {
+        return 3 * 60 * 1000;      // 3 minutos
+      }
+      return 30 * 60 * 1000;        // 30 minutos
+    };
 
-  // Agenda o refresh com base na hora atual
-  // (o timer conta a partir de agora e dispara mesmo se o usuário trocar de aba)
-  const agora = new Date();
-  const ms = getIntervalMs();
-  const proximoRefresh = new Date(agora.getTime() + ms);
+    // Formata hora como HH:MM
+    const formatHora = (date) => {
+      return date.toLocaleTimeString('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    };
 
-  console.log(
-    `⏱️ Refresh agendado | acesso: ${formatHora(agora)} | intervalo: ${ms / 60000} min | próximo refresh: ${formatHora(proximoRefresh)}`
-  );
+    // Agenda o refresh com base na hora atual
+    // (o timer conta a partir de agora e dispara mesmo se o usuário trocar de aba)
+    const agora = new Date();
+    const ms = getIntervalMs();
+    const proximoRefresh = new Date(agora.getTime() + ms);
 
-  const refreshTimer = setTimeout(() => {
-    console.log('🔄 Refresh disparado! Recarregando...');
-    window.location.reload();
-  }, ms);
+    console.log(
+      `⏱️ Refresh agendado | rota: ${rotaAtual} | acesso: ${formatHora(agora)} | intervalo: ${ms / 60000} min | próximo refresh: ${formatHora(proximoRefresh)}`
+    );
 
-  return () => {
-    clearTimeout(refreshTimer);
-  };
-}, []);
-// ========== FIM ==========
+    const refreshTimer = setTimeout(() => {
+      console.log('🔄 Refresh disparado! Recarregando...');
+      window.location.reload();
+    }, ms);
+
+    return () => {
+      clearTimeout(refreshTimer);
+    };
+  }, [router.pathname]);
+  // ========== FIM ==========
 
   // Google Analytics
   useEffect(() => {
