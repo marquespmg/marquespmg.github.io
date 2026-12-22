@@ -105,7 +105,7 @@ const products = [
   { id: 91, name: 'CACHAÇA VELHO BARREIRO 910 ML (CX 12 UN)', category: 'Bebidas', price: 185.78, image: 'https://www.marquesvendaspmg.shop/images/cachaca-velho-barreiro-910-ml-cx-12-un-pmg-atacadista.jpg', gtin: '7896050200124' },
   { id: 92, name: 'CACHAÇA YPIÓCA OURO COM PALHA 965 ML', category: 'Bebidas', price: 47.79, image: 'https://www.marquesvendaspmg.shop/images/cachaca-ypioca-ouro-com-palha-965-ml-pmg-atacadista.jpg', gtin: '7896383700704' },
   { id: 93, name: 'CACHAÇA YPIÓCA OURO SEM PALHA 965 ML (CX 12 UN)', category: 'Bebidas', price: 246, image: 'https://www.marquesvendaspmg.shop/images/cachaca-ypioca-ouro-sem-palha-965-ml-pmg-atacadista.jpg', gtin: '7896383700681' },
-  { id: 94, name: 'CERVEJA AMSTEL PURO MALTE LATA 350 ML (CX 12 LT)', category: 'Bebidas', price: 52.37, image: 'https://www.marquesvendaspmg.shop/images/cerveja-amstel-puro-malte-lata-350-ml-cx-12-lt-pmg-atacadista.jpg', gtin: '7896045506941' },
+  { id: 94, name: 'CERVEJA AMSTEL PURO MALTE LATA 350 ML (CX 12 LT)', category: 'Bebidas', price: 52.50, image: 'https://www.marquesvendaspmg.shop/images/cerveja-amstel-puro-malte-lata-350-ml-cx-12-lt-pmg-atacadista.jpg', gtin: '7896045506941' },
   { id: 95, name: 'CERVEJA BADEN BADEN PILSEN CRISTAL 600 ML', category: 'Bebidas', price: 20.18, image: 'https://www.marquesvendaspmg.shop/images/cerveja-baden-baden-pilsen-cristal-600-ml-pmg-atacadista.jpg', gtin: '7898230710102' },
   { id: 96, name: 'CERVEJA BRAHMA CHOPP PILSEN LATA 350 ML (PCT 12 LT)', category: 'Bebidas', price: 49.87, image: 'https://www.marquesvendaspmg.shop/images/cerveja-brahma-chopp-pilsen-lata-350-ml-pct-12-lt-pmg-atacadista.jpg', gtin: '7891149100019' },
   { id: 97, name: 'CERVEJA BRAHMA DUPLO MALTE LATA 350 ML (PCT 12 LT)', category: 'Bebidas', price: 53.29, image: 'https://www.marquesvendaspmg.shop/images/cerveja-brahma-duplo-malte-lata-350-ml-pct-12-lt-pmg-atacadista.jpg', gtin: '7891991294959' },
@@ -117,7 +117,7 @@ const products = [
   { id: 103, name: 'CERVEJA HEINEKEN PURE MALT LAGER GARRAFA 600 ML (CX 12 UN)', category: 'Bebidas', price: 173.36, image: 'https://www.marquesvendaspmg.shop/images/cerveja-heineken-pure-malt-lager-garrafa-600-ml-cx-12-un-pmg-atacadista.jpg', gtin: '7896045502196' },
   { id: 104, name: 'CERVEJA HEINEKEN PURE MALT LAGER LATA 350 ML (CX 12 LT)', category: 'Bebidas', price: 78.26, image: 'https://www.marquesvendaspmg.shop/images/cerveja-heineken-pure-malt-lager-lata-350-ml-cx-12-lt-pmg-atacadista.jpg', gtin: '7896045506873' },
   { id: 105, name: 'CERVEJA HEINEKEN PURE MALT LAGER LONG NECK 330 ML (PCT 24 UN)', category: 'Bebidas', price: 180.39, image: 'https://www.marquesvendaspmg.shop/images/cerveja-heineken-pure-malt-lager-long-neck-330-ml-pct-24-un-pmg-atacadista.jpg', gtin: '7896045505371' },
-  { id: 106, name: 'CERVEJA HEINEKEN ZERO ÁLCOOL 0.0 PURE MALT LAGER LATA 350 ML (CX 12 LT)', category: 'Bebidas', price: 75.55, image: 'https://www.marquesvendaspmg.shop/images/cerveja-heineken-zero-alcool-00-pure-malt-lager-lata-350-ml-cx-12-lt-pmg-atacadista.jpg', gtin: '7896045506927' },
+  { id: 106, name: 'CERVEJA HEINEKEN ZERO ÁLCOOL 0.0 PURE MALT LAGER LATA 350 ML (CX 12 LT)', category: 'Bebidas', price: 75.70, image: 'https://www.marquesvendaspmg.shop/images/cerveja-heineken-zero-alcool-00-pure-malt-lager-lata-350-ml-cx-12-lt-pmg-atacadista.jpg', gtin: '7896045506927' },
   { id: 107, name: 'CERVEJA HEINEKEN ZERO ÁLCOOL 0.0 PURE MALT LAGER LONG NECK 330 ML (PCT 24 UN)', category: 'Bebidas', price: 189.20, image: 'https://www.marquesvendaspmg.shop/images/cerveja-heineken-zero-alcool-00-pure-malt-lager-long-neck-330-ml-pct-24-un-pmg-atacadista.jpg', gtin: '7896045506057' },
   { id: 108, name: 'CERVEJA IMPÉRIO PURO MALTE LATA 350 ML (CX 12 LT)', category: 'Bebidas', price: 42.93, image: 'https://www.marquesvendaspmg.shop/images/cerveja-imperio-puro-malte-lata-350-ml-cx-12-lt-pmg-atacadista.jpg', gtin: '7898915949209' },
   { id: 109, name: 'CERVEJA ITAIPAVA MALZBIER LONG NECK 330 ML (PCT 12 UN)', category: 'Bebidas', price: 70.16, image: 'https://www.marquesvendaspmg.shop/images/cerveja-itaipava-malzbier-long-neck-330-ml-pct-12-un-pmg-atacadista.jpg', gtin: '7897395000950' },
@@ -157,7 +157,7 @@ const products = [
   { id: 146, name: 'DOLLY LIMÃO PET 2 L (PCT 6 UN)', category: 'Bebidas', price: 33.61, image: 'https://www.marquesvendaspmg.shop/images/dolly-limao-pet-2-l-pct-6-un-pmg-atacadista.jpg', gtin: '7896462300139' },
   { id: 147, name: 'DOLLY UVA PET 2 L (PCT 6 UN)', category: 'Bebidas', price: 33.61, image: 'https://www.marquesvendaspmg.shop/images/dolly-uva-pet-2-l-pct-6-un-pmg-atacadista.jpg', gtin: '7896462300146' },
   { id: 148, name: 'ENERGÉTICO LONG ONE 2 L (PCT 6 UN)', category: 'Bebidas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/energetico-long-one-2-l-pct-6-un-pmg-atacadista.jpg', gtin: '7898221852804' },
-  { id: 149, name: 'ENERGÉTICO MONSTER ENERGY 473 ML (PCT 6 UN)', category: 'Bebidas', price: 63.09, image: 'https://www.marquesvendaspmg.shop/images/energetico-monster-energy-473-ml-pct-6-un-pmg-atacadista.jpg', gtin: '0070847022503' },
+  { id: 149, name: 'ENERGÉTICO MONSTER ENERGY 473 ML (PCT 6 UN)', category: 'Bebidas', price: 64.14, image: 'https://www.marquesvendaspmg.shop/images/energetico-monster-energy-473-ml-pct-6-un-pmg-atacadista.jpg', gtin: '0070847022503' },
   { id: 150, name: 'ENERGÉTICO MONSTER ENERGY ABSOLUTELY ZERO 473 ML (PCT 6 UN)', category: 'Bebidas', price: 64.14, image: 'https://www.marquesvendaspmg.shop/images/energetico-monster-energy-absolutely-zero-473-ml-pct-6-un-pmg-atacadista.jpg', gtin: '0070847022305' },
   { id: 151, name: 'ENERGÉTICO MONSTER ENERGY MANGO LOCO 473 ML (PCT 6 UN)', category: 'Bebidas', price: 63.09, image: 'https://www.marquesvendaspmg.shop/images/energetico-monster-energy-mango-loco-473-ml-pct-6-un-pmg-atacadista.jpg', gtin: '0070847033301' },
   { id: 152, name: 'ENERGÉTICO MONSTER ENERGY PACIFIC PUNCH 473 ML (PCT 6 UN)', category: 'Bebidas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/energetico-monster-energy-pacific-punch-473-ml-pct-6-un-pmg-atacadista.jpg', gtin: '1220000250031' },
@@ -202,8 +202,8 @@ const products = [
   { id: 193, name: 'ISOTÔNICO GATORADE MORANGO COM MARACUJÁ 500 ML (PCT 6 UN)', category: 'Bebidas', price: 40.05, image: 'https://www.marquesvendaspmg.shop/images/isotonico-gatorade-morango-com-maracuja-500-ml-pct-6-un-pmg-atacadista.jpg', gtin: '7892840808174' },
   { id: 194, name: 'ISOTÔNICO GATORADE TANGERINA 500 ML (PCT 6 UN)', category: 'Bebidas', price: 40.05, image: 'https://www.marquesvendaspmg.shop/images/isotonico-gatorade-tangerina-500-ml-pct-6-un-pmg-atacadista.jpg', gtin: '7892840808044' },
   { id: 195, name: 'ISOTÔNICO GATORADE UVA 500 ML (PCT 6 UN)', category: 'Bebidas', price: 40.05, image: 'https://www.marquesvendaspmg.shop/images/isotonico-gatorade-uva-500-ml-pct-6-un-pmg-atacadista.jpg', gtin: '7892840808051' },
-  { id: 196, name: 'ITUBAÍNA TUTTI FRUTTI RETRÔ LATA 350 ML (PCT 12 LT)', category: 'Bebidas', price: 44.39, image: 'https://www.marquesvendaspmg.shop/images/itubaina-tutti-frutti-retro-lata-350-ml-pct-12-lt-pmg-atacadista.jpg', gtin: '7896052604975' },
-  { id: 197, name: 'ITUBAÍNA TUTTI FRUTTI RETRÔ LONG NECK 355 ML (PCT 12 UN)', category: 'Bebidas', price: 43.86, image: 'https://www.marquesvendaspmg.shop/images/itubaina-tutti-frutti-retro-long-neck-355-ml-pct-12-un-pmg-atacadista.jpg', gtin: '7896052603497' },
+  { id: 196, name: 'ITUBAÍNA TUTTI FRUTTI RETRÔ LATA 350 ML (PCT 12 LT)', category: 'Bebidas', price: 44.54, image: 'https://www.marquesvendaspmg.shop/images/itubaina-tutti-frutti-retro-lata-350-ml-pct-12-lt-pmg-atacadista.jpg', gtin: '7896052604975' },
+  { id: 197, name: 'ITUBAÍNA TUTTI FRUTTI RETRÔ LONG NECK 355 ML (PCT 12 UN)', category: 'Bebidas', price: 44.79, image: 'https://www.marquesvendaspmg.shop/images/itubaina-tutti-frutti-retro-long-neck-355-ml-pct-12-un-pmg-atacadista.jpg', gtin: '7896052603497' },
   { id: 198, name: 'LICOR 43 700 ML', category: 'Bebidas', price: 148.37, image: 'https://www.marquesvendaspmg.shop/images/licor-43-700-ml-pmg-atacadista.jpg', gtin: '8410221110150' },
   { id: 199, name: 'LICOR 43 CHOCOLATE 700 ML', category: 'Bebidas', price: 185.78, image: 'https://www.marquesvendaspmg.shop/images/licor-43-chocolate-700-ml-pmg-atacadista.jpg', gtin: '8410221902915' },
   { id: 201, name: 'LICOR AMARULA CREAM 750 ML', category: 'Bebidas', price: 117.88, image: 'https://www.marquesvendaspmg.shop/images/licor-amarula-cream-750-ml-pmg-atacadista.jpg', gtin: '6001495062508' },
@@ -272,7 +272,7 @@ const products = [
   { id: 271, name: 'SUCO MAGUARY UVA 500 ML (PCT 12 UN)', category: 'Bebidas', price: 85.81, image: 'https://www.marquesvendaspmg.shop/images/suco-maguary-uva-500-ml-pct-12-un-pmg-atacadista.jpg', gtin: '7896000556066' },
   { id: 273, name: 'SUCO MAGUARY UVA TETRA PACK 1 L (CX 12 UN)', category: 'Bebidas', price: 63.96, image: 'https://www.marquesvendaspmg.shop/images/suco-maguary-uva-tetra-pack-1-l-cx-12-un-pmg-atacadista.jpg', gtin: '7896000530325' },
   { id: 274, name: 'SUCO PEQUENO MAGUARY MAÇÃ 200 ML (CX 27 UN)', category: 'Bebidas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/suco-pequeno-maguary-maca-200-ml-cx-27-un-pmg-atacadista.jpg', gtin: '7896000594051' },
-  { id: 275, name: 'SUCO PEQUENO MAGUARY UVA 200 ML (CX 27 UN)', category: 'Bebidas', price: 44.70, image: 'https://www.marquesvendaspmg.shop/images/suco-pequeno-maguary-uva-200-ml-cx-27-un-pmg-atacadista.jpg', gtin: '7896000594099' },
+  { id: 275, name: 'SUCO PEQUENO MAGUARY UVA 200 ML (CX 27 UN)', category: 'Bebidas', price: 47.85, image: 'https://www.marquesvendaspmg.shop/images/suco-pequeno-maguary-uva-200-ml-cx-27-un-pmg-atacadista.jpg', gtin: '7896000594099' },
   { id: 276, name: 'SUKITA LARANJA LATA 350 ML (PCT 12 LT)', category: 'Bebidas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/sukita-laranja-lata-350-ml-pct-12-lt-pmg-atacadista.jpg' },
   { id: 277, name: 'SUKITA LARANJA PET 2 L (PCT 6 UN)', category: 'Bebidas', price: 44.19, image: 'https://www.marquesvendaspmg.shop/images/sukita-laranja-pet-2-l-pct-6-un-pmg-atacadista.jpg', gtin: '7891149440801' },
   { id: 278, name: 'SUKITA LIMÃO PET 2 L (PCT 6 UN)', category: 'Bebidas', price: 44.19, image: 'https://www.marquesvendaspmg.shop/images/sukita-limao-pet-2-l-pct-6-un-pmg-atacadista.jpg', gtin: '7891991297172' },
@@ -315,7 +315,7 @@ const products = [
   { id: 318, name: 'VINHO NACIONAL TINTO SUAVE CABERNET ALMADÉN 750 ML (CX 6 UN)', category: 'Bebidas', price: 161.45, image: 'https://www.marquesvendaspmg.shop/images/vinho-nacional-tinto-suave-cabernet-almaden-750-ml-pmg-atacadista.jpg', gtin: '7896756803780' },
   { id: 319, name: 'VINHO NACIONAL TINTO SUAVE COUNTRY WINE 750 ML (CX 6 UN)', category: 'Bebidas', price: 88.79, image: 'https://www.marquesvendaspmg.shop/images/vinho-nacional-tinto-suave-country-wine-750-ml-pmg-atacadista.jpg', gtin: '7891141011986' },
   { id: 320, name: 'VINHO NACIONAL TINTO SUAVE RANDON 4,6 L (CX 2 GL)', category: 'Bebidas', price: 111.03, image: 'https://www.marquesvendaspmg.shop/images/vinho-nacional-tinto-suave-randon-46-l-cx-2-gl-pmg-atacadista.jpg', gtin: '7896741646156' },
-  { id: 321, name: 'VINHO NACIONAL TINTO SUAVE SANTOMÉ 750 ML (CX 12 UN)', category: 'Bebidas', price: 146.06, image: 'https://www.marquesvendaspmg.shop/images/vinho-nacional-tinto-suave-santome-750-ml-pmg-atacadista.jpg', gtin: '7896403900213' },
+  { id: 321, name: 'VINHO NACIONAL TINTO SUAVE SANTOMÉ 750 ML (CX 12 UN)', category: 'Bebidas', price: 146.07, image: 'https://www.marquesvendaspmg.shop/images/vinho-nacional-tinto-suave-santome-750-ml-pmg-atacadista.jpg', gtin: '7896403900213' },
   { id: 322, name: 'VINHO PEQUENO CHILENO TINTO MEIO SECO CABERNET SAUVIGNON RESERVADO SANTA HELENA 375 ML', category: 'Bebidas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/vinho-pequeno-chileno-tinto-meio-seco-cabernet-sauvignon-reservado-santa-helena-375-ml-pmg-atacadista.jpg' },
   { id: 323, name: 'VINHO PEQUENO PORTUGUÊS TINTO SECO PERIQUITA 375 ML', category: 'Bebidas', price: 35.24, image: 'https://www.marquesvendaspmg.shop/images/vinho-pequeno-portugues-tinto-seco-periquita-375-ml-pmg-atacadista.jpg', gtin: '5601174203508' },
   { id: 324, name: 'VINHO PORTUGUÊS TINTO SECO CASAL GARCIA 750 ML', category: 'Bebidas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/vinho-portugues-tinto-seco-casal-garcia-750-ml-pmg-atacadista.jpg' },
@@ -520,11 +520,11 @@ const products = [
   { id: 533, name: 'CARNE SECA BOVINA CONGELADA DESFIADA ALFAMA 1 KILO', category: 'Derivados de Bovino', price: 74.35, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-congelada-desfiada-alfama-1-kg-pmg-atacadista.jpg', gtin: '7898952379731' },
   { id: 534, name: 'CARNE SECA BOVINA DESFIADA REFOGADA TEMPERADA RG 300 G', category: 'Derivados de Bovino', price: 37.87, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-desfiada-refogada-temperada-rg-300-g-pmg-atacadista.jpg', gtin: '7897911421221' },
   { id: 535, name: 'CARNE SECA BOVINA DIANTEIRO JORDANÉSIA 1 KILO', category: 'Derivados de Bovino', price: 52.90, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-dianteiro-jordanesia-1-kg-pmg-atacadista.jpg', gtin: '7898626450544' },
-  { id: 536, name: 'CARNE SECA BOVINA GRANDE DIANTEIRO JORDANÉSIA 5 KILO', category: 'Derivados de Bovino', price: 253.18, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-grande-dianteiro-jordanesia-5-kg-pmg-atacadista.jpg', gtin: '7898626450506' },
+  { id: 536, name: 'CARNE SECA BOVINA GRANDE DIANTEIRO JORDANÉSIA 5 KILO', category: 'Derivados de Bovino', price: 265.17, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-grande-dianteiro-jordanesia-5-kg-pmg-atacadista.jpg', gtin: '7898626450506' },
   { id: 537, name: 'CARNE SECA BOVINA GRANDE DIANTEIRO REAL SABOR 5 KILO', category: 'Derivados de Bovino', price: 263.17, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-grande-dianteiro-real-sabor-5-kg-pmg-atacadista.jpg', gtin: '7898953297478' },
   { id: 538, name: 'CARNE SECA BOVINA GRANDE TRASEIRO JORDANÉSIA 5 KILO', category: 'Derivados de Bovino', price: 0, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-grande-traseiro-jordanesia-5-kg-pmg-atacadista.jpg', gtin: '7898626450513' },
   { id: 539, name: 'CARNE SECA BOVINA GRANDE TRASEIRO PAULISTINHA 5 KILO', category: 'Derivados de Bovino', price: 0, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-grande-traseiro-paulistinha-5-kg-pmg-atacadista.jpg' },
-  { id: 540, name: 'CARNE SECA BOVINA GRANDE TRASEIRO REAL SABOR 5 KILO', category: 'Derivados de Bovino', price: 279.83, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-grande-traseiro-real-sabor-5-kg-pmg-atacadista.jpg', gtin: '7898953297553' },
+  { id: 540, name: 'CARNE SECA BOVINA GRANDE TRASEIRO REAL SABOR 5 KILO', category: 'Derivados de Bovino', price: 285.16, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-grande-traseiro-real-sabor-5-kg-pmg-atacadista.jpg', gtin: '7898953297553' },
   { id: 541, name: 'CARNE SECA BOVINA TRASEIRO REAL SABOR 1 KILO', category: 'Derivados de Bovino', price: 57.30, image: 'https://www.marquesvendaspmg.shop/images/carne-seca-bovina-traseiro-real-sabor-1-kg-pmg-atacadista.jpg', gtin: '7898953297546' },
   { id: 542, name: 'CONTRA FILÉ BOVINO RESFRIADO COM NOIX BOI BRASIL 3 KG', category: 'Derivados de Bovino', price: 56.58, image: 'https://www.marquesvendaspmg.shop/images/contra-file-bovino-resfriado-com-noix-boi-brasil-3-kg-pmg-atacadista.jpg', gtin: '7899782700689' },
   { id: 543, name: 'CONTRA FILÉ BOVINO RESFRIADO COM NOIX GOLD BEEF 3 KG', category: 'Derivados de Bovino', price: 0, image: 'https://www.marquesvendaspmg.shop/images/contra-file-bovino-resfriado-com-noix-gold-beef-3-kg-pmg-atacadista.jpg' },
@@ -656,7 +656,7 @@ const products = [
   { id: 687, name: 'LEITE SEMIDESNATADO ZERO LACTOSE JUSSARA 1 L', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/leite-semidesnatado-zero-lactose-jussara-1-l-pmg-atacadista.jpg' },
   { id: 689, name: 'MANTEIGA COM SAL ITALAC 500 G', category: 'Derivados de Leite', price: 26.39, image: 'https://www.marquesvendaspmg.shop/images/manteiga-com-sal-italac-500-g-pmg-atacadista.jpg', gtin: '7898080642691' },
   { id: 690, name: 'MANTEIGA COM SAL TRÊS MARIAS 10 KILO', category: 'Derivados de Leite', price: 346.45, image: 'https://www.marquesvendaspmg.shop/images/manteiga-com-sal-tres-marias-10-kilo-pmg-atacadista.jpg', gtin: '7898024450160' },
-  { id: 691, name: 'MANTEIGA PEQUENA "EXTRA" SEM SAL LA SERENISSIMA 200 G (CX 10 UN)', category: 'Derivados de Leite', price: 115.10, image: 'https://www.marquesvendaspmg.shop/images/manteiga-pequena-extra-sem-sal-la-serenissima-200-g-cx-10-un-pmg-atacadista.jpg' },
+  { id: 691, name: 'MANTEIGA PEQUENA "EXTRA" SEM SAL LA SERENISSIMA 200 G (CX 10 UN)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/manteiga-pequena-extra-sem-sal-la-serenissima-200-g-cx-10-un-pmg-atacadista.jpg' },
   { id: 692, name: 'MANTEIGA PEQUENA COM SAL CRIOULO 200 G (CX 20 UN)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/manteiga-pequena-com-sal-crioulo-200-g-cx-20-un-pmg-atacadista.jpg' },
   { id: 693, name: 'MANTEIGA PEQUENA COM SAL TIROLEZ 200 G (CX 12 UN)', category: 'Derivados de Leite', price: 161.02, image: 'https://www.marquesvendaspmg.shop/images/manteiga-pequena-com-sal-tirolez-200-g-cx-12-un-pmg-atacadista.jpg', gtin: '7896030519635' },
   { id: 694, name: 'MANTEIGA PEQUENA SEM SAL TIROLEZ 200 G (CX 12 UN)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/manteiga-pequena-sem-sal-tirolez-200-g-cx-12-un-pmg-atacadista.jpg', gtin: '7896030519659' },
@@ -670,7 +670,7 @@ const products = [
   { id: 703, name: 'MANTEIGA SEM SAL QUATRELATI (CX 5 KILO)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/manteiga-sem-sal-quatrelati-cx-5-kilo-pmg-atacadista.jpg' },
   { id: 704, name: 'MANTEIGA SEM SAL SCALA (CX 5 KILO)', category: 'Derivados de Leite', price: 205.21, image: 'https://www.marquesvendaspmg.shop/images/manteiga-sem-sal-scala-cx-5-kilo-pmg-atacadista.jpg', gtin: '17898039680252' },
   { id: 705, name: 'MANTEIGA SEM SAL TIROLEZ (CX 5 KILO)', category: 'Derivados de Leite', price: 207.27, image: 'https://www.marquesvendaspmg.shop/images/manteiga-sem-sal-tirolez-cx-5-kilo-pmg-atacadista.jpg', gtin: '7896030521607' },
-  { id: 706, name: 'MANTEIGA SEM SAL TRÊS MARIAS (CX 5 KILO)', category: 'Derivados de Leite', price: 146.58, image: 'https://www.marquesvendaspmg.shop/images/manteiga-sem-sal-tres-marias-cx-5-kilo-pmg-atacadista.jpg' },
+  { id: 706, name: 'MANTEIGA SEM SAL TRÊS MARIAS (CX 5 KILO)', category: 'Derivados de Leite', price: 153.24, image: 'https://www.marquesvendaspmg.shop/images/manteiga-sem-sal-tres-marias-cx-5-kilo-pmg-atacadista.jpg' },
   { id: 707, name: 'MISTURA DE REQUEIJÃO SABOR CHEDDAR CORONATA 1,5 KILO', category: 'Derivados de Leite', price: 31.61, image: 'https://www.marquesvendaspmg.shop/images/mistura-de-requeijao-sabor-cheddar-coronata-15-kilo-pmg-atacadista.jpg', gtin: '7896728970854' },
   { id: 708, name: 'MISTURA DE REQUEIJÃO SABOR CHEDDAR DALLORA 1,8 KILO', category: 'Derivados de Leite', price: 24.97, image: 'https://www.marquesvendaspmg.shop/images/mistura-de-requeijao-sabor-cheddar-dallora-18-kilo-pmg-atacadista.jpg', gtin: '7896196301570' },
   { id: 709, name: 'MISTURA DE REQUEIJÃO SABOR CHEDDAR PARMATO 1,2 KILO', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/mistura-de-requeijao-sabor-cheddar-parmato-12-kilo-pmg-atacadista.jpg', gtin: '7898282530277' },
@@ -731,7 +731,7 @@ const products = [
   { id: 773, name: 'MUÇARELA VACA E BÚFALA MARGHERITA YEMA 0.700 KG (700 GRAMAS)', category: 'Derivados de Leite', price: 51.97, image: 'https://www.marquesvendaspmg.shop/images/mucarela-vaca-e-bufala-margherita-yema-700-g-pmg-atacadista.jpg', gtin: '7896425000359' },
   { id: 774, name: 'MUÇARELA ZERO LACTOSE TRÊS MARIAS 4 KG', category: 'Derivados de Leite', price: 39.83, image: 'https://www.marquesvendaspmg.shop/images/mucarela-zero-lactose-tres-marias-4-kg-pmg-atacadista.jpg', gtin: '7898024450368' },
   { id: 775, name: 'NATA GRANDE FRIMESA 3,5 KILO', category: 'Derivados de Leite', price: 154.93, image: 'https://www.marquesvendaspmg.shop/images/nata-grande-frimesa-35-kg-pmg-atacadista.jpg', gtin: '7896275970109' },
-  { id: 776, name: 'NATA PEQUENA FRIMESA 300 G', category: 'Derivados de Leite', price: 15.67, image: 'https://www.marquesvendaspmg.shop/images/nata-pequena-frimesa-300-g-pmg-atacadista.jpg', gtin: '7896275970185' },
+  { id: 776, name: 'NATA PEQUENA FRIMESA 300 G', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/nata-pequena-frimesa-300-g-pmg-atacadista.jpg', gtin: '7896275970185' },
   { id: 777, name: 'PARMESÃO 1 / 4 SCALA 1,35 KILO', category: 'Derivados de Leite', price: 144.77, image: 'https://www.marquesvendaspmg.shop/images/parmesao-1-4-scala-135-kg-pmg-atacadista.jpg', gtin: '7898039680323' },
   { id: 778, name: 'PARMESÃO 6 MESES IPANEMA 6 KG', category: 'Derivados de Leite', price: 74.23, image: 'https://www.marquesvendaspmg.shop/images/parmesao-6-meses-ipanema-6-kg-pmg-atacadista.jpg', gtin: '7896114100377' },
   { id: 779, name: 'PARMESÃO 6 MESES LA SERENISSIMA 8 KG', category: 'Derivados de Leite', price: 76.75, image: 'https://www.marquesvendaspmg.shop/images/parmesao-6-meses-la-serenissima-8-kg-pmg-atacadista.jpg', gtin: '7793940151002' },
@@ -774,10 +774,10 @@ const products = [
   { id: 816, name: 'PROVOLONE TRÊS MARIAS 5 KG', category: 'Derivados de Leite', price: 46.64, image: 'https://www.marquesvendaspmg.shop/images/provolone-tres-marias-5-kg-pmg-atacadista.jpg', gtin: '7898024450030' },
   { id: 817, name: 'PROVOLONE YEMA 5 KG', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/provolone-yema-5-kg-pmg-atacadista.jpg' },
   { id: 818, name: 'PROVOLONETE SCALA 300 G', category: 'Derivados de Leite', price: 30.84, image: 'https://www.marquesvendaspmg.shop/images/provolonete-scala-300-g-pmg-atacadista.jpg', gtin: '7898039680842' },
-  { id: 819, name: 'PROVOLONETE TIROLEZ 335 G', category: 'Derivados de Leite', price: 35.94, image: 'https://www.marquesvendaspmg.shop/images/provolonete-tirolez-335-g-pmg-atacadista.jpg', gtin: '7896030520587' },
+  { id: 819, name: 'PROVOLONETE TIROLEZ 335 G', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/provolonete-tirolez-335-g-pmg-atacadista.jpg', gtin: '7896030520587' },
   { id: 820, name: 'QUEIJO BRIE FORMA POLENGHI 1 KG', category: 'Derivados de Leite', price: 82.65, image: 'https://www.marquesvendaspmg.shop/images/queijo-brie-forma-polenghi-1-kg-pmg-atacadista.jpg', gtin: '7891143020597' },
-  { id: 821, name: 'QUEIJO BRIE FORMA TIROLEZ 1 KG', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/queijo-brie-forma-tirolez-1-kg-pmg-atacadista.jpg', gtin: '7896030518300' },
-  { id: 822, name: 'QUEIJO BRIE FORMA YEMA 1 KG', category: 'Derivados de Leite', price: 71.20, image: 'https://www.marquesvendaspmg.shop/images/queijo-brie-forma-yema-1-kg-pmg-atacadista.jpg', gtin: '7896425000762' },
+  { id: 821, name: 'QUEIJO BRIE FORMA TIROLEZ 1 KG', category: 'Derivados de Leite', price: 98.96, image: 'https://www.marquesvendaspmg.shop/images/queijo-brie-forma-tirolez-1-kg-pmg-atacadista.jpg', gtin: '7896030518300' },
+  { id: 822, name: 'QUEIJO BRIE FORMA YEMA 1 KG', category: 'Derivados de Leite', price: 75.17, image: 'https://www.marquesvendaspmg.shop/images/queijo-brie-forma-yema-1-kg-pmg-atacadista.jpg', gtin: '7896425000762' },
   { id: 823, name: 'QUEIJO COALHO BARRA CORONATA 2 KG', category: 'Derivados de Leite', price: 48.55, image: 'https://www.marquesvendaspmg.shop/images/queijo-coalho-barra-coronata-2-kg-pmg-atacadista.jpg', gtin: '7896728965904' },
   { id: 824, name: 'QUEIJO COALHO BARRA CRISTAL 3.5 KG', category: 'Derivados de Leite', price: 41.65, image: 'https://www.marquesvendaspmg.shop/images/queijo-coalho-barra-cristal-35-kg-pmg-atacadista.jpg', gtin: '7898930456348' },
   { id: 825, name: 'QUEIJO COALHO BARRA QUATÁ 7 KG', category: 'Derivados de Leite', price: 61.50, image: 'https://www.marquesvendaspmg.shop/images/queijo-coalho-barra-quata-7-kg-pmg-atacadista.jpg', gtin: '7896183203160' },
@@ -793,7 +793,7 @@ const products = [
   { id: 836, name: 'QUEIJO ESTEPE TIROLEZ 7 KG', category: 'Derivados de Leite', price: 94.60, image: 'https://www.marquesvendaspmg.shop/images/queijo-estepe-tirolez-7-kg-pmg-atacadista.jpg', gtin: '7896030505010' },
   { id: 837, name: 'QUEIJO FRACIONADO BRIE SÃO VICENTE 115 G', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/queijo-fracionado-brie-sao-vicente-115-g-pmg-atacadista.jpg', gtin: '7896926700048' },
   { id: 838, name: 'QUEIJO FRACIONADO CAMEMBERT SÃO VICENTE 125 G', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/queijo-fracionado-camembert-sao-vicente-125-g-pmg-atacadista.jpg', gtin: '7896926700017' },
-  { id: 839, name: 'QUEIJO FRACIONADO CAMEMBERT YEMA 125 G', category: 'Derivados de Leite', price: 10.90, image: 'https://www.marquesvendaspmg.shop/images/queijo-fracionado-camembert-yema-125-g-pmg-atacadista.jpg', gtin: '7896425000731' },
+  { id: 839, name: 'QUEIJO FRACIONADO CAMEMBERT YEMA 125 G', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/queijo-fracionado-camembert-yema-125-g-pmg-atacadista.jpg', gtin: '7896425000731' },
   { id: 840, name: 'QUEIJO FRACIONADO GRUYÉRE VIGOR 145 G', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/queijo-fracionado-gruyere-vigor-145-g-pmg-atacadista.jpg' },
   { id: 841, name: 'QUEIJO GOUDA BELLA ITÁLIA 3 KG', category: 'Derivados de Leite', price: 61.12, image: 'https://www.marquesvendaspmg.shop/images/queijo-gouda-bella-italia-3-kg-pmg-atacadista.jpg', gtin: '7898264360045' },
   { id: 842, name: 'QUEIJO GOUDA QUATÁ 3 KG', category: 'Derivados de Leite', price: 88.85, image: 'https://www.marquesvendaspmg.shop/images/queijo-gouda-quata-3-kg-pmg-atacadista.jpg', gtin: '7896183203092' },
@@ -829,7 +829,7 @@ const products = [
   { id: 872, name: 'QUEIJO PRATO TRÊS MARIAS 3.5 KG', category: 'Derivados de Leite', price: 39.91, image: 'https://www.marquesvendaspmg.shop/images/queijo-prato-tres-marias-35-kg-pmg-atacadista.jpg', gtin: '7898024450085' },
   { id: 873, name: 'QUEIJO REINO TIROLEZ 1.6 KG', category: 'Derivados de Leite', price: 90.78, image: 'https://www.marquesvendaspmg.shop/images/queijo-reino-tirolez-16-kg-pmg-atacadista.jpg', gtin: '7896030506017' },
   { id: 874, name: 'QUEIJO TIPO BURRATA DE BÚFALA DOR 180 G', category: 'Derivados de Leite', price: 23.05, image: 'https://www.marquesvendaspmg.shop/images/queijo-tipo-burrata-de-bufala-dor-180-g-pmg-atacadista.jpg', gtin: '7898727790617' },
-  { id: 875, name: 'QUEIJO TIPO BURRATA DE BÚFALA LEVITARE 150 G', category: 'Derivados de Leite', price: 23.35, image: 'https://www.marquesvendaspmg.shop/images/queijo-tipo-burrata-de-bufala-levitare-150-g-pmg-atacadista.jpg', gtin: '7898905835598' },
+  { id: 875, name: 'QUEIJO TIPO BURRATA DE BÚFALA LEVITARE 150 G', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/queijo-tipo-burrata-de-bufala-levitare-150-g-pmg-atacadista.jpg', gtin: '7898905835598' },
   { id: 876, name: 'REQUEIJÃO AFFAMATO COM AMIDO 1,5 KILO', category: 'Derivados de Leite', price: 13.55, image: 'https://www.marquesvendaspmg.shop/images/requeijao-affamato-com-amido-15-kilo-pmg-atacadista.jpg', gtin: '7896728933002' },
   { id: 877, name: 'REQUEIJÃO CATUPIRY SEM AMIDO 1,5 KILO', category: 'Derivados de Leite', price: 59.18, image: 'https://www.marquesvendaspmg.shop/images/requeijao-catupiry-sem-amido-15-kilo-pmg-atacadista.jpg', gtin: '7896353301207' },
   { id: 878, name: 'REQUEIJÃO CATUPIRY SEM AMIDO 3,6 KILO', category: 'Derivados de Leite', price: 154.70, image: 'https://www.marquesvendaspmg.shop/images/requeijao-catupiry-sem-amido-36-kilo-pmg-atacadista.jpg', gtin: '7896353300026' },
@@ -948,7 +948,7 @@ const products = [
   { id: 1011, name: 'LINGUIÇA SUÍNA CONGELADA COM AZEITONAS SABOR DE BRAGANÇA 500 G PCT', category: 'Derivados de Suíno', price: 17.31, image: 'https://www.marquesvendaspmg.shop/images/linguica-suina-congelada-com-azeitonas-sabor-de-braganca-500-g-pct-pmg-atacadista.jpg', gtin: '7898959253133' },
   { id: 1012, name: 'LINGUIÇA SUÍNA CONGELADA COM BACON SABOR DE BRAGANÇA 500 G PCT', category: 'Derivados de Suíno', price: 0, image: 'https://www.marquesvendaspmg.shop/images/linguica-suina-congelada-com-bacon-sabor-de-braganca-500-g-pct-pmg-atacadista.jpg' },
   { id: 1013, name: 'LINGUIÇA SUÍNA CONGELADA COM PIMENTA SABOR DE BRAGANÇA 500 G PCT', category: 'Derivados de Suíno', price: 17.31, image: 'https://www.marquesvendaspmg.shop/images/linguica-suina-congelada-com-pimenta-sabor-de-braganca-500-g-pct-pmg-atacadista.jpg', gtin: '7898959253119' },
-  { id: 1014, name: 'LINGUIÇA SUÍNA CONGELADA COM PROVOLONE SABOR DE BRAGANÇA 500 G PCT', category: 'Derivados de Suíno', price: 0, image: 'https://www.marquesvendaspmg.shop/images/linguica-suina-congelada-com-provolone-sabor-de-braganca-500-g-pct-pmg-atacadista.jpg', gtin: '7898959253140' },
+  { id: 1014, name: 'LINGUIÇA SUÍNA CONGELADA COM PROVOLONE SABOR DE BRAGANÇA 500 G PCT', category: 'Derivados de Suíno', price: 17.31, image: 'https://www.marquesvendaspmg.shop/images/linguica-suina-congelada-com-provolone-sabor-de-braganca-500-g-pct-pmg-atacadista.jpg', gtin: '7898959253140' },
   { id: 1015, name: 'LINGUIÇA SUÍNA CONGELADA CUIABANA COM QUEIJO SABOR DE BRAGANÇA 500 G PCT', category: 'Derivados de Suíno', price: 20.91, image: 'https://www.marquesvendaspmg.shop/images/linguica-suina-congelada-cuiabana-com-queijo-sabor-de-braganca-500-g-pct-pmg-atacadista.jpg', gtin: '7898959253508' },
   { id: 1016, name: 'LINGUIÇA TOSCANA CONGELADA AURORA 5 KILO PCT', category: 'Derivados de Suíno', price: 109.32, image: 'https://www.marquesvendaspmg.shop/images/linguica-toscana-congelada-aurora-5-kilo-pct-pmg-atacadista.jpg', gtin: '7891164004019' },
   { id: 1017, name: 'LINGUIÇA TOSCANA CONGELADA NA BRASA PERDIGÃO 5 KILO PCT', category: 'Derivados de Suíno', price: 93.60, image: 'https://www.marquesvendaspmg.shop/images/linguica-toscana-congelada-na-brasa-perdigao-5-kilo-pct-pmg-atacadista.jpg', gtin: '7891515907839' },
@@ -1121,7 +1121,7 @@ const products = [
   { id: 1188, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO "EXTRA CRUNCH" SIMPLOT 2,5 KILO (CX 6 PCT)', category: 'Derivados de Vegetal', price: 253.04, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-extra-crunch-simplot-25-kilo-cx-6-pct-pmg-atacadista.jpg', gtin: '7798304851505' },
   { id: 1189, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO "EXTRA CRUNCH" SKIN ON SIMPLOT 2,5 KILO (CX 6 PCT)', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-extra-crunch-skin-on-simplot-25-kilo-cx-6-pct-pmg-atacadista.jpg' },
   { id: 1190, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO FAST FOOD BEM BRASIL 2 KILO (CX 6 PCT)', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-fast-food-bem-brasil-2-kilo-cx-6-pct-pmg-atacadista.jpg' },
-  { id: 1191, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO FAST FOOD BEM BRASIL 2 KILO (CX 7 PCT)', category: 'Derivados de Vegetal', price: 203.18, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-fast-food-bem-brasil-2-kilo-cx-7-pct-pmg-atacadista.jpg' },
+  { id: 1191, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO FAST FOOD BEM BRASIL 2 KILO (CX 7 PCT)', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-fast-food-bem-brasil-2-kilo-cx-7-pct-pmg-atacadista.jpg' },
   { id: 1192, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO FAST FOOD CRISPY BEM BRASIL 2 KILO (CX 6 PCT)', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-fast-food-crispy-bem-brasil-2-kilo-cx-6-pct-pmg-atacadista.jpg' },
   { id: 1193, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO FAST FOOD MCCAIN 2,5 KILO (CX 5 PCT)', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-fast-food-mccain-225-kilo-cx-8-pct-pmg-atacadista.jpg', gtin: '17896105801242' },
   { id: 1194, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO LAMBWESTON 2,25 KILO (CX 8 PCT)', category: 'Derivados de Vegetal', price: 255.35, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-lambweston-225-kilo-cx-8-pct-pmg-atacadista.jpg' },
@@ -1222,7 +1222,7 @@ const products = [
   { id: 1294, name: 'MAIONESE HELLMANN´S 2,8 KILO', category: 'Derivados de Vegetal', price: 49.84, image: 'https://www.marquesvendaspmg.shop/images/maionese-hellmanns-28-kilo-pmg-atacadista.jpg', gtin: '7891150055285' },
   { id: 1295, name: 'MAIONESE PEQUENA MARIANA 1 KILO (CX 10 BAG)', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/maionese-pequena-mariana-1-kilo-cx-10-bag-pmg-atacadista.jpg' },
   { id: 1296, name: 'MAIONESE PEQUENA VIGOR 1 KILO (CX 6 BAG)', category: 'Derivados de Vegetal', price: 78.11, image: 'https://www.marquesvendaspmg.shop/images/maionese-pequena-vigor-1-kilo-cx-6-bag-pmg-atacadista.jpg', gtin: '7891999015648' },
-  { id: 1297, name: 'MAIONESE PREDILECTA 2,8 KILO', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/maionese-predilecta-28-kilo-pmg-atacadista.jpg', gtin: '7896292301405' },
+  { id: 1297, name: 'MAIONESE PREDILECTA 2,8 KILO', category: 'Derivados de Vegetal', price: 23.05, image: 'https://www.marquesvendaspmg.shop/images/maionese-predilecta-28-kilo-pmg-atacadista.jpg', gtin: '7896292301405' },
   { id: 1298, name: 'MAIONESE QUERO 2,7 KILO', category: 'Derivados de Vegetal', price: 20.49, image: 'https://www.marquesvendaspmg.shop/images/maionese-quero-27-kilo-pmg-atacadista.jpg', gtin: '7896102503326' },
   { id: 1299, name: 'MAIONESE SACHÊ CEPÊRA 7 G (CX 140 UN)', category: 'Derivados de Vegetal', price: 21.60, image: 'https://www.marquesvendaspmg.shop/images/maionese-sache-cepera-7-g-cx-175-un-pmg-atacadista.jpg', gtin: '7896025805194' },
   { id: 1300, name: 'MAIONESE SACHÊ EKMA 7 G (CX 140 UN)', category: 'Derivados de Vegetal', price: 14.75, image: 'https://www.marquesvendaspmg.shop/images/maionese-sache-ekma-7-g-cx-168-un-pmg-atacadista.jpg', gtin: '7896455003894' },
@@ -1314,7 +1314,7 @@ const products = [
   { id: 1388, name: 'PALMITO RODELA PUPUNHA OURO DO VALE 1,8 KILO', category: 'Derivados de Vegetal', price: 46.64, image: 'https://www.marquesvendaspmg.shop/images/palmito-rodela-pupunha-ouro-do-vale-18-kilo-pmg-atacadista.jpg', gtin: '7898921424356' },
   { id: 1390, name: 'PEPININHO GRANJA SÃO PAULO (BD 2 KILO)', category: 'Derivados de Vegetal', price: 41.62, image: 'https://www.marquesvendaspmg.shop/images/pepininho-granja-sao-paulo-bd-2-kilo-pmg-atacadista.jpg', gtin: '7898608170095' },
   { id: 1391, name: 'PEPININHO YGUARA (BD 2 KILO)', category: 'Derivados de Vegetal', price: 35.73, image: 'https://www.marquesvendaspmg.shop/images/pepininho-yguara-bd-2-kilo-pmg-atacadista.jpg', gtin: '7893595129217' },
-  { id: 1392, name: 'PEPINOS RODELAS AGRIDOCE HEMMER 440 G', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/pepinos-rodelas-agridoce-hemmer-440-g-pmg-atacadista.jpg', gtin: '7891031112120' },
+  { id: 1392, name: 'PEPINOS RODELAS AGRIDOCE HEMMER 440 G', category: 'Derivados de Vegetal', price: 21.57, image: 'https://www.marquesvendaspmg.shop/images/pepinos-rodelas-agridoce-hemmer-440-g-pmg-atacadista.jpg', gtin: '7891031112120' },
   { id: 1393, name: 'PICKLES DILL MCCOY´S 2 KILO', category: 'Derivados de Vegetal', price: 109.85, image: 'https://www.marquesvendaspmg.shop/images/pickles-dill-mccoys-2-kilo-pmg-atacadista.jpg', gtin: '7898975826106' },
   { id: 1394, name: 'PICKLES MISTO GRANJA SÃO PAULO (BD 2 KILO)', category: 'Derivados de Vegetal', price: 40.18, image: 'https://www.marquesvendaspmg.shop/images/pickles-misto-granja-sao-paulo-bd-2-kilo-pmg-atacadista.jpg', gtin: '7898608170101' },
   { id: 1395, name: 'PICKLES SWEET MCCOY´S 2 KILO', category: 'Derivados de Vegetal', price: 109.85, image: 'https://www.marquesvendaspmg.shop/images/pickles-sweet-mccoys-2-kilo-pmg-atacadista.jpg', gtin: '7898975826007' },
@@ -1393,7 +1393,7 @@ const products = [
   { id: 1470, name: 'ABACAXI EM CALDA RODELAS TOZZI 400 G', category: 'Doces/Frutas', price: 16.36, image: 'https://www.marquesvendaspmg.shop/images/abacaxi-em-calda-rodelas-tozzi-400-g-pmg-atacadista.jpg', gtin: '7898909755380' },
   { id: 1471, name: 'ACHOCOLATADO EM PÓ CHOCKY ITALAC 700 G', category: 'Doces/Frutas', price: 11.51, image: 'https://www.marquesvendaspmg.shop/images/achocolatado-em-po-italac-700-g-pmg-atacadista.jpg', gtin: '7898080640956' },
   { id: 1472, name: 'ACHOCOLATADO EM PÓ NESCAU 2,01 KILO', category: 'Doces/Frutas', price: 46.49, image: 'https://www.marquesvendaspmg.shop/images/achocolatado-em-po-nescau-2-kilo-pmg-atacadista.jpg', gtin: '7891000432679' },
-  { id: 1473, name: 'ACHOCOLATADO EM PÓ OVOMALTINE FLOCOS CROCANTES 750 G', category: 'Doces/Frutas', price: 39.34, image: 'https://www.marquesvendaspmg.shop/images/achocolatado-em-po-ovomaltine-flocos-crocantes-750-g-pmg-atacadista.jpg', gtin: '7898409950155' },
+  { id: 1473, name: 'ACHOCOLATADO EM PÓ OVOMALTINE FLOCOS CROCANTES 750 G', category: 'Doces/Frutas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/achocolatado-em-po-ovomaltine-flocos-crocantes-750-g-pmg-atacadista.jpg', gtin: '7898409950155' },
   { id: 1474, name: 'ACHOCOLATADO EM PÓ TODDY 1.8 KILO', category: 'Doces/Frutas', price: 41.30, image: 'https://www.marquesvendaspmg.shop/images/achocolatado-em-po-toddy-18-kilo-pmg-atacadista.jpg', gtin: '7892840819187' },
   { id: 1475, name: 'AÇÚCAR CONFEITEIRO GLAÇÚCAR UNIÃO 500 G (FDO 20 PCT)', category: 'Doces/Frutas', price: 55.97, image: 'https://www.marquesvendaspmg.shop/images/acucar-confeiteiro-glacucar-uniao-500-g-fdo-20-pct-pmg-atacadista.jpg', gtin: '7891910007110' },
   { id: 1476, name: 'AÇÚCAR CONFEITEIRO ITAIQUARA 1 KILO', category: 'Doces/Frutas', price: 12.18, image: 'https://www.marquesvendaspmg.shop/images/acucar-confeiteiro-itaiquara-1-kilo-pmg-atacadista.jpg', gtin: '7896545500449' },
@@ -1510,7 +1510,7 @@ const products = [
   { id: 1590, name: 'GELATINA PÊSSEGO QUALIMAX 1 KILO', category: 'Doces/Frutas', price: 21.34, image: 'https://www.marquesvendaspmg.shop/images/gelatina-pessego-qualimax-1-kilo-pmg-atacadista.jpg', gtin: '7891122113159' },
   { id: 1591, name: 'GELATINA SEM SABOR QUALIMAX 510 G', category: 'Doces/Frutas', price: 82.88, image: 'https://www.marquesvendaspmg.shop/images/gelatina-sem-sabor-qualimax-510-g-pmg-atacadista.jpg', gtin: '7891122123318' },
   { id: 1592, name: 'GELATINA UVA QUALIMAX 1 KILO', category: 'Doces/Frutas', price: 21.34, image: 'https://www.marquesvendaspmg.shop/images/gelatina-uva-qualimax-1-kilo-pmg-atacadista.jpg', gtin: '7891122113173' },
-  { id: 1593, name: 'GELÉIA DE DAMASCO HOMEMADE 2 KILO', category: 'Doces/Frutas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/geleia-de-damasco-homemade-2-kilo-pmg-atacadista.jpg', gtin: '7898002471484' },
+  { id: 1593, name: 'GELÉIA DE DAMASCO HOMEMADE 2 KILO', category: 'Doces/Frutas', price: 63.86, image: 'https://www.marquesvendaspmg.shop/images/geleia-de-damasco-homemade-2-kilo-pmg-atacadista.jpg', gtin: '7898002471484' },
   { id: 1594, name: 'GELÉIA DE FRUTAS VERMELHAS HOMEMADE 2 KILO', category: 'Doces/Frutas', price: 63.86, image: 'https://www.marquesvendaspmg.shop/images/geleia-de-frutas-vermelhas-homemade-2-kilo-pmg-atacadista.jpg', gtin: '7898002471774' },
   { id: 1595, name: 'GELÉIA DE MORANGO E ABACAXI SACHÊ HOMEMADE 15 G (CX 144 UN)', category: 'Doces/Frutas', price: 55.97, image: 'https://www.marquesvendaspmg.shop/images/geleia-de-morango-e-abacaxi-sache-homemade-15-g-cx-144-un-pmg-atacadista.jpg' },
   { id: 1596, name: 'GELÉIA DE MORANGO E GOIABA SACHÊ BOM SABOR / DEGUST 15 G (CX 144 UN)', category: 'Doces/Frutas', price: 75.59, image: 'https://www.marquesvendaspmg.shop/images/geleia-de-morango-e-goiaba-sache-bom-sabor-degust-15-g-cx-144-un-pmg-atacadista.jpg', gtin: '7896804600637' },
@@ -1642,7 +1642,7 @@ const products = [
   { id: 1732, name: 'FARINHA DE TRIGO PEQUENA ALMA ITALIANA VENTURELLI 1 KILO (FDO 10 KILO)', category: 'Farináceos', price: 0, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pequena-alma-italiana-venturelli-1-kilo-fdo-10-kilo-pmg-atacadista.jpg', gtin: '7896534405236' },
   { id: 1733, name: 'FARINHA DE TRIGO PEQUENA INTEGRAL ANACONDA 1 KILO (FDO 10 KILO)', category: 'Farináceos', price: 56.71, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pequena-integral-anaconda-1-kilo-fdo-10-kilo-pmg-atacadista.jpg', gtin: '7896419438014' },
   { id: 1734, name: 'FARINHA DE TRIGO PEQUENA INTEGRAL COAMO 1 KILO (FDO 10 KILO)', category: 'Farináceos', price: 0, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pequena-integral-coamo-1-kilo-fdo-10-kilo-pmg-atacadista.jpg' },
-  { id: 1735, name: 'FARINHA DE TRIGO PEQUENA PREMIUM ANACONDA 1 KILO (FDO 10 KILO)', category: 'Farináceos', price: 0, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pequena-premium-anaconda-1-kilo-fdo-10-kilo-pmg-atacadista.jpg', gtin: '7896419422013' },
+  { id: 1735, name: 'FARINHA DE TRIGO PEQUENA PREMIUM ANACONDA 1 KILO (FDO 10 KILO)', category: 'Farináceos', price: 58.71, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pequena-premium-anaconda-1-kilo-fdo-10-kilo-pmg-atacadista.jpg', gtin: '7896419422013' },
   { id: 1736, name: 'FARINHA DE TRIGO PEQUENA RESERVA ESPECIAL DONA BENTA 1 KILO (FDO 10 KILO)', category: 'Farináceos', price: 64.17, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pequena-reserva-especial-dona-benta-1-kilo-fdo-10-kilo-pmg-atacadista.jpg', gtin: '7896005212905' },
   { id: 1737, name: 'FARINHA DE TRIGO PEQUENA SEMOLINA TIPO 1 VENTURELLI 1 KILO (FDO 10 KILO)', category: 'Farináceos', price: 94.87, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pequena-semolina-tipo-1-venturelli-1-kilo-fdo-10-kilo-pmg-atacadista.jpg', gtin: '7896534400675' },
   { id: 1738, name: 'FARINHA DE TRIGO PEQUENA TIPO 1 ANACONDA 1 KILO (FDO 10 KILO)', category: 'Farináceos', price: 49.86, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pequena-tipo-1-anaconda-1-kilo-fdo-10-kilo-pmg-atacadista.jpg', gtin: '7896419431015' },
@@ -1663,7 +1663,7 @@ const products = [
   { id: 1753, name: 'FARINHA DE TRIGO PIZZA SUPREMA BUNGE 5 KILO (FDO 25 KILO)', category: 'Farináceos', price: 89.46, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pizza-suprema-bunge-5-kilo-fdo-25-kilo-pmg-atacadista.jpg', gtin: '7891080106026' },
   { id: 1754, name: 'FARINHA DE TRIGO PIZZA VENTURELLI 5 KILO (FDO 25 KILO)', category: 'Farináceos', price: 91.44, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pizza-venturelli-5-kilo-fdo-25-kilo-pmg-atacadista.jpg', gtin: '7896534404284' },
   { id: 1755, name: 'FARINHA DE TRIGO PREMIUM 101 5 KILO (FDO 25 KILO)', category: 'Farináceos', price: 113.69, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-premium-101-5-kilo-fdo-25-kilo-pmg-atacadista.jpg', gtin: '7896228402114' },
-  { id: 1756, name: 'FARINHA DE TRIGO PREMIUM ANACONDA 5 KILO (FDO 25 KILO)', category: 'Farináceos', price: 136.02, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-premium-anaconda-5-kilo-fdo-25-kilo-pmg-atacadista.jpg', gtin: '7896419422051' },
+  { id: 1756, name: 'FARINHA DE TRIGO PREMIUM ANACONDA 5 KILO (FDO 25 KILO)', category: 'Farináceos', price: 0, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-premium-anaconda-5-kilo-fdo-25-kilo-pmg-atacadista.jpg', gtin: '7896419422051' },
   { id: 1757, name: 'FARINHA DE TRIGO PREMIUM ROSA BRANCA 5 KILO (FDO 25 KILO)', category: 'Farináceos', price: 101.24, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-premium-rosa-branca-5-kilo-fdo-25-kilo-pmg-atacadista.jpg', gtin: '7892020200620' },
   { id: 1758, name: 'FARINHA DE TRIGO SALGADOS ROSA BRANCA 5 KILO (FDO 25 KILO)', category: 'Farináceos', price: 81.80, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-salgados-rosa-branca-5-kilo-fdo-25-kilo-pmg-atacadista.jpg', gtin: '7892020001180' },
   { id: 1759, name: 'FARINHA DE TRIGO SUPER PREMIUM COAMO 5 KILO (FDO 25 KILO)', category: 'Farináceos', price: 0, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-super-premium-coamo-5-kilo-fdo-25-kilo-pmg-atacadista.jpg' },
@@ -1804,8 +1804,8 @@ const products = [
   { id: 1895, name: 'CHEESE PILLOWS CONGELADO EMPANADO PICKERS MCCAIN 1 KILO (CX 6 PCT)', category: 'Salgados', price: 446.46, image: 'https://www.marquesvendaspmg.shop/images/cheese-pillows-congelado-empanado-mccain-1-kilo-cx-6-pct-pmg-atacadista.jpg', gtin: '8710438127843' },
   { id: 1896, name: 'DADINHO DE TAPIOCA COM QUEIJO DE COALHO CONGELADO PIF PAF 300 G', category: 'Salgados', price: 0, image: 'https://www.marquesvendaspmg.shop/images/dadinho-de-tapioca-com-queijo-de-coalho-congelado-pif-paf-300-g-pmg-atacadista.jpg', gtin: '7896581355560' },
   { id: 1898, name: 'WAFFLE CONGELADO FORNO DE MINAS 525 G (CX 3,15 KILO)', category: 'Salgados', price: 0, image: 'https://www.marquesvendaspmg.shop/images/waffle-congelado-forno-de-minas-525-g-cx-315-kilo-pmg-atacadista.jpg' },
-  { id: 1899, name: 'COPO DESCARTÁVEL COPOBOM "180 ML" PCT 100 UN (CX 25 PCT)', category: 'Acessórios', price: 0, image: 'https://www.marquesvendaspmg.shop/images/copo-descartavel-copobom-180-ml.png', gtin: '7898634584873' },
-  { id: 1900, name: 'COPO DESCARTÁVEL COPOBOM "200 ML" PCT 100 UN (CX 25 PCT)', category: 'Acessórios', price: 8.69, image: 'https://www.marquesvendaspmg.shop/images/copo-descartavel-copobom-200-ml.png', gtin: '7898634584897' },
+  { id: 1899, name: 'COPO DESCARTÁVEL COPOBOM "180 ML" PCT 100 UN (CX 25 PCT)', category: 'Acessórios', price: 8.08, image: 'https://www.marquesvendaspmg.shop/images/copo-descartavel-copobom-180-ml.png', gtin: '7898634584873' },
+  { id: 1900, name: 'COPO DESCARTÁVEL COPOBOM "200 ML" PCT 100 UN (CX 25 PCT)', category: 'Acessórios', price: 0, image: 'https://www.marquesvendaspmg.shop/images/copo-descartavel-copobom-200-ml.png', gtin: '7898634584897' },
   { id: 1901, name: 'COPO DESCARTÁVEL COPOBOM "300 ML" PCT 100 UN (CX 20 PCT)', category: 'Acessórios', price: 15.39, image: 'https://www.marquesvendaspmg.shop/images/copo-descartavel-copobom-300-ml.png', gtin: '7898634584910' },
   { id: 1902, name: 'PAPEL ALUMÍNIO 45 CM X 4 M ALUMGRILL', category: 'Acessórios', price: 4.37, image: 'https://www.marquesvendaspmg.shop/images/papel-aluminio-45-cm-x-4-m-alumgrill.png', gtin: '7896279200059' },
   { id: 1903, name: 'ROLO PLÁSTICO FILME PVC 28 CM X 15 M UTILFILME', category: 'Acessórios', price: 3.97, image: 'https://www.marquesvendaspmg.shop/images/rolo-plastico-filme-pvc-28-cm-x-15-m-utilfilme.png', gtin: '7896279200073' },
@@ -1937,7 +1937,7 @@ const products = [
   { id: 2029, name: 'GORGONZOLA QUEIJO AZUL YEMA 3 KG', category: 'Derivados de Leite', price: 58.62, image: 'https://www.marquesvendaspmg.shop/images/gorgonzola-queijo-azul-yema.png', gtin: '7896425000533' },
   { id: 2030, name: 'LEITE CONDENSADO GRANDE INTEGRAL ITAMBÉ 1,01 KILO', category: 'Derivados de Leite', price: 25.79, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-integral-itambe.png', gtin: '7896051115090' },
   { id: 2031, name: 'LEITE CONDENSADO GRANDE SEMIDESNATADO MOCOCA 5 KILO', category: 'Derivados de Leite', price: 104.35, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-semidesnatado-mococa.png', gtin: '7891030000077' },
-  { id: 2032, name: 'LEITE CONDENSADO MÉDIO SEMIDESNATADO PIRACANJUBA 395 G (CX 27 UN)', category: 'Derivados de Leite', price: 207.90, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-semidesnatado-piracanjuba.png', gtin: '7898215152002' },
+  { id: 2032, name: 'LEITE CONDENSADO MÉDIO SEMIDESNATADO PIRACANJUBA 395 G (CX 27 UN)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-semidesnatado-piracanjuba.png', gtin: '7898215152002' },
   { id: 2033, name: 'LEITE CONDENSADO PEQUENO INTEGRAL ITAMBÉ 395 G', category: 'Derivados de Leite', price: 10.14, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-pequeno-integral-itambe.png', gtin: '7896051115038' },
   { id: 2034, name: 'LEITE CONDENSADO SEMIDESNATADO FOOD SERVICE PIRACANJUBA 5 KILO', category: 'Derivados de Leite', price: 73.29, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-food-service-piracanjuba.png', gtin: '7898215152026' },
   { id: 2035, name: 'LEITE CONDENSADO SEMIDESNATADO MOCOCA 2,5 KILO', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-semidesnatado-mococa-25.png', gtin: '7891030300290' },
@@ -1970,7 +1970,7 @@ const products = [
   { id: 2062, name: 'MUÇARELA PROCESSADA SABOR DE MINAS 4 KG', category: 'Derivados de Leite', price: 29.27, image: 'https://www.marquesvendaspmg.shop/images/mucarela-processada-sabor-de-minas.png', gtin: '7898264360199' },
   { id: 2063, name: 'MUÇARELA SANTA MARIA 4 KG', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/mucarela-santa-maria.png' },
   { id: 2064, name: 'PARMESÃO 6 MESES BURITIS 5.5 KG', category: 'Derivados de Leite', price: 65.29, image: 'https://www.marquesvendaspmg.shop/images/parmesao-6-meses-buritis.png', gtin: '7898217000035' },
-  { id: 2065, name: 'PARMESÃO 6 MESES QUATÁ 5.5 KG', category: 'Derivados de Leite', price: 75.95, image: 'https://www.marquesvendaspmg.shop/images/parmesao-6-meses-quata.png', gtin: '7896183203146' },
+  { id: 2065, name: 'PARMESÃO 6 MESES QUATÁ 5.5 KG', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/parmesao-6-meses-quata.png', gtin: '7896183203146' },
   { id: 2066, name: 'PROVOLONE APOLO 5 KG', category: 'Derivados de Leite', price: 41.97, image: 'https://www.marquesvendaspmg.shop/images/provolone-apolo.png', gtin: '7898902971039' },
   { id: 2067, name: 'PROVOLONE LAURITA 4 KG', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/provolone-laurita.png', gtin: '7898215410041' },
   { id: 2068, name: 'QUEIJO COALHO BARRA BANDEIRA 2.5 KG ', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/queijo-coalho-barra-bandeira.png', gtin: '7898135811133' },
@@ -2013,7 +2013,7 @@ const products = [
   { id: 2105, name: 'BACON FATIADO BARRIGA FRIMESA 1 KILO', category: 'Derivados de Suíno', price: 42.63, image: 'https://www.marquesvendaspmg.shop/images/bacon-fatiado-frimesa.png', gtin: '7896275900601' },
   { id: 2106, name: 'BACON FATIADO BARRIGA SADIA 750 G', category: 'Derivados de Suíno', price: 29.86, image: 'https://www.marquesvendaspmg.shop/images/bacon-fatiado-sadia.png', gtin: '7893000521322' },
   { id: 2107, name: 'BACON MEIA MANTA PERDIGÃO 2.5 KG ', category: 'Derivados de Suíno', price: 0, image: 'https://www.marquesvendaspmg.shop/images/bacon-meia-manta-perdigao.png', gtin: '7891515621773' },
-  { id: 2108, name: 'BANHA FRIMESA 1 KILO', category: 'Derivados de Suíno', price: 0, image: 'https://www.marquesvendaspmg.shop/images/banha-frimesa.png', gtin: '7896275950316' },
+  { id: 2108, name: 'BANHA FRIMESA 1 KILO', category: 'Derivados de Suíno', price: 13.25, image: 'https://www.marquesvendaspmg.shop/images/banha-frimesa.png', gtin: '7896275950316' },
   { id: 2109, name: 'BARRIGA SUÍNA CONGELADA FRIELLA 6 KG', category: 'Derivados de Suíno', price: 0, image: 'https://www.marquesvendaspmg.shop/images/barriga-suina-congelada-friella.png' },
   { id: 2110, name: 'CALABRESA RETA MISTER BEEF 2,5 KILO', category: 'Derivados de Suíno', price: 61.15, image: 'https://www.marquesvendaspmg.shop/images/calabresa-reta-mister-beef.png', gtin: '7896780400634' },
   { id: 2111, name: 'CALABRESA RETA REZENDE 2,5 KILO', category: 'Derivados de Suíno', price: 47.15, image: 'https://www.marquesvendaspmg.shop/images/calabresa-reta-rezende.png', gtin: '7894904578191' },
@@ -2265,11 +2265,11 @@ const products = [
   { id: 2357, name: 'LICHIA EM CALDA PREMIUM BARÃO LALI 567 G', category: 'Orientais', price: 0, image: 'https://www.marquesvendaspmg.shop/images/lichia-em-calda-premium-barao-lali.png', gtin: '7898904039607' },
   { id: 2358, name: 'TEMPERO REALÇADOR DE SABOR GLUTAMATO MONOSSÓDICO BRASILSECO 1 KILO', category: 'Orientais', price: 22.52, image: 'https://www.marquesvendaspmg.shop/images/tempero-realçador-de-sabor-glutamato-monossodico-brasilseco.png', gtin: '7898632341799' },
   { id: 2359, name: 'WASABI EM PÓ PREMIUM TAICHI 1,01 KILO', category: 'Orientais', price: 0, image: 'https://www.marquesvendaspmg.shop/images/wasabi-em-po-premium-taichi.png', gtin: '7898913505384' },
-  { id: 2360, name: 'BOLINHO DE BACALHAU CONGELADO FISH MARIA 250 G', category: 'Salgados', price: 0, image: 'https://www.marquesvendaspmg.shop/images/bolinho-de-bacalhau-congelado-fish-maria.png', gtin: '0609963735419' },
+  { id: 2360, name: 'BOLINHO DE BACALHAU CONGELADO FISH MARIA 250 G', category: 'Salgados', price: 21.49, image: 'https://www.marquesvendaspmg.shop/images/bolinho-de-bacalhau-congelado-fish-maria.png', gtin: '0609963735419' },
   { id: 2361, name: 'BOLINHO DE BACALHAU PRÉ-FRITOS CONGELADOS NORONHA 300 G', category: 'Salgados', price: 32.65, image: 'https://www.marquesvendaspmg.shop/images/bolinho-de-bacalhau-pre-fritos-congelados-noronha.png', gtin: '7898635720515' },
   { id: 2362, name: 'BOLINHO DE CAMARÃO COM CREAM CHEESE CONGELADO FISH MARIA 250 G', category: 'Salgados', price: 24.36, image: 'https://www.marquesvendaspmg.shop/images/bolinho-de-camarao-com-cream-cheese-congelado-fish-maria.png', gtin: '0040141284310' },
   { id: 2363, name: 'BOLINHO DE SALMÃO COM CREAM CHEESE CONGELADO FISH MARIA 250 G', category: 'Salgados', price: 24.36, image: 'https://www.marquesvendaspmg.shop/images/bolinho-de-salmao-com-cream-cheese-congelado-fish-maria.png', gtin: '0631911872310' },
-  { id: 2364, name: 'CAMAFEU DE CAMARÃO EMPANADO COM REQUEIJÃO CONGELADO FISH MARIA 300 G ', category: 'Salgados', price: 0, image: 'https://www.marquesvendaspmg.shop/images/camafeu-de-camarao-empanado-com-requeijao-congelado-fish-maria.png', gtin: '0631430475542' },
+  { id: 2364, name: 'CAMAFEU DE CAMARÃO EMPANADO COM REQUEIJÃO CONGELADO FISH MARIA 300 G ', category: 'Salgados', price: 25.10, image: 'https://www.marquesvendaspmg.shop/images/camafeu-de-camarao-empanado-com-requeijao-congelado-fish-maria.png', gtin: '0631430475542' },
   { id: 2365, name: 'MINI SMOKY CHEESE DONUTS PICKERS MCCAIN 1 KILO (CX 6 PCT)', category: 'Salgados', price: 0, image: 'https://www.marquesvendaspmg.shop/images/mini-smoky-cheese-donuts-pickers-mccain.png', gtin: '8710438127201' },
   { id: 2366, name: 'NACHO CHEESE TRIANGLES CONGELADOS PRÉ-FRITOS EMPANADOS RECHEADOS COM QUEIJO GOUDA E CHEDDAR PICKERS MCCAIN 1 KILO (CX 6 PCT)', category: 'Salgados', price: 0, image: 'https://www.marquesvendaspmg.shop/images/nacho-cheese-triangles-congelados-pre-fritos-recheados-com-queijo-gouda-cheddar-pickers-mccain.png' },
   { id: 2367, name: 'QUEIJO CRISPY BURGER SEARA GOURMET 100 G (CX 26 UN)', category: 'Salgados', price: 116.99, image: 'https://www.marquesvendaspmg.shop/images/queijo-crispy-burger-seara-gourmet.png', gtin: '7894904279678' },
@@ -2460,7 +2460,7 @@ const products = [
   { id: 2570, name: 'HAMBÚRGUER MÉDIO DE CARNE BOVINA FRIBOI 90 G (CX 36 UN)', category: 'Derivados de Bovino', price: 120.98, image: 'https://www.marquesvendaspmg.shop/images/hamburguer-medio-de-carne-bovina-friboi-90-g-cx-36-un.webp', gtin: '7898542022917' },
   { id: 2571, name: 'HAMBÚRGUER PEQUENO DE CARNE DE FRANGO CARNE SUÍNA E CARNE BOVINA FAROESTE BURGER AURORA 56 G (CX 90 UN)', category: 'Derivados de Bovino', price: 0, image: 'https://www.marquesvendaspmg.shop/images/hamburguer-pequeno-de-carne-de-frango-carne-suina-e-carne-bovina-faroeste-burger-aurora-56-g-cx-90-un.webp' },
   { id: 2572, name: 'HAMBÚRGUER PEQUENO DE CARNE DE FRANGO E CARNE BOVINA SADIA 56 G (CX 36 UN)', category: 'Derivados de Bovino', price: 43.53, image: 'https://www.marquesvendaspmg.shop/images/hamburguer-pequeno-de-carne-de-frango-e-carne-bovina-sadia-56-g-cx-36-un.webp', gtin: '7891515554415' },
-  { id: 2573, name: 'HASHI DE BAMBU HINATA (CX 3000 UN)', category: 'Orientais', price: 0, image: 'https://www.marquesvendaspmg.shop/images/hashi-de-bambu-hinata-cx-3000-un.webp', gtin: '0602883298699' },
+  { id: 2573, name: 'HASHI DE BAMBU HINATA (CX 3000 UN)', category: 'Orientais', price: 265.17, image: 'https://www.marquesvendaspmg.shop/images/hashi-de-bambu-hinata-cx-3000-un.webp', gtin: '0602883298699' },
   { id: 2574, name: 'INGREDIENTES PARA CARRETEIRO SUÍNO PAMPLONA 600 G', category: 'Derivados de Suíno', price: 0, image: 'https://www.marquesvendaspmg.shop/images/ingredientes-para-carreteiro-suino-pamplona-600-g-cx-11-pct.webp', gtin: '7896716314479' },
   { id: 2575, name: 'INGREDIENTES PARA FEIJOADA PRIETO 5 KILO', category: 'Derivados de Suíno', price: 119.93, image: 'https://www.marquesvendaspmg.shop/images/ingredientes-para-feijoada-prieto-5-kg-cx-2-pct.webp', gtin: '7897053013070' },
   { id: 2576, name: 'ISCAS DE FILÉ DE PANGASIUS EMPANADAS CONGELADAS IQF BAITA 700 G', category: 'Derivados do Mar', price: 28.56, image: 'https://www.marquesvendaspmg.shop/images/iscas-de-file-de-pangasius-empanadas-congeladas-iqf-baita-700-g-cx-14-pct.webp', gtin: '7898373971873' },
@@ -2509,7 +2509,7 @@ const products = [
   { id: 2619, name: 'MOLHO BARBECUE ZÁFRAN 1,05 KILO', category: 'Conservas/Enlatados', price: 0, image: 'https://www.marquesvendaspmg.shop/images/molho-barbecue-zafran-105-kg-cx-05-bag.webp', gtin: '7898615170064' },
   { id: 2620, name: 'MOLHO DE PIMENTA EXTRA FORTE CHILLI BEANS CEPÊRA 60 ML (CX 12 VD)', category: 'Conservas/Enlatados', price: 0, image: 'https://www.marquesvendaspmg.shop/images/molho-de-pimenta-extra-forte-chilli-beans-cepera-60-ml-cx-12-vd.webp', gtin: '7896025801967' },
   { id: 2621, name: 'MOLHO DE PIMENTA MEXICANO CHILLI BEANS CEPÊRA 60 ML (CX 12 VD)', category: 'Conservas/Enlatados', price: 0, image: 'https://www.marquesvendaspmg.shop/images/molho-de-pimenta-mexicano-chilli-beans-cepera-60-ml-cx-12-vd.webp' },
-  { id: 2622, name: 'MOLHO DE PIMENTA SWEET CHILLI HINATA 2,05 L', category: 'Conservas/Enlatados', price: 0, image: 'https://www.marquesvendaspmg.shop/images/molho-de-pimenta-sweet-chilli-hinata-205-l-cx-6-gl.webp', gtin: '0602883298712' },
+  { id: 2622, name: 'MOLHO DE PIMENTA SWEET CHILLI HINATA 2,05 L', category: 'Conservas/Enlatados', price: 43.97, image: 'https://www.marquesvendaspmg.shop/images/molho-de-pimenta-sweet-chilli-hinata-205-l-cx-6-gl.webp', gtin: '0602883298712' },
   { id: 2623, name: 'MOLHO DE PIMENTA VERMELHA ARRIFANA 1,01 L', category: 'Conservas/Enlatados', price: 8.12, image: 'https://www.marquesvendaspmg.shop/images/molho-de-pimenta-vermelha-arrifana-101-l-cx-12-fr.webp', gtin: '7896056102897' },
   { id: 2624, name: 'MOLHO DE PIMENTA VERMELHA SRIRACHA SACHÊ FUGINI 6,5 ML (CX 144 UN)', category: 'Conservas/Enlatados', price: 20.24, image: 'https://www.marquesvendaspmg.shop/images/molho-de-pimenta-vermelha-sriracha-sache-fugini-65-ml-cx-144-un.webp' },
   { id: 2625, name: 'MOLHO DE TOMATE PIZZA ARRIFANA 1,7 KILO (CX 6 BAG)', category: 'Conservas/Enlatados', price: 54.31, image: 'https://www.marquesvendaspmg.shop/images/molho-de-tomate-pizza-arrifana-17-kg-cx-6-bag.webp', gtin: '7896056105348' },
@@ -2525,7 +2525,7 @@ const products = [
   { id: 2635, name: 'MUÇARELA CATUPIRY LANCHE 4 KG', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/mucarela-catupiry-4-kg-cx-6-pc.webp', gtin: '7896353302518' },
   { id: 2636, name: 'MUÇARELA DE BÚFALA QUALIMUUM 4 KG', category: 'Derivados de Leite', price: 51.97, image: 'https://www.marquesvendaspmg.shop/images/mucarela-de-bufala-qualimuum-4-kg-cx-6-pc.webp', gtin: '7898130991205' },
   { id: 2637, name: 'MUÇARELA DE VACA E BÚFALA FIOR DI LATTE YEMA 330 G', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/mucarela-de-vaca-e-bufala-fior-di-latte-yema-330-g-cx-10-pct.webp', gtin: '7896425000014' },
-  { id: 2638, name: 'MUÇARELA FATIADA IPANEMA 1 KILO', category: 'Derivados de Leite', price: 44.75, image: 'https://www.marquesvendaspmg.shop/images/mucarela-fatiada-ipanema-1-kg-cx-9-pct.webp', gtin: '7896114100759' },
+  { id: 2638, name: 'MUÇARELA FATIADA IPANEMA 1 KILO', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/mucarela-fatiada-ipanema-1-kg-cx-9-pct.webp', gtin: '7896114100759' },
   { id: 2639, name: 'MUÇARELA RALADA RJR 1 KILO', category: 'Derivados de Leite', price: 32.90, image: 'https://www.marquesvendaspmg.shop/images/mucarela-ralada-rjr-1-kg-fdo-10-pct.webp', gtin: '7898974698483' },
   { id: 2640, name: 'MÚSCULO DO TRASEIRO BOVINO RESFRIADO SEM OSSO JORDANÉSIA 2 KG', category: 'Derivados de Bovino', price: 39.36, image: 'https://www.marquesvendaspmg.shop/images/musculo-do-traseiro-bovino-resfriado-sem-osso-jordanesia-2-kg-cx-23-kg.webp' },
   { id: 2641, name: 'MÚSCULO DO TRASEIRO BOVINO RESFRIADO SEM OSSO MATOSO 4 KG', category: 'Derivados de Bovino', price: 0, image: 'https://www.marquesvendaspmg.shop/images/musculo-do-traseiro-bovino-resfriado-sem-osso-matoso-4-kg-cx-27-kg.webp' },
@@ -2575,7 +2575,7 @@ const products = [
   { id: 2685, name: 'REQUEIJÃO COM JALAPENO CATUPIRY SEM AMIDO 1,01 KILO', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/requeijao-com-jalapeno-catupiry-sem-amido-101-kg-cx-6-bis.webp', gtin: '7896353302983' },
   { id: 2686, name: 'REQUEIJÃO COM PIMENTA BIQUINHO CATUPIRY SEM AMIDO 1,01 KILO', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/requeijao-com-pimenta-biquinho-catupiry-sem-amido-101-kg-cx-6-bis.webp', gtin: '7896353302976' },
   { id: 2687, name: 'REQUEIJÃO COPO CRIOULO SEM AMIDO 220 G (CX 24 UN)', category: 'Derivados de Leite', price: 326.21, image: 'https://www.marquesvendaspmg.shop/images/requeijao-copo-crioulo-sem-amido-220-g-cx-24-un.webp', gtin: '7896077602093' },
-  { id: 2688, name: 'REQUEIJÃO COPO GRANDE CATUPIRY SEM AMIDO 400 G (CX 15 UN)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/requeijao-copo-grande-catupiry-sem-amido-400-g-cx-15-un.webp', gtin: '7896353303393' },
+  { id: 2688, name: 'REQUEIJÃO COPO GRANDE CATUPIRY SEM AMIDO 400 G (CX 15 UN)', category: 'Derivados de Leite', price: 327.69, image: 'https://www.marquesvendaspmg.shop/images/requeijao-copo-grande-catupiry-sem-amido-400-g-cx-15-un.webp', gtin: '7896353303393' },
   { id: 2689, name: 'REQUEIJÃO COPO GRANDE IPANEMA SEM AMIDO 380 G (CX 12 UN)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/requeijao-copo-grande-ipanema-sem-amido-380-g-cx-12-un.webp', gtin: '7896114101688' },
   { id: 2690, name: 'REQUEIJÃO COPO PEQUENO IPANEMA SEM AMIDO 180 G (CX 24 UN)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/requeijao-copo-pequeno-ipanema-sem-amido-180-g-cx-24-un.webp' },
   { id: 2691, name: 'REQUEIJÃO IPANEMA SEM AMIDO (BD 3,6 KILO)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/requeijao-ipanema-sem-amido-bd-36-kg.webp', gtin: '7896114101732' },
@@ -2621,7 +2621,7 @@ const products = [
   { id: 2732, name: 'MÚSCULO DO TRASEIRO BOVINO RESFRIADO SEM OSSO PLENA 4 KG', category: 'Derivados de Bovino', price: 0, image: 'https://www.marquesvendaspmg.shop/images/musculo-do-traseiro-bovino-resfriado-sem-osso-plena-4-kg-cx-27-kg.webp', gtin: '7899566305512' },
   { id: 2733, name: 'PATINHO BOVINO RESFRIADO FRIGOESTRELA 6 KG', category: 'Derivados de Bovino', price: 0, image: 'https://www.marquesvendaspmg.shop/images/patinho-bovino-resfriado-frigoestrela-6-kg-cx-22-kg.webp', gtin: '7892970030933' },
   { id: 2734, name: 'ALCATRA COM MAMINHA BOVINA RESFRIADA BOI BRASIL 5 KG', category: 'Derivados de Bovino', price: 54.12, image: 'https://www.marquesvendaspmg.shop/images/alcatra-com-maminha-bovina-resfriada-boi-brasil-5-kg-cx-25-kg.webp', gtin: '7899782700146' },
-  { id: 2735, name: 'ALGA MARINHA YAKI SUSHI NORI BLUE HINATA 140 G', category: 'Orientais', price: 0, image: 'https://www.marquesvendaspmg.shop/images/alga-marinha-yaki-sushi-nori-blue-hinata-140-g-cx-84-pct.webp', gtin: '0630941622070' },
+  { id: 2735, name: 'ALGA MARINHA YAKI SUSHI NORI BLUE HINATA 140 G', category: 'Orientais', price: 29.98, image: 'https://www.marquesvendaspmg.shop/images/alga-marinha-yaki-sushi-nori-blue-hinata-140-g-cx-84-pct.webp', gtin: '0630941622070' },
   { id: 2736, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO FAST FOOD CRISPY BEM BRASIL 2 KILO (CX 6 PCT)', category: 'Derivados de Vegetal', price: 202.99, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-fast-food-crispy-bem-brasil-2-kg-cx-6-pct.webp', gtin: '7898921567893' },
   { id: 2737, name: 'BATATA PALITO CONGELADA PRÉ FRITA 9 MM CORTE TRADICIONAL COOLMIND CRISTAL SIMPLOT 2 KILO (CX 6 PCT)', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-9-mm-corte-tradicional-coolmind-cristal-simplot-2-kg-cx-6-pct.webp', gtin: '0071179054866' },
   { id: 2738, name: 'CHOCOLATE MEIO AMARGO MOEDAS GENUINE 2,05 KILO', category: 'Doces/Frutas', price: 131.74, image: 'https://www.marquesvendaspmg.shop/images/chocolate-meio-amargo-moedas-genuine-205-kg-cx-5-pct.webp', gtin: '7896036099339' },
@@ -2637,7 +2637,7 @@ const products = [
   { id: 2750, name: 'SUCO PEQUENO SUFRESH UVA 200 ML (CX 27 UN)', category: 'Bebidas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/suco-pequeno-sufresh-uva-200-ml-cx-27-un.webp', gtin: '7898192030201' },
   { id: 2751, name: 'SUCO SUFRESH MARACUJÁ LATA 265 ML (PCT 12 LT)', category: 'Bebidas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/suco-sufresh-maracuja-lata-265-ml-pct-12-lt.webp', gtin: '7898192032458' },
   { id: 2752, name: 'SUCO SUFRESH UVA LATA 265 ML (PCT 12 LT)', category: 'Bebidas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/suco-sufresh-uva-lata-265-ml-pct-12-lt.webp', gtin: '7898192032731' },
-  { id: 2753, name: 'WASABI EM PÓ PREMIUM HINATA 1,01 KILO', category: 'Orientais', price: 0, image: 'https://www.marquesvendaspmg.shop/images/wasabi-em-po-premium-hinata-101-kg-cx-10-pct.webp', gtin: '0602883298606' },
+  { id: 2753, name: 'WASABI EM PÓ PREMIUM HINATA 1,01 KILO', category: 'Orientais', price: 40.64, image: 'https://www.marquesvendaspmg.shop/images/wasabi-em-po-premium-hinata-101-kg-cx-10-pct.webp', gtin: '0602883298606' },
   { id: 2754, name: 'ALCATRA BOVINA CONGELADA EM BIFE ALFAMA 2 KILO', category: 'Derivados de Bovino', price: 128.09, image: 'https://www.marquesvendaspmg.shop/images/alcatra-bovina-congelada-em-bife-alfama-2-kg-cx-3-pct.webp', gtin: '7898978666006' },
   { id: 2755, name: 'ALGA MARINHA YAKI SUSHI NORI GREEN TAICHI 140 G', category: 'Orientais', price: 30.65, image: 'https://www.marquesvendaspmg.shop/images/alga-marinha-yaki-sushi-nori-green-taichi-140-g-cx-70-pct.webp', gtin: '6977129602214' },
   { id: 2756, name: 'ATUM RALADO EM ÓLEO CHICHARRO SAINT PAUL 410 G', category: 'Derivados do Mar', price: 0, image: 'https://www.marquesvendaspmg.shop/images/atum-ralado-em-oleo-chicharro-saint-paul-410-g-cx-24-lt.webp', gtin: '7899801015077' },
@@ -2754,7 +2754,7 @@ const products = [
   { id: 2881, name: 'RABO BOVINO CONGELADO PLENA 1.6 KG', category: 'Derivados de Bovino', price: 0, image: 'https://www.marquesvendaspmg.shop/images/rabo-bovino-congelado-plena-16-kg-cx-23-kg.webp', gtin: '7898245350126' },
   { id: 2882, name: 'REQUEIJÃO FORTUNATA CREMOSO RECHEIO 1,010 KILO', category: 'Derivados de Leite', price: 8.19, image: 'https://www.marquesvendaspmg.shop/images/requeijao-fortunata-cremoso-recheio-1010-kg-cx-8-bis.webp', gtin: '7897077838437' },
   { id: 2883, name: 'AZEITONA PRETA GRAÚDA 11 X 13 AZAPA ARCOBELLO (BD 2 KILO)', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/azeitona-preta-grauda-11-x-13-azapa-arcobello-bd-2-kg.webp', gtin: '7898246522201' },
-  { id: 2884, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO FAST FOOD BEM BRASIL 2 KILO (CX 6 PCT)', category: 'Derivados de Vegetal', price: 182.10, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-fast-food-bem-brasil-2-kg-cx-6-pct.jpg', gtin: '7898921567060' },
+  { id: 2884, name: 'BATATA PALITO CONGELADA PRÉ FRITA 7 MM CORTE FINO FAST FOOD BEM BRASIL 2 KILO (CX 6 PCT)', category: 'Derivados de Vegetal', price: 0, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-7-mm-corte-fino-fast-food-bem-brasil-2-kg-cx-6-pct.jpg', gtin: '7898921567060' },
   { id: 2885, name: 'CORAÇÃO DE FRANGO CONGELADO SEARA 1 KILO (CX 18 PCT)', category: 'Derivados de Ave', price: 0, image: 'https://www.marquesvendaspmg.shop/images/coracao-de-frango-congelado-seara-1-kg-cx-18-pct.webp', gtin: '7894904018161' },
   { id: 2886, name: 'COXAS E SOBRECOXAS DE FRANGO CONGELADAS COM OSSO NUTRIBEM (CX 20 KILO)', category: 'Derivados de Ave', price: 0, image: 'https://www.marquesvendaspmg.shop/images/coxas-e-sobrecoxas-de-frango-congeladas-com-osso-nutribem-cx-20-kg.webp', gtin: '7898905837196' },
   { id: 2887, name: 'COXINHAS DAS ASAS DE FRANGO CONGELADAS SEARA 1 KILO (CX 18 PCT)', category: 'Derivados de Ave', price: 0, image: 'https://www.marquesvendaspmg.shop/images/coxinhas-das-asas-de-frango-congeladas-seara-1-kg-cx-18-pct.webp', gtin: '7894904018246' },
@@ -2843,7 +2843,7 @@ const products = [
   { id: 2989, name: 'CHANTILLY BRAVO 1 L', category: 'Derivados de Leite', price: 20.13, image: 'https://www.marquesvendaspmg.shop/images/chantilly-bravo-1-l-cx-12-un.png', gtin: '7898965864545' },
   { id: 2990, name: 'CREME CULINÁRIO 14% BRAVO 1 L (CX 12 UN)', category: 'Derivados de Leite', price: 109.21, image: 'https://www.marquesvendaspmg.shop/images/creme-culinario-14-bravo-1-l-cx-12-un.png', gtin: '7898965864378' },
   { id: 2991, name: 'DOCE DE LEITE SABOR DE MINAS 1,010 KILO', category: 'Derivados de Leite', price: 16.66, image: 'https://www.marquesvendaspmg.shop/images/doce-de-leite-sabor-de-minas-1010-kg-cx-6-bis.png', gtin: '7896747800309' },
-  { id: 2992, name: 'FARINHA DE TRIGO MASSA FRESCA TIPO 1 SUPREMA BUNGE 5 KILO (FDO 25 KILO)', category: 'Farináceos', price: 112.30, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-massa-fresca-tipo-1-suprema-bunge-5-kg-fdo-25-kg.png', gtin: '7891080012204' },
+  { id: 2992, name: 'FARINHA DE TRIGO MASSA FRESCA TIPO 1 SUPREMA BUNGE 5 KILO (FDO 25 KILO)', category: 'Farináceos', price: 95.21, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-massa-fresca-tipo-1-suprema-bunge-5-kg-fdo-25-kg.png', gtin: '7891080012204' },
   { id: 2993, name: 'FILÉ DE PEITO DE FRANGO CONGELADO SEM OSSO SEM PELE COM SASSAMI GUIBON (CX 18 KILO)', category: 'Derivados de Ave', price: 296.68, image: 'https://www.marquesvendaspmg.shop/images/file-de-peito-de-frango-congelado-sem-osso-sem-pele-com-sassami-guibon-cx-18-kg.webp' },
   { id: 2994, name: 'HAMBÚRGUER MÉDIO DE CARNE BOVINA CHULETÃO 90 G (CX 36 UN)', category: 'Derivados de Bovino', price: 63.59, image: 'https://www.marquesvendaspmg.shop/images/hamburguer-medio-de-carne-bovina-chuletao-90-g-cx-36-un.png', gtin: '7898908236385' },
   { id: 2995, name: 'MAIONESE EKMA 2,5 KILO', category: 'Conservas/Enlatados', price: 19, image: 'https://www.marquesvendaspmg.shop/images/maionese-ekma-25-kg-cx-6-bag.png', gtin: '7896455003320' },
@@ -2916,7 +2916,7 @@ const products = [
   { id: 3068, name: 'CAPA DE FILÉ RESFRIADA CHEF BEEF JHS 2 KG', category: 'Derivados de Bovino', price: 0, image: 'https://www.marquesvendaspmg.shop/images/capa-de-file-resfriada-chef-beef-jhs-2-kg-cx-18-kg.webp' },
   { id: 3069, name: 'CARNE MOÍDA BOVINA CONGELADA ACÉM PUMBA 1 KILO', category: 'Derivados de Bovino', price: 23.25, image: 'https://www.marquesvendaspmg.shop/images/carne-moida-bovina-congelada-acem-pumba-1-kg-cx-12-pct.webp', gtin: '0637850035120' },
   { id: 3070, name: 'CATCHUP SACHÊ HELLMANN´S 7 G (CX 144 UN)', category: 'Derivados de Vegetal', price: 25.44, image: 'https://www.marquesvendaspmg.shop/images/catchup-sache-hellmanns-7-g-cx-144-un.webp' },
-  { id: 3071, name: 'CHESTER INTEIRO CONGELADO TEMPERADO PERDIGÃO 4 KG', category: 'Derivados de Ave', price: 37.58, image: 'https://www.marquesvendaspmg.shop/images/chester-inteiro-congelado-temperado-perdigao-4-kg-cx-6-pc.jpg', gtin: '7891515195274' },
+  { id: 3071, name: 'CHESTER INTEIRO CONGELADO TEMPERADO PERDIGÃO 4 KG', category: 'Derivados de Ave', price: 0, image: 'https://www.marquesvendaspmg.shop/images/chester-inteiro-congelado-temperado-perdigao-4-kg-cx-6-pc.jpg', gtin: '7891515195274' },
   { id: 3072, name: 'COSTELINHA SUÍNA COZIDA TEMPERADA SEM OSSO COM MOLHO BBQ ZIPPY FOODS 1,01 KILO', category: 'Derivados de Suíno', price: 73.96, image: 'https://www.marquesvendaspmg.shop/images/costelinha-suina-cozida-temperada-sem-osso-com-molho-bbq-zippy-foods-101-kg-cx-10-pct.webp', gtin: '0070341229088' },
   { id: 3073, name: 'CREME DE RICOTA IPANEMA 180 G', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/creme-de-ricota-ipanema-180-g-cx-18-un.webp', gtin: '7896114100605' },
   { id: 3074, name: 'CREME DE RICOTA LIGHT IPANEMA 180 G', category: 'Derivados de Leite', price: 4.66, image: 'https://www.marquesvendaspmg.shop/images/creme-de-ricota-light-ipanema-180-g-cx-18-un.webp', gtin: '7896114101213' },
@@ -3035,7 +3035,7 @@ const products = [
   { id: 3218, name: 'CHOCOLATE COBERTURA PEDAÇOS MEIO AMARGO GENUINE 2,05 KILO', category: 'Doces/Frutas', price: 0, image: 'https://www.marquesvendaspmg.shop/images/chocolate-cobertura-pedacos-meio-amargo-genuine-205-kg-cx-5-pct.webp', gtin: '7896036001820' },
   { id: 3219, name: 'COCA COLA MIÚDA LATA 220 ML (PCT 12 LT)', category: 'Bebidas', price: 36.29, image: 'https://www.marquesvendaspmg.shop/images/coca-cola-miuda-lata-220-ml-pct-12-lt.webp', gtin: '7894900010398' },
   { id: 3221, name: 'COSTELA BOVINA CONGELADA ROJÃO MINGA COM OSSO RAMAX 7 KG', category: 'Derivados de Bovino', price: 25.22, image: 'https://www.marquesvendaspmg.shop/images/costela-bovina-congelada-rojao-minga-com-osso-ramax-7-kg-cx-23-kg.webp' },
-  { id: 3223, name: 'COSTELINHA SUÍNA CONGELADA EM TIRAS COM OSSO PALMALI 1 KG', category: 'Derivados de Suíno', price: 20.25, image: 'https://www.marquesvendaspmg.shop/images/costelinha-suina-congelada-em-tiras-com-osso-palmali-1-kg-cx-18-kg.webp', gtin: '7897448400874' },
+  { id: 3223, name: 'COSTELINHA SUÍNA CONGELADA EM TIRAS COM OSSO PALMALI 1 KG', category: 'Derivados de Suíno', price: 20.92, image: 'https://www.marquesvendaspmg.shop/images/costelinha-suina-congelada-em-tiras-com-osso-palmali-1-kg-cx-18-kg.webp', gtin: '7897448400874' },
   { id: 3224, name: 'COXAS E SOBRECOXAS DE FRANGO CONGELADAS COM OSSO JAGUÁ (CX 20 KILO)', category: 'Derivados de Ave', price: 172.20, image: 'https://www.marquesvendaspmg.shop/images/coxas-e-sobrecoxas-de-frango-congeladas-com-osso-jagua-cx-20-kg.webp', gtin: '7908642805270' },
   { id: 3225, name: 'COXINHAS DAS ASAS DE FRANGO CONGELADAS JAGUÁ 1 KILO (CX 20 PCT)', category: 'Derivados de Ave', price: 233.70, image: 'https://www.marquesvendaspmg.shop/images/coxinhas-das-asas-de-frango-congeladas-jagua-1-kg-cx-20-pct.webp', gtin: '7898700567298' },
   { id: 3226, name: 'CREME CULINÁRIO 14% DE GORDURA SUPERMIX 1 KILO (CX 12 UN)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/creme-culinario-14-de-gordura-supermix-1-kg-cx-12-un.webp', gtin: '7898932481935' },
@@ -3062,7 +3062,7 @@ const products = [
   { id: 3247, name: 'POLPA DE MORANGO CONGELADA CANAÃ 102 G (CX 50 UN)', category: 'Doces/Frutas', price: 126.80, image: 'https://www.marquesvendaspmg.shop/images/polpa-de-morango-congelada-canaa-102-g-cx-50-un.webp', gtin: '7898130772101' },
   { id: 3248, name: 'PRESUNTO FATIADO JCW 1,7 KILO', category: 'Derivados de Suíno', price: 45.35, image: 'https://www.marquesvendaspmg.shop/images/presunto-fatiado-jcw-17-kg-cx-4-pct.webp', gtin: '7898239600770' },
   { id: 3249, name: 'PROVOLONE FATIADO PROCESSADO 184 FATIAS SCHREIBER 2,27 KILO', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/provolone-fatiado-processado-184-fatias-schreiber-227-kg-cx-8-pct.webp', gtin: '7898258813076' },
-  { id: 3250, name: 'TENDER SEM OSSO DEFUMADO FRIMESA 0.900 KG (900 GRAMAS)', category: 'Derivados de Suíno', price: 61.43, image: 'https://www.marquesvendaspmg.shop/images/tender-sem-osso-defumado-frimesa-850-g-cx-11-pct.webp', gtin: '7896275940720' },
+  { id: 3250, name: 'TENDER SEM OSSO DEFUMADO FRIMESA 0.900 KG (900 GRAMAS)', category: 'Derivados de Suíno', price: 0, image: 'https://www.marquesvendaspmg.shop/images/tender-sem-osso-defumado-frimesa-850-g-cx-11-pct.webp', gtin: '7896275940720' },
   { id: 3251, name: 'ANÉIS DE CEBOLA CONGELADOS PRÉ FRITOS EMPANADOS PRÉ FORMADOS BEM BRASIL 400 G (CX 20 PCT)', category: 'Derivados de Vegetal', price: 184.32, image: 'https://www.marquesvendaspmg.shop/images/aneis-de-cebola-congelados-pre-fritos-empanados-pre-formados-bem-brasil-400-g-cx-20-pct.webp', gtin: '7898921567688' },
   { id: 3252, name: 'AZEITONA PRETA SEM CAROÇO TOZZI BD 1,8 KILO', category: 'Derivados de Vegetal', price: 66.10, image: 'https://www.marquesvendaspmg.shop/images/azeitona-preta-sem-caroco-tozzi-bd-18-kg.png', gtin: '7898598811749' },
   { id: 3253, name: 'BARRIGA SUÍNA CONGELADA IMPERATRIZ 5.1 KG', category: 'Derivados de Suíno', price: 14.39, image: 'https://www.marquesvendaspmg.shop/images/barriga-suina-congelada-imperatriz-5-kg-cx-22-kg.webp' },
@@ -3073,13 +3073,13 @@ const products = [
   { id: 3261, name: 'FILÉ DE COXAS E SOBRECOXAS DE FRANGO CONGELADO LAR (CX 20 KILO)', category: 'Derivados de Ave', price: 238.62, image: 'https://www.marquesvendaspmg.shop/images/file-de-coxas-e-sobrecoxas-de-frango-congelado-lar-cx-20-kg.webp', gtin: '7896419721536' },
   { id: 3262, name: 'GENGIBRE EM CONSERVA TRADICIONAL OSARA 1,01 KILO', category: 'Orientais', price: 19.98, image: 'https://www.marquesvendaspmg.shop/images/gengibre-em-conserva-tradicional-osara-101-kg-cx-10-pct.webp', gtin: '7898971519057' },
   { id: 3263, name: 'KIBE DE CARNE BOVINA CONGELADO CONDESSA 1 KILO', category: 'Derivados de Bovino', price: 19.30, image: 'https://www.marquesvendaspmg.shop/images/kibe-de-carne-bovina-congelado-condessa-1-kg-cx-10-pct.webp', gtin: '7898955583524' },
-  { id: 3264, name: 'LEITE CONDENSADO "SEMIDESNATADO" ITALAC 395 G (CX 27 UN)', category: 'Derivados de Leite', price: 202.18, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-semidesnatado-italac-395-g-cx-27-un.webp', gtin: '7898080640413' },
+  { id: 3264, name: 'LEITE CONDENSADO "SEMIDESNATADO" ITALAC 395 G (CX 27 UN)', category: 'Derivados de Leite', price: 0, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-semidesnatado-italac-395-g-cx-27-un.webp', gtin: '7898080640413' },
   { id: 3265, name: 'LEITE DESNATADO JUSSARA 1 L (CX 12 UN)', category: 'Derivados de Leite', price: 65.51, image: 'https://www.marquesvendaspmg.shop/images/leite-desnatado-jussara-1-l-cx-12-un.webp', gtin: '7896283800818' },
   { id: 3266, name: 'LEITE SEMIDESNATADO JUSSARA 1 L (CX 12 UN)', category: 'Derivados de Leite', price: 65.51, image: 'https://www.marquesvendaspmg.shop/images/leite-semidesnatado-jussara-1-l-cx-12-un.webp', gtin: '7896283800825' },
   { id: 3267, name: 'MANTEIGA GRANDE COM SAL TIROLEZ 500 G', category: 'Derivados de Leite', price: 30.15, image: 'https://www.marquesvendaspmg.shop/images/manteiga-grande-com-sal-tirolez-500-g-cx-12-un.webp', gtin: '7896030519642' },
   { id: 3268, name: 'VINHO ARGENTINO BRANCO SECO FINO RIESLING FINCA TERRANOSTRA 750 ML (CX 12 UN)', category: 'Bebidas', price: 302.89, image: 'https://www.marquesvendaspmg.shop/images/vinho-argentino-branco-seco-fino-riesling-finca-terranostra-750-ml-cx-12-un.webp', gtin: '7898907346191' },
-  { id: 3269, name: 'VINHO CHILENO TINTO SECO FINO CABERNET SAUVIGNON RESERVADO FINCA PREMIADA DE LOS ANDES 750 ML (CX 12 UN)', category: 'Bebidas', price: 302.89, image: 'https://www.marquesvendaspmg.shop/images/vinho-chileno-tinto-seco-fino-cabernet-sauvignon-reservado-finca-premiada-de-los-andes-750-ml-cx-12-un.webp', gtin: '7898949172055' },
-  { id: 3270, name: 'VINHO CHILENO TINTO SECO FINO CABERNET SAUVIGNON VIÑAS DEL MAR 750 ML (CX 12 UN)', category: 'Bebidas', price: 302.89, image: 'https://www.marquesvendaspmg.shop/images/vinho-chileno-tinto-seco-fino-cabernet-sauvignon-vinas-del-mar-750-ml-cx-12-un.webp', gtin: '7809503500528' },
+  { id: 3269, name: 'VINHO CHILENO TINTO SECO FINO CABERNET SAUVIGNON RESERVADO FINCA PREMIADA DE LOS ANDES 750 ML (CX 12 UN)', category: 'Bebidas', price: 322.58, image: 'https://www.marquesvendaspmg.shop/images/vinho-chileno-tinto-seco-fino-cabernet-sauvignon-reservado-finca-premiada-de-los-andes-750-ml-cx-12-un.webp', gtin: '7898949172055' },
+  { id: 3270, name: 'VINHO CHILENO TINTO SECO FINO CABERNET SAUVIGNON VIÑAS DEL MAR 750 ML (CX 12 UN)', category: 'Bebidas', price: 322.58, image: 'https://www.marquesvendaspmg.shop/images/vinho-chileno-tinto-seco-fino-cabernet-sauvignon-vinas-del-mar-750-ml-cx-12-un.webp', gtin: '7809503500528' },
   { id: 3271, name: 'ASAS DE FRANGO CONGELADAS JAGUÁ (CX 20 KILO)', category: 'Derivados de Ave', price: 280.93, image: 'https://www.marquesvendaspmg.shop/images/asas-de-frango-congeladas-jagua-cx-20-kg.webp', gtin: '7908642804808' },
   { id: 3272, name: 'BATATA CONGELADA PRÉ FRITA COM CASCA RÚSTICA COATED MCCAIN 2,5 KILO (CX 6 PCT)', category: 'Derivados de Vegetal', price: 239.30, image: 'https://www.marquesvendaspmg.shop/images/batata-congelada-pre-frita-com-casca-rustica-coated-mccain-25-kg-cx-6-pct.webp', gtin: '7896105801009' },
   { id: 3273, name: 'BATATA PALITO CONGELADA PRÉ FRITA 9 MM CORTE TRADICIONAL MCCAIN 2,5 KILO (CX 6 PCT)', category: 'Derivados de Vegetal', price: 215.33, image: 'https://www.marquesvendaspmg.shop/images/batata-palito-congelada-pre-frita-9-mm-corte-tradicional-mccain-25-kg-cx-6-pct.webp', gtin: '6947043003138' },
@@ -3094,7 +3094,6 @@ const products = [
   { id: 3286, name: 'PÃO DE HAMBÚRGUER CONGELADO GERGELIM AL FORNO 300 G (CX 10 PCTS)', category: 'Farináceos', price: 95, image: 'https://www.marquesvendaspmg.shop/images/pao-de-hamburguer-congelado-gergelim-al-forno-300-g-cx-10-pcts.webp', gtin: '7898977371031' },
   { id: 3287, name: 'PÃO DE HAMBÚRGUER CONGELADO TRADICIONAL AL FORNO 300 G (CX 10 PCTS)', category: 'Farináceos', price: 89.99, image: 'https://www.marquesvendaspmg.shop/images/pao-de-hamburguer-congelado-tradicional-al-forno-300-g-cx-10-pcts.webp', gtin: '7898977371024' },
   { id: 3288, name: 'PRESUNTO FATIADO PAMPLONA 1 KILO', category: 'Derivados de Suíno', price: 38.21, image: 'https://www.marquesvendaspmg.shop/images/presunto-fatiado-pamplona-1-kg-cx-8-pct.webp', gtin: '7896716311034' },
-     // ... adicione todos os produtos até ID 3034
 ];
 
 // ========== DADOS DAS CIDADES ========== //
@@ -3335,6 +3334,16 @@ export async function getStaticProps({ params }) {
     revalidate: 3600
   };
 }
+
+const menuItemStyle = {
+  display: 'flex', alignItems: 'center', gap: '10px',
+  width: '100%', padding: '10px 12px',
+  backgroundColor: 'transparent', border: 'none',
+  borderRadius: '8px', fontSize: '14px',
+  fontWeight: '600', color: '#333',
+  cursor: 'pointer', textAlign: 'left'
+};
+
 export default function ProductPage({ 
   product: initialProduct,
   cart = [],
@@ -3356,6 +3365,13 @@ export default function ProductPage({
   const [userName, setUserName] = useState('');
   const [user, setUser] = useState(null);
   const { temEstoque, loading: loadingEstoque } = useEstoque();
+  // ========== FAVORITOS ========== //
+const [favorito, setFavorito] = useState(false);
+const [favoritos, setFavoritos] = useState([]);
+
+// ========== RECOMENDADOS ========== //
+const [recomendados, setRecomendados] = useState([]);
+const [loadingRecomendados, setLoadingRecomendados] = useState(true);
 
   useTrackUser();
 
@@ -3508,6 +3524,145 @@ useEffect(() => {
   
   return () => subscription?.unsubscribe();
 }, []);
+
+// ========== CARREGAR FAVORITOS (localStorage + Supabase) ========== //
+useEffect(() => {
+  const carregarFavoritos = async () => {
+    try {
+      const local = localStorage.getItem('favoritos');
+      if (local) {
+        const parsed = JSON.parse(local);
+        setFavoritos(parsed);
+        if (product?.id) setFavorito(parsed.some(f => f.id === product.id));
+      }
+
+      const { data: { user: u } } = await supabase.auth.getUser();
+      if (!u) return;
+
+      const { data } = await supabase
+        .from('favoritos')
+        .select('product_id')
+        .eq('user_id', u.id);
+
+      if (data) {
+        const ids = data.map(f => f.product_id);
+        setFavoritos(ids.map(id => ({ id })));
+        if (product?.id) setFavorito(ids.includes(product.id));
+      }
+    } catch (e) { console.error('Erro ao carregar favoritos:', e); }
+  };
+  carregarFavoritos();
+}, [product?.id]);
+
+// ========== TOGGLE FAVORITO ========== //
+const toggleFavorito = async () => {
+  if (!product?.id) return;
+
+  const existe = favorito;
+  let novo;
+  if (existe) {
+    novo = favoritos.filter(f => f.id !== product.id);
+  } else {
+    novo = [...favoritos, { id: product.id, name: product.name, price: product.price, image: product.image }];
+  }
+  setFavoritos(novo);
+  setFavorito(!existe);
+  localStorage.setItem('favoritos', JSON.stringify(novo));
+
+  try {
+    const { data: { user: u } } = await supabase.auth.getUser();
+    if (!u) return;
+    if (existe) {
+      await supabase.from('favoritos').delete()
+        .eq('user_id', u.id).eq('product_id', product.id);
+    } else {
+      await supabase.from('favoritos').insert({ user_id: u.id, product_id: product.id });
+    }
+  } catch (e) { console.error('Erro ao sincronizar favorito:', e); }
+};
+
+// ========== CARREGAR RECOMENDADOS (CLIQUES + CATEGORIA) ========== //
+useEffect(() => {
+  if (!product?.id) return;
+  setLoadingRecomendados(true);
+
+  const carregar = async () => {
+    try {
+      const { data: { user: u } } = await supabase.auth.getUser();
+
+      let recomendadosFinal = [];
+
+      // ===== CLIENTE COM HISTÓRICO DE CLIQUES =====
+      if (u) {
+        // Busca cliques dos últimos 30 dias
+        const { data: cliques } = await supabase
+          .from('cliques_produtos')
+          .select('produto_id, categoria')
+          .eq('user_id', u.id)
+          .gte('data_hora', new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString())
+          .order('data_hora', { ascending: false })
+          .limit(100);
+
+        if (cliques && cliques.length > 0) {
+          // Conta quantas vezes cada produto foi clicado
+          const contagem = {};
+          cliques.forEach(c => {
+            const id = Number(c.produto_id);
+            if (!isNaN(id)) {
+              contagem[id] = (contagem[id] || 0) + 1;
+            }
+          });
+
+          // Ordena por mais clicado (e exclui o produto atual)
+          const idsMaisClicados = Object.entries(contagem)
+            .sort((a, b) => b[1] - a[1])
+            .map(([id]) => Number(id))
+            .filter(id => id !== product.id);
+
+          // Pega os produtos que o usuário mais clicou
+          recomendadosFinal = products.filter(
+            p => idsMaisClicados.includes(p.id) && p.price > 0
+          );
+        }
+      }
+
+      // ===== COMPLETA COM MESMA CATEGORIA =====
+      if (recomendadosFinal.length < 8) {
+        const mesmaCategoria = products.filter(
+          p => p.category === product.category &&
+               p.id !== product.id &&
+               p.price > 0 &&
+               !recomendadosFinal.some(r => r.id === p.id)
+        );
+        recomendadosFinal = [...recomendadosFinal, ...mesmaCategoria];
+      }
+
+      // ===== SE AINDA FALTAR, COMPLETA COM CATEGORIAS VIZINHAS =====
+      if (recomendadosFinal.length < 8) {
+        const vizinhas = products.filter(
+          p => p.category !== product.category &&
+               p.id !== product.id &&
+               p.price > 0 &&
+               !recomendadosFinal.some(r => r.id === p.id)
+        ).sort(() => Math.random() - 0.5).slice(0, 8 - recomendadosFinal.length);
+        recomendadosFinal = [...recomendadosFinal, ...vizinhas];
+      }
+
+      // ===== EMBARALHA E LIMITA A 12 =====
+      recomendadosFinal = recomendadosFinal
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 12);
+
+      setRecomendados(recomendadosFinal);
+    } catch (e) {
+      console.error('Erro ao carregar recomendados:', e);
+    } finally {
+      setLoadingRecomendados(false);
+    }
+  };
+
+  carregar();
+}, [product?.id]);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -3950,30 +4105,21 @@ useEffect(() => {
               </div>
             )}
             
-            {/* BOTÕES DE NAVEGAÇÃO */}
-            <div style={styles.navButtons}>
-              <button 
-                className="product-nav-btn"
-                onClick={() => router.push('/')}
-              >
-                Página Inicial
-              </button>
-              <button 
-                className="product-nav-btn"
-                onClick={() => router.push('/produtos')}
-              >
-                Mais produtos
-              </button>
-              <button 
-                className="product-nav-btn-oferta"
-                onClick={() => router.push('/ofertas')}
-              >
-                🔥 Ofertas
-              </button>
-            </div>
-          </div>
-        </div>
-
+{/* BOTÕES DE NAVEGAÇÃO */}
+<div style={styles.navButtons}>
+  <button className="product-nav-btn" onClick={() => router.push('/')}>
+    Página Inicial
+  </button>
+  <button className="product-nav-btn" onClick={() => router.push('/produtos')}>
+    Mais produtos
+  </button>
+  <button className="product-nav-btn-oferta" onClick={() => router.push('/ofertas')}>
+    🔥 Ofertas
+  </button>
+</div>
+</div>
+</div>
+  
         {/* PRODUTO */}
         <div style={{
           ...styles.productContainer,
@@ -4014,14 +4160,36 @@ useEffect(() => {
 
           {/* INFORMAÇÕES DO PRODUTO */}
           <div style={styles.productInfo}>
-            <div style={styles.productNameContainer}>
-              <h1 style={styles.productName}>
-                {product.name}
-              </h1>
-              <div style={styles.pmgBrand}>
-                <span style={styles.pmgBadge}>PMG ATACADISTA</span>
-              </div>
-            </div>
+<div style={styles.productNameContainer}>
+  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+    <h1 style={{ ...styles.productName, flex: 1 }}>
+      {product.name}
+    </h1>
+    <button
+      onClick={toggleFavorito}
+      style={{
+        background: favorito ? '#FFEBEE' : '#f5f5f5',
+        border: favorito ? '2px solid #e53935' : '2px solid #ddd',
+        borderRadius: '50%',
+        width: '44px',
+        height: '44px',
+        fontSize: '20px',
+        cursor: 'pointer',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        transition: 'all 0.2s',
+        flexShrink: 0
+      }}
+      title={favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
+    >
+      {favorito ? '❤️' : '🤍'}
+    </button>
+  </div>
+  <div style={styles.pmgBrand}>
+    <span style={styles.pmgBadge}>PMG ATACADISTA</span>
+  </div>
+</div>
 
             <div style={styles.productCategory}>
               {product.category}
@@ -4467,31 +4635,262 @@ useEffect(() => {
   </div>
 </div>
 
-            {/* VANTAGENS */}
-            <div style={styles.advantagesSection}>
-              <h3 style={styles.sectionTitle}>🌟 Por que comprar na PMG ATACADISTA?</h3>
-              <div style={styles.advantagesList}>
-                <div className="product-advantage-item">
-                  <span style={styles.advantageIcon}>💰</span>
-                  Melhores preços de atacado
-                </div>
-                <div className="product-advantage-item">
-                  <span style={styles.advantageIcon}>⚡</span>
-                  Entrega rápida e confiável
-                </div>
-                <div className="product-advantage-item">
-                  <span style={styles.advantageIcon}>🎯</span>
-                  Atendimento especializado
-                </div>
-                <div className="product-advantage-item">
-                  <span style={styles.advantageIcon}>⭐</span>
-                  Produtos de qualidade
-                </div>
+{/* VANTAGENS */}
+<div style={styles.advantagesSection}>
+  <h3 style={styles.sectionTitle}>🌟 Por que comprar na PMG ATACADISTA?</h3>
+  <div style={styles.advantagesList}>
+    <div className="product-advantage-item">
+      <span style={styles.advantageIcon}>💰</span>
+      Melhores preços de atacado
+    </div>
+    <div className="product-advantage-item">
+      <span style={styles.advantageIcon}>⚡</span>
+      Entrega rápida e confiável
+    </div>
+    <div className="product-advantage-item">
+      <span style={styles.advantageIcon}>🎯</span>
+      Atendimento especializado
+    </div>
+    <div className="product-advantage-item">
+      <span style={styles.advantageIcon}>⭐</span>
+      Produtos de qualidade
+    </div>
+  </div>
+</div>
+
+{/* ========== PRODUTOS RECOMENDADOS ========== */}
+{recomendados.length > 0 && (
+  <section style={{ marginTop: '25px', position: 'relative' }}>
+    <h3 style={styles.sectionTitle}>🎯 Produtos Recomendados para Você</h3>
+
+    <div style={{ position: 'relative' }}>
+      {/* SETA ESQUERDA (desktop) */}
+      {!isMobile && (
+        <button
+          onClick={() => {
+            const el = document.getElementById('carrossel-recomendados');
+            if (el) el.scrollBy({ left: -400, behavior: 'smooth' });
+          }}
+          style={{
+            position: 'absolute',
+            left: '-12px',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            zIndex: 10,
+            width: '40px',
+            height: '40px',
+            borderRadius: '50%',
+            border: 'none',
+            backgroundColor: '#095400',
+            color: '#fff',
+            fontSize: '22px',
+            fontWeight: '700',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 4px 12px rgba(9, 84, 0, 0.35)',
+            transition: 'all 0.2s'
+          }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.backgroundColor = '#0a6d00';
+            e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.backgroundColor = '#095400';
+            e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
+          }}
+          title="Voltar"
+          aria-label="Voltar recomendações"
+        >
+          ‹
+        </button>
+      )}
+
+      {/* SETA DIREITA (desktop) */}
+      {!isMobile && (
+        <button
+          onClick={() => {
+            const el = document.getElementById('carrossel-recomendados');
+            if (el) el.scrollBy({ left: 400, behavior: 'smooth' });
+          }}
+          style={{
+            position: 'absolute',
+            right: '-12px',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            zIndex: 10,
+            width: '40px',
+            height: '40px',
+            borderRadius: '50%',
+            border: 'none',
+            backgroundColor: '#095400',
+            color: '#fff',
+            fontSize: '22px',
+            fontWeight: '700',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 4px 12px rgba(9, 84, 0, 0.35)',
+            transition: 'all 0.2s'
+          }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.backgroundColor = '#0a6d00';
+            e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.backgroundColor = '#095400';
+            e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
+          }}
+          title="Avançar"
+          aria-label="Avançar recomendações"
+        >
+          ›
+        </button>
+      )}
+
+      {/* CARROSSEL */}
+      <div
+        id="carrossel-recomendados"
+        style={{
+          display: 'flex',
+          gap: '14px',
+          overflowX: 'auto',
+          scrollSnapType: 'x mandatory',
+          paddingBottom: '10px',
+          paddingLeft: isMobile ? '0' : '20px',
+          paddingRight: isMobile ? '0' : '20px',
+          scrollbarWidth: 'none',
+          msOverflowStyle: 'none',
+          WebkitOverflowScrolling: 'touch'
+        }}
+      >
+        {recomendados.map(rec => (
+          <div
+            key={rec.id}
+            style={{
+              flex: isMobile ? '0 0 160px' : '0 0 200px',
+              minWidth: isMobile ? '160px' : '200px',
+              backgroundColor: '#fff',
+              borderRadius: '12px',
+              boxShadow: '0 3px 10px rgba(0,0,0,0.08)',
+              overflow: 'hidden',
+              scrollSnapAlign: 'start',
+              transition: 'transform 0.2s, box-shadow 0.2s',
+              display: 'flex',
+              flexDirection: 'column',
+              border: '1px solid #f0f0f0'
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.transform = 'translateY(-4px)';
+              e.currentTarget.style.boxShadow = '0 8px 22px rgba(0,0,0,0.14)';
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = '0 3px 10px rgba(0,0,0,0.08)';
+            }}
+          >
+            {/* ÁREA CLICÁVEL (imagem + nome + preço) */}
+            <div
+              onClick={() => {
+                // Registra o clique (fire-and-forget, não bloqueia a navegação)
+                if (user) {
+                  supabase
+                    .from('cliques_produtos')
+                    .insert({
+                      user_id: user.id,
+                      produto_id: String(rec.id),
+                      categoria: rec.category
+                    })
+                    .then(() => {})
+                    .catch((e) => console.error('Erro ao registrar clique:', e));
+                }
+                // Navega
+                window.location.href = `/produto/${rec.id}`;
+              }}
+              style={{ cursor: 'pointer', flex: 1 }}
+            >
+              <div style={{ position: 'relative' }}>
+                <img
+                  src={rec.image}
+                  alt={rec.name}
+                  style={{
+                    width: '100%',
+                    height: '120px',
+                    objectFit: 'cover',
+                    backgroundColor: '#fff',
+                    display: 'block'
+                  }}
+                  onError={(e) => { e.target.src = 'https://via.placeholder.com/200x120?text=Sem+Imagem'; }}
+                />
+              </div>
+              <div style={{ padding: '10px 12px 8px 12px' }}>
+                <p style={{
+                  margin: 0,
+                  fontSize: '12px',
+                  fontWeight: '600',
+                  color: '#333',
+                  lineHeight: '1.3',
+                  display: '-webkit-box',
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
+                  minHeight: '32px'
+                }}>
+                  {rec.name}
+                </p>
+                <p style={{
+                  margin: '8px 0 0',
+                  fontSize: '16px',
+                  fontWeight: '800',
+                  color: '#e53935',
+                  letterSpacing: '-0.3px'
+                }}>
+                  R$ {rec.price.toFixed(2)}
+                </p>
               </div>
             </div>
+
+            {/* BOTÃO ADICIONAR AO CARRINHO */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                addToCart(rec);
+                setShowAddedFeedback(true);
+                setTimeout(() => setShowAddedFeedback(false), 2000);
+              }}
+              style={{
+                margin: '0 10px 10px 10px',
+                padding: '9px',
+                backgroundColor: '#095400',
+                color: 'white',
+                border: 'none',
+                borderRadius: '8px',
+                fontSize: '12px',
+                fontWeight: '700',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '5px',
+                transition: 'background-color 0.2s'
+              }}
+              onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#0a6d00'}
+              onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#095400'}
+            >
+              🛒 Adicionar
+            </button>
           </div>
-        </div>
+        ))}
       </div>
+    </div>
+  </section>
+)}
+</div>
+</div>
+</div>
+
 
       {/* CARRINHO */}
       <Cart cart={cart} setCart={setCart} removeFromCart={removeFromCart} />
