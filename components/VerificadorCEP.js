@@ -10,6 +10,24 @@ const LS_KEY = 'pmg_cep_salvo';
 // 🚨 LIGA/DESLIGA OS AVISOS DE ALTA TEMPORADA
 const MODO_ALTA_TEMPORADA = true;
 
+// 🎄 BLOQUEIO DA SEMANA DO NATAL (21/12 a 25/12)
+// true = semana lotada, pula tudo dessa semana
+const BLOQUEAR_SEMANA_NATAL = true;
+
+// 🎆 BLOQUEIO DA SEMANA DO ANO NOVO (28/12 a 01/01)
+// true = semana lotada, pula tudo dessa semana
+const BLOQUEAR_SEMANA_ANO_NOVO = true;
+
+// 📅 Datas específicas sem entrega (feriados)
+const DATAS_BLOQUEADAS = [
+  '2026-12-25', // Natal (sexta)
+  '2027-01-01', // Ano Novo (sexta)
+];
+
+// Segunda-feira da semana do Natal e do Ano Novo (ano 2026/2027)
+const SEGUNDA_SEMANA_NATAL = '2026-12-21';
+const SEGUNDA_SEMANA_ANO_NOVO = '2026-12-28';
+
 const DIAS_SEMANA = {
   0: 'domingo',
   1: 'segunda-feira',
@@ -27,12 +45,51 @@ const CHAVE_DIA = {
   5: 'sexta',
 };
 
+// Helper: formata Date como 'YYYY-MM-DD' (local, sem fuso)
+function toISODate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+// Helper: retorna a segunda-feira da semana de uma data
+function segundaDaSemana(d) {
+  const dia = d.getDay();
+  const diff = dia === 0 ? 6 : dia - 1;
+  const seg = new Date(d);
+  seg.setDate(d.getDate() - diff);
+  seg.setHours(0, 0, 0, 0);
+  return seg;
+}
+
+// Helper: verifica se a data está em uma semana bloqueada
+function semanaBloqueada(d) {
+  const seg = toISODate(segundaDaSemana(d));
+  if (BLOQUEAR_SEMANA_NATAL && seg === SEGUNDA_SEMANA_NATAL) return true;
+  if (BLOQUEAR_SEMANA_ANO_NOVO && seg === SEGUNDA_SEMANA_ANO_NOVO) return true;
+  return false;
+}
+
+// Helper: verifica se a data é feriado
+function dataBloqueada(d) {
+  return DATAS_BLOQUEADAS.includes(toISODate(d));
+}
+
+// Helper: verifica se a data está em uma semana diferente da atual
+function ehProximaSemana(d) {
+  const agora = new Date();
+  const segAtual = segundaDaSemana(agora);
+  const segData = segundaDaSemana(d);
+  return segData.getTime() > segAtual.getTime();
+}
+
 function calcularProximaEntrega(dias) {
   const agora = new Date();
   const hoje = agora.getDay();
   const passouDas11h = agora.getHours() >= HORA_CORTE;
 
-  for (let offset = 1; offset <= 14; offset++) {
+  for (let offset = 1; offset <= 35; offset++) {
     const diaFuturo = (hoje + offset) % 7;
     const chave = CHAVE_DIA[diaFuturo];
     if (!chave) continue;
@@ -41,6 +98,12 @@ function calcularProximaEntrega(dias) {
     const dataEntrega = new Date(agora);
     dataEntrega.setDate(agora.getDate() + offset);
 
+    // 🚫 Pula semanas bloqueadas (Natal / Ano Novo)
+    if (semanaBloqueada(dataEntrega)) continue;
+
+    // 🎄 Pula feriados
+    if (dataBloqueada(dataEntrega)) continue;
+
     const dataPedido = new Date(dataEntrega);
     dataPedido.setDate(dataEntrega.getDate() - 1);
 
@@ -48,6 +111,10 @@ function calcularProximaEntrega(dias) {
 
     if (pedidoEhHoje && passouDas11h) continue;
     if (dataPedido < agora && !pedidoEhHoje) continue;
+
+    // Se o dia do pedido também está bloqueado (feriado ou semana), pula
+    if (dataBloqueada(dataPedido)) continue;
+    if (semanaBloqueada(dataPedido)) continue;
 
     const entregaEhAmanha =
       dataEntrega.toDateString() ===
@@ -61,6 +128,7 @@ function calcularProximaEntrega(dias) {
       nomeDiaPedido: DIAS_SEMANA[dataPedido.getDay()],
       pedidoEhHoje,
       entregaEhAmanha,
+      entregaProximaSemana: ehProximaSemana(dataEntrega),
     };
   }
 
@@ -222,7 +290,7 @@ export default function VerificadorCEP() {
   };
 
   // ============================================
-  // BANNER DE ALTA TEMPORADA (reutilizável)
+  // BANNER DE ALTA TEMPORADA
   // ============================================
   const BannerAltaTemporada = () => {
     if (!MODO_ALTA_TEMPORADA) return null;
@@ -493,28 +561,35 @@ export default function VerificadorCEP() {
           </div>
 
           {resultado.proximaEntrega ? (
-            resultado.pedidoEhHoje ? (
-              <div>
-                Faça seu pedido <span style={styles.destaque}>hoje até 11h</span> e receba{' '}
-                {resultado.entregaEhAmanha ? (
-                  <span style={styles.destaque}>amanhã ({resultado.nomeDiaEntrega})</span>
-                ) : (
-                  <span style={styles.destaque}>{resultado.nomeDiaEntrega}</span>
-                )}
-                .
-              </div>
-            ) : (
-              <div>
-                Faça seu pedido até{' '}
-                <span style={styles.destaque}>{resultado.nomeDiaPedido} às 11h</span> e receba{' '}
-                <span style={styles.destaque}>{resultado.nomeDiaEntrega}</span>.
-              </div>
-            )
+            (() => {
+              // 🆕 Monta o texto do dia de entrega conforme o cenário
+              const diaEntrega = resultado.entregaEhAmanha
+                ? `amanhã (${resultado.nomeDiaEntrega})`
+                : resultado.entregaProximaSemana
+                ? `${resultado.nomeDiaEntrega} (próxima semana)`
+                : resultado.nomeDiaEntrega;
+
+              if (resultado.pedidoEhHoje) {
+                return (
+                  <div>
+                    Faça seu pedido <span style={styles.destaque}>hoje até 11h</span> e receba{' '}
+                    <span style={styles.destaque}>{diaEntrega}</span>.
+                  </div>
+                );
+              }
+
+              return (
+                <div>
+                  Faça seu pedido até{' '}
+                  <span style={styles.destaque}>{resultado.nomeDiaPedido} às 11h</span> e receba{' '}
+                  <span style={styles.destaque}>{diaEntrega}</span>.
+                </div>
+              );
+            })()
           ) : (
             <div>Não conseguimos calcular a próxima entrega. Fale conosco no WhatsApp.</div>
           )}
 
-          {/* 🆕 Lembrete de dezembro/alta temporada (sempre aparece) */}
           {MODO_ALTA_TEMPORADA && (
             <div
               style={{
@@ -537,7 +612,6 @@ export default function VerificadorCEP() {
             </div>
           )}
 
-          {/* 🚨 Reforço extra quando o pedido é HOJE */}
           {MODO_ALTA_TEMPORADA && resultado.pedidoEhHoje && (
             <div
               style={{
@@ -582,7 +656,6 @@ export default function VerificadorCEP() {
             .
           </div>
 
-          {/* 🆕 Lembrete de dezembro também no "não encontrado" */}
           {MODO_ALTA_TEMPORADA && (
             <div
               style={{
