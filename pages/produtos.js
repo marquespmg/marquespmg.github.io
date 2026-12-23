@@ -6920,35 +6920,38 @@ if (contaBloqueada) {
   <>
     <style>{`
       .seg-card {
-        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        transition: border-color 0.25s ease;
       }
-      .seg-card:hover {
-        transform: scale(1.06);
-        box-shadow: 0 6px 20px rgba(9, 84, 0, 0.35);
-        z-index: 2;
+      #carrossel-segmentos::-webkit-scrollbar {
+        display: none;
       }
-      .seg-card:active {
-        transform: scale(0.98);
-      }
-      .seg-card.ativo {
-        transform: scale(1.03);
-      }
-      .seg-card.ativo:hover {
-        transform: scale(1.08);
+      #carrossel-segmentos {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
       }
     `}</style>
 
-    <div style={{
-      margin: windowWidth > 768 ? '20px 0' : '15px 0',
-      display: 'flex',
-      gap: '12px',
-      overflowX: 'auto',
-      scrollSnapType: 'x mandatory',
-      paddingBottom: '8px',
-      scrollbarWidth: 'none',
-      msOverflowStyle: 'none',
-      WebkitOverflowScrolling: 'touch'
-    }}>
+    <div
+      id="carrossel-segmentos"
+      style={{
+        margin: windowWidth > 768 ? '20px 0' : '15px 0',
+        display: 'flex',
+        gap: '12px',
+        overflowX: 'auto',
+        scrollSnapType: 'x mandatory',
+        paddingBottom: '8px',
+        paddingLeft: windowWidth > 768 ? '0' : '15px',
+        paddingRight: windowWidth > 768 ? '0' : '15px',
+        scrollbarWidth: 'none',
+        msOverflowStyle: 'none',
+        WebkitOverflowScrolling: 'touch',
+        scrollBehavior: 'smooth',
+        ...(windowWidth <= 768 && {
+          marginLeft: '-10px',
+          marginRight: '-10px'
+        })
+      }}
+    >
       {Object.entries(segmentos).map(([key, seg]) => {
         const ativo = segmentoSelecionado === key;
         return (
@@ -6962,7 +6965,7 @@ if (contaBloqueada) {
             style={{
               flex: windowWidth > 768 ? '1 1 0' : '0 0 160px',
               minWidth: windowWidth > 768 ? '0' : '160px',
-              height: windowWidth > 768 ? '130px' : '100px',
+              height: windowWidth > 768 ? '100px' : '80px',
               borderRadius: '12px',
               border: ativo ? '3px solid #095400' : '3px solid transparent',
               backgroundImage: `url(${seg.imagem})`,
@@ -6974,9 +6977,6 @@ if (contaBloqueada) {
               position: 'relative',
               overflow: 'hidden',
               scrollSnapAlign: 'start',
-              boxShadow: ativo
-                ? '0 4px 16px rgba(9, 84, 0, 0.35)'
-                : '0 2px 8px rgba(0,0,0,0.12)',
               padding: 0
             }}
             title={seg.nome}
