@@ -4681,6 +4681,16 @@ useEffect(() => {
 {/* ========== PRODUTOS RECOMENDADOS ========== */}
 {recomendados.length > 0 && (
   <section style={{ marginTop: '25px', position: 'relative' }}>
+    <style>{`
+      #carrossel-recomendados::-webkit-scrollbar {
+        display: none;
+      }
+      #carrossel-recomendados {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    `}</style>
+
     <h3 style={styles.sectionTitle}>🎯 Produtos Recomendados para Você</h3>
 
     <div style={{ position: 'relative' }}>
@@ -4814,19 +4824,6 @@ useEffect(() => {
             {/* ÁREA CLICÁVEL (imagem + nome + preço) */}
             <div
               onClick={() => {
-                // Registra o clique (fire-and-forget, não bloqueia a navegação)
-                if (user) {
-                  supabase
-                    .from('cliques_produtos')
-                    .insert({
-                      user_id: user.id,
-                      produto_id: String(rec.id),
-                      categoria: rec.category
-                    })
-                    .then(() => {})
-                    .catch((e) => console.error('Erro ao registrar clique:', e));
-                }
-                // Navega
                 window.location.href = `/produto/${rec.id}`;
               }}
               style={{ cursor: 'pointer', flex: 1 }}
