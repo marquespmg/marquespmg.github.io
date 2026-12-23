@@ -3492,6 +3492,26 @@ const getPrecoComOferta = (produto) => {
     loadDeliveryData();
   }, []);
 
+// ========== REGISTRAR VISUALIZAÇÃO DO PRODUTO ========== //
+useEffect(() => {
+  if (!product?.id || !user?.id) return;
+
+  // Evita registrar 2x o mesmo produto na mesma sessão (opcional)
+  const chave = `viewed_${product.id}`;
+  if (sessionStorage.getItem(chave)) return;
+  sessionStorage.setItem(chave, '1');
+
+  supabase
+    .from('cliques_produtos')
+    .insert({
+      user_id: user.id,
+      produto_id: String(product.id),
+      categoria: product.category
+    })
+    .then(() => {})
+    .catch((e) => console.error('Erro ao registrar visualização:', e));
+}, [product?.id, user?.id]);
+
 // ========== CARREGAR NOME DO USUÁRIO DA TABELA ========== //
 useEffect(() => {
   const carregarNomeUsuario = async () => {
