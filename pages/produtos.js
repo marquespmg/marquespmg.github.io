@@ -5178,6 +5178,7 @@ const toggleFavorito = async (product) => {
 // ========== SEGMENTOS ========== //
 const [segmentos, setSegmentos] = useState({});
 const [segmentoSelecionado, setSegmentoSelecionado] = useState(null);
+const [subcategoriaSelecionada, setSubcategoriaSelecionada] = useState(null);
 
 useEffect(() => {
   const loadSegmentos = async () => {
@@ -5194,6 +5195,11 @@ useEffect(() => {
   };
   loadSegmentos();
 }, []);
+
+// Sempre que o segmento mudar, limpa a subcategoria
+useEffect(() => {
+  setSubcategoriaSelecionada(null);
+}, [segmentoSelecionado]);
 
 // ✅ Função para carregar carrinho do Supabase quando usuário logar
 const loadCartFromSupabase = async (userId) => {
@@ -5263,13 +5269,41 @@ const filteredProducts = uniqueProducts
 
     // ========== SE HÁ SEGMENTO SELECIONADO ==========
     if (segmentoSelecionado && segmentos[segmentoSelecionado]) {
-      const idsDoSegmento = segmentos[segmentoSelecionado].ids || [];
+      const seg = segmentos[segmentoSelecionado];
+
+      // ===== SE HÁ SUBCATEGORIA SELECIONADA =====
+      if (
+        subcategoriaSelecionada &&
+        seg.subcategorias &&
+        seg.subcategorias[subcategoriaSelecionada]
+      ) {
+        const idsDaSub = seg.subcategorias[subcategoriaSelecionada].ids || [];
+        const pertenceSub = idsDaSub.includes(product.id);
+
+        if (!pertenceSub) return false;
+
+        // Se também há busca, filtra por nome/id dentro da subcategoria
+        if (searchTermTrimmed !== '') {
+          const searchNormalizado = normalizar(searchTermTrimmed);
+          const productNameNormalizado = normalizar(product.name);
+          const matchesIdSite = product.id.toString() === searchTermTrimmed;
+          const idPMG = productMap[product.id];
+          const matchesIdPMG = idPMG && idPMG.toString() === searchTermTrimmed;
+          const matchesName = productNameNormalizado.includes(searchNormalizado);
+          const marcaNormalizada = normalizar(marcasMap[product.id] || '');
+          const matchesMarca = marcaNormalizada.includes(searchNormalizado);
+          return matchesIdSite || matchesIdPMG || matchesName || matchesMarca;
+        }
+
+        return true;
+      }
+
+      // ===== SEM SUBCATEGORIA: filtra pelo segmento inteiro =====
+      const idsDoSegmento = seg.ids || [];
       const pertenceAo = idsDoSegmento.includes(product.id);
 
-      // Se não pertence ao segmento, já elimina
       if (!pertenceAo) return false;
 
-      // Se também há busca, filtra por nome/id dentro do segmento
       if (searchTermTrimmed !== '') {
         const searchNormalizado = normalizar(searchTermTrimmed);
         const productNameNormalizado = normalizar(product.name);
@@ -6986,67 +7020,160 @@ if (contaBloqueada) {
     </div>
   </>
 )}
+
 {/* ========== CABEÇALHO DO SEGMENTO ATIVO ========== */}
 {segmentoSelecionado && segmentos[segmentoSelecionado] && (
-  <div style={{
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    gap: '10px',
-    backgroundColor: '#E8F5E9',
-    border: '2px solid #095400',
-    borderRadius: '10px',
-    padding: windowWidth > 768 ? '14px 20px' : '12px 15px',
-    margin: windowWidth > 768 ? '15px 0' : '10px 0'
-  }}>
-    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-      <span style={{ fontSize: '20px' }}>🎯</span>
-      <div>
-        <p style={{
-          margin: 0,
-          fontWeight: '700',
-          color: '#095400',
-          fontSize: windowWidth > 768 ? '16px' : '14px'
-        }}>
-          Produtos para {segmentos[segmentoSelecionado].nome}
-        </p>
-        <p style={{
-          margin: '2px 0 0',
-          fontSize: windowWidth > 768 ? '12px' : '11px',
-          color: '#2E7D32'
-        }}>
-          {filteredProducts.length} {filteredProducts.length === 1 ? 'produto encontrado' : 'produtos encontrados'}
-        </p>
+  <>
+    <div style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: '10px',
+      backgroundColor: '#E8F5E9',
+      border: '2px solid #095400',
+      borderRadius: '10px',
+      padding: windowWidth > 768 ? '14px 20px' : '12px 15px',
+      margin: windowWidth > 768 ? '15px 0 10px 0' : '10px 0 8px 0'
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <span style={{ fontSize: '20px' }}>🎯</span>
+        <div>
+          <p style={{
+            margin: 0,
+            fontWeight: '700',
+            color: '#095400',
+            fontSize: windowWidth > 768 ? '16px' : '14px'
+          }}>
+            Produtos para {segmentos[segmentoSelecionado].nome}
+          </p>
+          <p style={{
+            margin: '2px 0 0',
+            fontSize: windowWidth > 768 ? '12px' : '11px',
+            color: '#2E7D32'
+          }}>
+            {filteredProducts.length} {filteredProducts.length === 1 ? 'produto encontrado' : 'produtos encontrados'}
+          </p>
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        {/* Botão "Ver todo o segmento" (só aparece se tem subcategoria) */}
+        {subcategoriaSelecionada && (
+          <button
+            onClick={() => {
+              setSubcategoriaSelecionada(null);
+              setCurrentPage(1);
+            }}
+            style={{
+              backgroundColor: '#fff',
+              color: '#095400',
+              border: '2px solid #095400',
+              padding: windowWidth > 768 ? '8px 18px' : '7px 14px',
+              borderRadius: '20px',
+              fontSize: windowWidth > 768 ? '13px' : '12px',
+              fontWeight: '700',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              whiteSpace: 'nowrap',
+              transition: 'all 0.2s'
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.backgroundColor = '#095400';
+              e.currentTarget.style.color = '#fff';
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.backgroundColor = '#fff';
+              e.currentTarget.style.color = '#095400';
+            }}
+          >
+            ← Ver todo o segmento
+          </button>
+        )}
+
+        {/* Botão "Ver todas as categorias" */}
+        <button
+          onClick={() => {
+            setSegmentoSelecionado(null);
+            setSubcategoriaSelecionada(null);
+            setCurrentPage(1);
+          }}
+          style={{
+            backgroundColor: '#095400',
+            color: 'white',
+            border: 'none',
+            padding: windowWidth > 768 ? '8px 18px' : '7px 14px',
+            borderRadius: '20px',
+            fontSize: windowWidth > 768 ? '13px' : '12px',
+            fontWeight: '700',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            whiteSpace: 'nowrap',
+            transition: 'all 0.2s'
+          }}
+          onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#0a6d00'}
+          onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#095400'}
+        >
+          ✕ Ver todas as categorias
+        </button>
       </div>
     </div>
 
-    <button
-      onClick={() => {
-        setSegmentoSelecionado(null);
-        setCurrentPage(1);
-      }}
-      style={{
-        backgroundColor: '#095400',
-        color: 'white',
-        border: 'none',
-        padding: windowWidth > 768 ? '8px 18px' : '7px 14px',
-        borderRadius: '20px',
-        fontSize: windowWidth > 768 ? '13px' : '12px',
-        fontWeight: '700',
-        cursor: 'pointer',
+    {/* ========== SUBCATEGORIAS DO SEGMENTO ========== */}
+    {segmentos[segmentoSelecionado].subcategorias && (
+      <div style={{
         display: 'flex',
-        alignItems: 'center',
-        gap: '6px',
-        whiteSpace: 'nowrap',
-        transition: 'all 0.2s'
-      }}
-      onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#0a6d00'}
-      onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#095400'}
-    >
-      ✕ Ver todas as categorias
-    </button>
-  </div>
+        flexWrap: 'wrap',
+        gap: '8px',
+        margin: windowWidth > 768 ? '10px 0 15px 0' : '8px 0 12px 0'
+      }}>
+        {Object.entries(segmentos[segmentoSelecionado].subcategorias).map(([key, sub]) => {
+          const ativa = subcategoriaSelecionada === key;
+          const temIds = sub.ids && sub.ids.length > 0;
+
+          return (
+            <button
+              key={key}
+              onClick={() => {
+                setSubcategoriaSelecionada(ativa ? null : key);
+                setCurrentPage(1);
+              }}
+              disabled={!temIds}
+              style={{
+                backgroundColor: ativa ? '#095400' : '#fff',
+                color: ativa ? '#fff' : (temIds ? '#333' : '#bbb'),
+                border: ativa ? '2px solid #095400' : '2px solid #ddd',
+                borderRadius: '20px',
+                padding: windowWidth > 768 ? '8px 16px' : '6px 12px',
+                fontSize: windowWidth > 768 ? '13px' : '12px',
+                fontWeight: '600',
+                cursor: temIds ? 'pointer' : 'not-allowed',
+                transition: 'all 0.2s',
+                whiteSpace: 'nowrap',
+                opacity: temIds ? 1 : 0.6
+              }}
+              title={temIds ? `Filtrar por ${sub.nome}` : 'Subcategoria sem produtos ainda'}
+            >
+              {sub.nome}
+              {temIds && (
+                <span style={{
+                  marginLeft: '6px',
+                  fontSize: '11px',
+                  opacity: 0.8
+                }}>
+                  ({sub.ids.length})
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    )}
+  </>
 )}
 
         <div style={styles.searchBar}>
