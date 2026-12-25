@@ -3647,7 +3647,7 @@ useEffect(() => {
       }
 
       // ===== COMPLETA COM MESMA CATEGORIA =====
-      if (recomendadosFinal.length < 8) {
+      if (recomendadosFinal.length < 40) {
         const mesmaCategoria = products.filter(
           p => p.category === product.category &&
                p.id !== product.id &&
@@ -3658,20 +3658,20 @@ useEffect(() => {
       }
 
       // ===== SE AINDA FALTAR, COMPLETA COM CATEGORIAS VIZINHAS =====
-      if (recomendadosFinal.length < 8) {
+      if (recomendadosFinal.length < 40) {
         const vizinhas = products.filter(
           p => p.category !== product.category &&
                p.id !== product.id &&
                p.price > 0 &&
                !recomendadosFinal.some(r => r.id === p.id)
-        ).sort(() => Math.random() - 0.5).slice(0, 8 - recomendadosFinal.length);
+        ).sort(() => Math.random() - 0.5).slice(0, 40 - recomendadosFinal.length);
         recomendadosFinal = [...recomendadosFinal, ...vizinhas];
       }
 
       // ===== EMBARALHA E LIMITA A 12 =====
       recomendadosFinal = recomendadosFinal
         .sort(() => Math.random() - 0.5)
-        .slice(0, 12);
+        .slice(0, 40);
 
       setRecomendados(recomendadosFinal);
     } catch (e) {
@@ -4374,6 +4374,234 @@ useEffect(() => {
   </div>
 )}
 
+{/* ========== PRODUTOS RECOMENDADOS ========== */}
+{recomendados.length > 0 && (
+  <section style={{ marginTop: '25px', position: 'relative' }}>
+    <style>{`
+      #carrossel-recomendados::-webkit-scrollbar {
+        display: none;
+      }
+      #carrossel-recomendados {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    `}</style>
+
+    <h3 style={styles.sectionTitle}>🎯 Produtos Recomendados para Você</h3>
+
+    <div style={{ position: 'relative' }}>
+      {/* SETA ESQUERDA (desktop) */}
+      {!isMobile && (
+        <button
+          onClick={() => {
+            const el = document.getElementById('carrossel-recomendados');
+            if (el) el.scrollBy({ left: -400, behavior: 'smooth' });
+          }}
+          style={{
+            position: 'absolute',
+            left: '-12px',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            zIndex: 10,
+            width: '40px',
+            height: '40px',
+            borderRadius: '50%',
+            border: 'none',
+            backgroundColor: '#095400',
+            color: '#fff',
+            fontSize: '22px',
+            fontWeight: '700',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 4px 12px rgba(9, 84, 0, 0.35)',
+            transition: 'all 0.2s'
+          }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.backgroundColor = '#0a6d00';
+            e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.backgroundColor = '#095400';
+            e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
+          }}
+          title="Voltar"
+          aria-label="Voltar recomendações"
+        >
+          ‹
+        </button>
+      )}
+
+      {/* SETA DIREITA (desktop) */}
+      {!isMobile && (
+        <button
+          onClick={() => {
+            const el = document.getElementById('carrossel-recomendados');
+            if (el) el.scrollBy({ left: 400, behavior: 'smooth' });
+          }}
+          style={{
+            position: 'absolute',
+            right: '-12px',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            zIndex: 10,
+            width: '40px',
+            height: '40px',
+            borderRadius: '50%',
+            border: 'none',
+            backgroundColor: '#095400',
+            color: '#fff',
+            fontSize: '22px',
+            fontWeight: '700',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 4px 12px rgba(9, 84, 0, 0.35)',
+            transition: 'all 0.2s'
+          }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.backgroundColor = '#0a6d00';
+            e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.backgroundColor = '#095400';
+            e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
+          }}
+          title="Avançar"
+          aria-label="Avançar recomendações"
+        >
+          ›
+        </button>
+      )}
+
+      {/* CARROSSEL */}
+      <div
+        id="carrossel-recomendados"
+        style={{
+          display: 'flex',
+          gap: '14px',
+          overflowX: 'auto',
+          scrollSnapType: 'x mandatory',
+          paddingBottom: '10px',
+          paddingLeft: isMobile ? '0' : '20px',
+          paddingRight: isMobile ? '0' : '20px',
+          scrollbarWidth: 'none',
+          msOverflowStyle: 'none',
+          WebkitOverflowScrolling: 'touch'
+        }}
+      >
+        {recomendados.map(rec => (
+          <div
+            key={rec.id}
+            style={{
+              flex: isMobile ? '0 0 160px' : '0 0 200px',
+              minWidth: isMobile ? '160px' : '200px',
+              backgroundColor: '#fff',
+              borderRadius: '12px',
+              boxShadow: '0 3px 10px rgba(0,0,0,0.08)',
+              overflow: 'hidden',
+              scrollSnapAlign: 'start',
+              transition: 'transform 0.2s, box-shadow 0.2s',
+              display: 'flex',
+              flexDirection: 'column',
+              border: '1px solid #f0f0f0'
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.transform = 'translateY(-4px)';
+              e.currentTarget.style.boxShadow = '0 8px 22px rgba(0,0,0,0.14)';
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = '0 3px 10px rgba(0,0,0,0.08)';
+            }}
+          >
+            {/* ÁREA CLICÁVEL (imagem + nome + preço) */}
+            <div
+              onClick={() => {
+                window.location.href = `/produto/${rec.id}`;
+              }}
+              style={{ cursor: 'pointer', flex: 1 }}
+            >
+              <div style={{ position: 'relative' }}>
+                <img
+                  src={rec.image}
+                  alt={rec.name}
+                  style={{
+                    width: '100%',
+                    height: '120px',
+                    objectFit: 'cover',
+                    backgroundColor: '#fff',
+                    display: 'block'
+                  }}
+                  onError={(e) => { e.target.src = 'https://via.placeholder.com/200x120?text=Sem+Imagem'; }}
+                />
+              </div>
+              <div style={{ padding: '10px 12px 8px 12px' }}>
+                <p style={{
+                  margin: 0,
+                  fontSize: '12px',
+                  fontWeight: '600',
+                  color: '#333',
+                  lineHeight: '1.3',
+                  display: '-webkit-box',
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
+                  minHeight: '32px'
+                }}>
+                  {rec.name}
+                </p>
+                <p style={{
+                  margin: '8px 0 0',
+                  fontSize: '16px',
+                  fontWeight: '800',
+                  color: '#e53935',
+                  letterSpacing: '-0.3px'
+                }}>
+                  R$ {rec.price.toFixed(2)}
+                </p>
+              </div>
+            </div>
+
+            {/* BOTÃO ADICIONAR AO CARRINHO */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                addToCart(rec);
+                setShowAddedFeedback(true);
+                setTimeout(() => setShowAddedFeedback(false), 2000);
+              }}
+              style={{
+                margin: '0 10px 10px 10px',
+                padding: '9px',
+                backgroundColor: '#095400',
+                color: 'white',
+                border: 'none',
+                borderRadius: '8px',
+                fontSize: '12px',
+                fontWeight: '700',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '5px',
+                transition: 'background-color 0.2s'
+              }}
+              onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#0a6d00'}
+              onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#095400'}
+            >
+              🛒 Adicionar
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+</div>
+
 {/* 🔥🔥🔥 DESCRIÇÃO COM IA - SEM REFERÊNCIAS A IA 🔥🔥🔥 */}
 <div style={styles.descriptionSection}>
   <h2 style={styles.sectionTitle}>
@@ -4677,237 +4905,8 @@ useEffect(() => {
     </div>
   </div>
 </div>
-
-{/* ========== PRODUTOS RECOMENDADOS ========== */}
-{recomendados.length > 0 && (
-  <section style={{ marginTop: '25px', position: 'relative' }}>
-    <style>{`
-      #carrossel-recomendados::-webkit-scrollbar {
-        display: none;
-      }
-      #carrossel-recomendados {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-      }
-    `}</style>
-
-    <h3 style={styles.sectionTitle}>🎯 Produtos Recomendados para Você</h3>
-
-    <div style={{ position: 'relative' }}>
-      {/* SETA ESQUERDA (desktop) */}
-      {!isMobile && (
-        <button
-          onClick={() => {
-            const el = document.getElementById('carrossel-recomendados');
-            if (el) el.scrollBy({ left: -400, behavior: 'smooth' });
-          }}
-          style={{
-            position: 'absolute',
-            left: '-12px',
-            top: '50%',
-            transform: 'translateY(-50%)',
-            zIndex: 10,
-            width: '40px',
-            height: '40px',
-            borderRadius: '50%',
-            border: 'none',
-            backgroundColor: '#095400',
-            color: '#fff',
-            fontSize: '22px',
-            fontWeight: '700',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 4px 12px rgba(9, 84, 0, 0.35)',
-            transition: 'all 0.2s'
-          }}
-          onMouseOver={(e) => {
-            e.currentTarget.style.backgroundColor = '#0a6d00';
-            e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
-          }}
-          onMouseOut={(e) => {
-            e.currentTarget.style.backgroundColor = '#095400';
-            e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
-          }}
-          title="Voltar"
-          aria-label="Voltar recomendações"
-        >
-          ‹
-        </button>
-      )}
-
-      {/* SETA DIREITA (desktop) */}
-      {!isMobile && (
-        <button
-          onClick={() => {
-            const el = document.getElementById('carrossel-recomendados');
-            if (el) el.scrollBy({ left: 400, behavior: 'smooth' });
-          }}
-          style={{
-            position: 'absolute',
-            right: '-12px',
-            top: '50%',
-            transform: 'translateY(-50%)',
-            zIndex: 10,
-            width: '40px',
-            height: '40px',
-            borderRadius: '50%',
-            border: 'none',
-            backgroundColor: '#095400',
-            color: '#fff',
-            fontSize: '22px',
-            fontWeight: '700',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 4px 12px rgba(9, 84, 0, 0.35)',
-            transition: 'all 0.2s'
-          }}
-          onMouseOver={(e) => {
-            e.currentTarget.style.backgroundColor = '#0a6d00';
-            e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
-          }}
-          onMouseOut={(e) => {
-            e.currentTarget.style.backgroundColor = '#095400';
-            e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
-          }}
-          title="Avançar"
-          aria-label="Avançar recomendações"
-        >
-          ›
-        </button>
-      )}
-
-      {/* CARROSSEL */}
-      <div
-        id="carrossel-recomendados"
-        style={{
-          display: 'flex',
-          gap: '14px',
-          overflowX: 'auto',
-          scrollSnapType: 'x mandatory',
-          paddingBottom: '10px',
-          paddingLeft: isMobile ? '0' : '20px',
-          paddingRight: isMobile ? '0' : '20px',
-          scrollbarWidth: 'none',
-          msOverflowStyle: 'none',
-          WebkitOverflowScrolling: 'touch'
-        }}
-      >
-        {recomendados.map(rec => (
-          <div
-            key={rec.id}
-            style={{
-              flex: isMobile ? '0 0 160px' : '0 0 200px',
-              minWidth: isMobile ? '160px' : '200px',
-              backgroundColor: '#fff',
-              borderRadius: '12px',
-              boxShadow: '0 3px 10px rgba(0,0,0,0.08)',
-              overflow: 'hidden',
-              scrollSnapAlign: 'start',
-              transition: 'transform 0.2s, box-shadow 0.2s',
-              display: 'flex',
-              flexDirection: 'column',
-              border: '1px solid #f0f0f0'
-            }}
-            onMouseOver={(e) => {
-              e.currentTarget.style.transform = 'translateY(-4px)';
-              e.currentTarget.style.boxShadow = '0 8px 22px rgba(0,0,0,0.14)';
-            }}
-            onMouseOut={(e) => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 3px 10px rgba(0,0,0,0.08)';
-            }}
-          >
-            {/* ÁREA CLICÁVEL (imagem + nome + preço) */}
-            <div
-              onClick={() => {
-                window.location.href = `/produto/${rec.id}`;
-              }}
-              style={{ cursor: 'pointer', flex: 1 }}
-            >
-              <div style={{ position: 'relative' }}>
-                <img
-                  src={rec.image}
-                  alt={rec.name}
-                  style={{
-                    width: '100%',
-                    height: '120px',
-                    objectFit: 'cover',
-                    backgroundColor: '#fff',
-                    display: 'block'
-                  }}
-                  onError={(e) => { e.target.src = 'https://via.placeholder.com/200x120?text=Sem+Imagem'; }}
-                />
-              </div>
-              <div style={{ padding: '10px 12px 8px 12px' }}>
-                <p style={{
-                  margin: 0,
-                  fontSize: '12px',
-                  fontWeight: '600',
-                  color: '#333',
-                  lineHeight: '1.3',
-                  display: '-webkit-box',
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: 'vertical',
-                  overflow: 'hidden',
-                  minHeight: '32px'
-                }}>
-                  {rec.name}
-                </p>
-                <p style={{
-                  margin: '8px 0 0',
-                  fontSize: '16px',
-                  fontWeight: '800',
-                  color: '#e53935',
-                  letterSpacing: '-0.3px'
-                }}>
-                  R$ {rec.price.toFixed(2)}
-                </p>
-              </div>
-            </div>
-
-            {/* BOTÃO ADICIONAR AO CARRINHO */}
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                addToCart(rec);
-                setShowAddedFeedback(true);
-                setTimeout(() => setShowAddedFeedback(false), 2000);
-              }}
-              style={{
-                margin: '0 10px 10px 10px',
-                padding: '9px',
-                backgroundColor: '#095400',
-                color: 'white',
-                border: 'none',
-                borderRadius: '8px',
-                fontSize: '12px',
-                fontWeight: '700',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '5px',
-                transition: 'background-color 0.2s'
-              }}
-              onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#0a6d00'}
-              onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#095400'}
-            >
-              🛒 Adicionar
-            </button>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-)}
 </div>
 </div>
-</div>
-
 
       {/* CARRINHO */}
       <Cart cart={cart} setCart={setCart} removeFromCart={removeFromCart} />
@@ -5395,7 +5394,7 @@ const styles = {
   },
   
   descriptionSection: {
-    marginTop: '10px'
+    marginTop: '10px',
   },
   
   sectionTitle: {
@@ -5416,7 +5415,7 @@ const styles = {
     backgroundColor: '#f8f9fa',
     padding: '15px',
     borderRadius: '8px',
-    border: '1px solid #e9ecef'
+    border: '1px solid #e9ecef',
   },
 
   regionsContainer: {
