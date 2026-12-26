@@ -1,58 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Página Principal -->
+  
+  <!-- ========== PÁGINAS PRINCIPAIS ========== -->
+  
   <url>
     <loc>https://www.marquesvendaspmg.shop/</loc>
-    <lastmod>2024-12-19</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   
-  <!-- Página de Ofertas -->
+  <url>
+    <loc>https://www.marquesvendaspmg.shop/app</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
   <url>
     <loc>https://www.marquesvendaspmg.shop/ofertas</loc>
-    <lastmod>2024-12-19</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   
-  <!-- Página de Produtos -->
   <url>
     <loc>https://www.marquesvendaspmg.shop/produtos</loc>
-    <lastmod>2024-12-19</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   
-  <!-- Página de Indicações -->
   <url>
-    <loc>https://www.marquesvendaspmg.shop/indicacoes</loc>
-    <lastmod>2024-12-19</lastmod>
+    <loc>https://www.marquesvendaspmg.shop/pmg-operacao</loc>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   
-  <!-- Página Quem Somos -->
   <url>
     <loc>https://www.marquesvendaspmg.shop/quem-somos</loc>
-    <lastmod>2024-12-19</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   
-  <!-- Política de Privacidade -->
+  <url>
+    <loc>https://www.marquesvendaspmg.shop/indicacoes</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.marquesvendaspmg.shop/food-news</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <!-- ========== BIBLIOTECA DE EBOOKS ========== -->
+  
+  <url>
+    <loc>https://www.marquesvendaspmg.shop/ebook</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Ebook 1: Guia Técnico Carne Desfiada Alfama -->
+  <url>
+    <loc>https://www.marquesvendaspmg.shop/ebook/guia-tecnico-carne-desfiada-bovina-alfama</loc>
+    <lastmod>2026-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Ebook 2: Guia Premium Manteiga Sem Sal Três Marias -->
+  <url>
+    <loc>https://www.marquesvendaspmg.shop/ebook/guia-premium-manteiga-sem-sal-tres-marias</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- ========== PÁGINAS LEGAIS ========== -->
+  
   <url>
     <loc>https://www.marquesvendaspmg.shop/politica-de-privacidade</loc>
-    <lastmod>2024-12-19</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   
-  <!-- Termos de Uso -->
   <url>
-    <loc>https://www.marquesvendaspmg.shop/termos</loc>
-    <lastmod>2024-12-19</lastmod>
+    <loc>https://www.marquesvendaspmg.shop/politica-devolucao-e-reembolso</loc>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  
+  <url>
+    <loc>https://www.marquesvendaspmg.shop/termos</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  
 </urlset>
