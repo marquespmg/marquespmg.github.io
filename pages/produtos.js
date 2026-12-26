@@ -7002,7 +7002,7 @@ if (contaBloqueada) {
               height: windowWidth > 768 ? '100px' : '80px',
               borderRadius: '12px',
               border: ativo ? '3px solid #095400' : '3px solid transparent',
-              backgroundImage: `url(${seg.imagem})`,
+              backgroundImage: `url(${ativo && seg.imagemBaixo ? seg.imagemBaixo : seg.imagem})`,
               backgroundSize: 'contain',
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center',
