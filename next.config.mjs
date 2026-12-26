@@ -2,8 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    localPatterns: [
+    remotePatterns: [
       {
+        protocol: 'https',
+        hostname: 'www.marquesvendaspmg.shop',
         pathname: '/images/**',
       },
     ],
