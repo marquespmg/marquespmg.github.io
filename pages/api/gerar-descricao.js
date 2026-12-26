@@ -3106,6 +3106,16 @@ const products = [
   { id: 3286, name: 'PÃO DE HAMBÚRGUER CONGELADO GERGELIM AL FORNO 300 G (CX 10 PCTS)', category: 'Farináceos', price: 97.36, image: 'https://www.marquesvendaspmg.shop/images/pao-de-hamburguer-congelado-gergelim-al-forno-300-g-cx-10-pcts.webp', gtin: '7898977371031' },
   { id: 3287, name: 'PÃO DE HAMBÚRGUER CONGELADO TRADICIONAL AL FORNO 300 G (CX 10 PCTS)', category: 'Farináceos', price: 92.13, image: 'https://www.marquesvendaspmg.shop/images/pao-de-hamburguer-congelado-tradicional-al-forno-300-g-cx-10-pcts.webp', gtin: '7898977371024' },
   { id: 3288, name: 'PRESUNTO FATIADO PAMPLONA 1 KILO', category: 'Derivados de Suíno', price: 38.21, image: 'https://www.marquesvendaspmg.shop/images/presunto-fatiado-pamplona-1-kg-cx-8-pct.webp', gtin: '7896716311034' },
+  { id: 3289, name: 'ALGA MARINHA YAKI SUSHI NORI GOLD GOURMET TAICHI 140 G', category: 'Orientais', price: 33.31, image: 'https://www.marquesvendaspmg.shop/images/alga-marinha-yaki-sushi-nori-gold-gourmet-taichi-140-g-cx-100-pct.webp' },
+  { id: 3290, name: 'CALABRESA PEQUENA AURORA 2,5 KILO', category: 'Derivados de Suíno', price: 48.76, image: 'https://www.marquesvendaspmg.shop/images/calabresa-pequena-aurora-25-kg-cx-4-pct.webp', gtin: '7891164005764' },
+  { id: 3292, name: 'CONTRA FILÉ BOVINO RESFRIADO SEM NOIX MATABOI 6.1 KG', category: 'Derivados de Bovino', price: 62.61, image: 'https://www.marquesvendaspmg.shop/images/contra-file-bovino-resfriado-sem-noix-mataboi-6-kg-cx-24-kg.webp', gtin: '7898053721606' },
+  { id: 3293, name: 'CONTRA FILÉ BOVINO RESFRIADO SEM NOIX PORCIONADO JORDANÉSIA 1.1 KG', category: 'Derivados de Bovino', price: 65.19, image: 'https://www.marquesvendaspmg.shop/images/contra-file-bovino-resfriado-sem-noix-porcionado-jordanesia-1-kg-cx-12-kg.webp' },
+  { id: 3295, name: 'GELÉIA DE ABACAXI PRUST 1,2 KILO', category: 'Doces/Frutas', price: 38.02, image: 'https://www.marquesvendaspmg.shop/images/geleia-de-abacaxi-prust-12-kg-cx-4-bd.webp', gtin: '7898960075687' },
+  { id: 3296, name: 'GELÉIA DE FRUTAS VERMELHAS PRUST 1,2 KILO', category: 'Doces/Frutas', price: 38.02, image: 'https://www.marquesvendaspmg.shop/images/geleia-de-frutas-vermelhas-prust-12-kg-cx-4-bd.webp', gtin: '7898960075717' },
+  { id: 3297, name: 'GELÉIA DE MORANGO PRUST 1,2 KILO', category: 'Doces/Frutas', price: 38.02, image: 'https://www.marquesvendaspmg.shop/images/geleia-de-morango-prust-12-kg-cx-4-bd.webp', gtin: '7898960075694' },
+  { id: 3298, name: 'GELÉIA DE UVA PRUST 1,2 KILO', category: 'Doces/Frutas', price: 38.02, image: 'https://www.marquesvendaspmg.shop/images/geleia-de-uva-prust-12-kg-cx-4-bd.webp', gtin: '7898960075700' },
+  { id: 3299, name: 'LEITE EM PÓ INTEGRAL INSTANTÂNEO PIRACANJUBA 400 G', category: 'Derivados de Leite', price: 19.49, image: 'https://www.marquesvendaspmg.shop/images/leite-em-po-integral-instantaneo-piracanjuba-400-g-cx-25-pct.webp', gtin: '7898215152439' },
+  { id: 3303, name: 'QUEIJO BRIE FORMA VIGOR 1 KILO', category: 'Derivados de Leite', price: 111.71, image: 'https://www.marquesvendaspmg.shop/images/queijo-brie-forma-vigor-1-kg-cx-2-pc.webp', gtin: '7891999000484' },
  // ... adicione todos os produtos até ID 3034
 ];
 
