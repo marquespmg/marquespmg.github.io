@@ -19,13 +19,13 @@ export default function Home() {
     },
     { 
       id: 3,
-      desktop: 'https://www.marquesvendaspmg.shop/banner-distribuidora-2400x800.png',
-      mobile: 'https://www.marquesvendaspmg.shop/banner-distribuidora-2400x800.png'
+      desktop: 'https://www.marquesvendaspmg.shop/banner-distribuidora-2400x800.jpg',
+      mobile: 'https://www.marquesvendaspmg.shop/banner-distribuidora-2400x800.jpg'
     },
     { 
       id: 4,
-      desktop: 'https://www.marquesvendaspmg.shop/banner-2200-produtos-2400x800.png',
-      mobile: 'https://www.marquesvendaspmg.shop/banner-2200-produtos-2400x800.png'
+      desktop: 'https://www.marquesvendaspmg.shop/banner-2200-produtos-2400x800.jpg',
+      mobile: 'https://www.marquesvendaspmg.shop/banner-2200-produtos-2400x800.jpg'
     },
     { 
       id: 5,
