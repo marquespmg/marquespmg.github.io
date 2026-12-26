@@ -2,58 +2,208 @@ import React, { useState, useEffect, useRef } from 'react';
 import Cart from './Cart';
 import { supabase } from '../lib/supabaseClient';
 import Link from 'next/link';
+import useTrackUser from '../hook/useTrackUser';
+import { useRouter } from 'next/router';
+import marcasMap from '../public/marcas.json';   // 👈 NOVA LINHA
+import descricoesMap from '../public/descricoes.json';   // 👈 NOVA LINHA
+
+// ========== DETECTAR SE ESTÁ RODANDO DENTRO DO APP ========== //
+const isRunningInApp = () => {
+  if (typeof window === 'undefined') return false;
+  
+  const ua = navigator.userAgent.toLowerCase();
+  
+  // Detecta WebView do Android
+  const isWebView = ua.includes('wv') || 
+                    ua.includes('androidwebview') ||
+                    (ua.includes('android') && !ua.includes('chrome'));
+  
+  // Detecta PWA (app instalado)
+  const isPWA = window.matchMedia('(display-mode: standalone)').matches || 
+                window.navigator.standalone === true;
+  
+  return isWebView || isPWA;
+};
+
+// ========== DADOS DAS CIDADES ========== //
+const citiesData = {
+sp: {
+  title: "🏢 Estado de São Paulo",
+  regions: [
+    'AGUAÍ - SP', 'ÁGUAS DA PRATA', 'ÁGUAS DE LINDÓIA', 'ÁGUAS DE SANTA BARBARA', 
+    'ÁGUAS DE SÃO PEDRO', 'AGUDOS', 'ALAMBARI', 'ALTAIR', 'ALTINÓPOLIS', 
+    'ALUMINIO', 'ALVARES FLORENCE', 'AMERICANA', 'AMÉRICO BRASILIENSE', 
+    'AMERICO CAMPOS', 'AMPARO', 'ANALÂNDIA', 'ANGATUBA', 'APARECIDA', 'APIAÍ', 
+    'ARAÇARIGUAMA', 'ARAÇATUBA', 'ARAÇOIABA DA SERRA', 'ARANDU', 'ARAPEI', 
+    'ARARAQUARA', 'ARARAS', 'AREALVA', 'AREIOPOLIS', 'ARTHUR NOGUEIRA', 'ARUJA', 
+    'ASSIS', 'ATIBAIA', 'AURIFLAMA', 'AVARÉ', 'BADY BASSITT', 'BANANAL', 
+    'BARÃO DE ANTONINA', 'BARIRI', 'BARRA BONITA', 'BARRETOS', 'BARRINHA', 
+    'BARUERI', 'BATATAIS', 'BAURU', 'BEBEDOURO', 'BERNARDINO DE CAMPOS', 
+    'BERTIOGA', 'BILAC', 'BIRIGUI', 'BIRITIBA-MIRIM', 'BOA ESPERANÇA DO SUL', 
+    'BOFETE', 'BOITUVA', 'BOM JESUS DOS PERDOES', 'BOM SUCESSO DE ITARARÉ', 
+    'BORBOREMA', 'BOTUCATU', 'BRAGANÇA PAULISTA', 'BRODOWSKI', 'BROTAS', 'BURI', 
+    'CABREUVA', 'CAÇAPAVA', 'CACHOEIRA PAULISTA', 'CACONDE', 'CAIEIRAS', 
+    'CAJAMAR', 'CAJATI', 'CAJOBI', 'CAJURU', 'CAMPANHA', 'CAMPINAS', 
+    'CAMPO LIMPO PAULISTA', 'CAMPOS DO JORDÃO', 'CANANEIA', 'CANAS', 'CANITAR', 
+    'CAPAO BONITO', 'CAPELA DO ALTO', 'CAPIVARI', 'CARAGUATATUBA', 'CARAPICUIBA', 
+    'CASA BRANCA', 'CASSIA DOS COQUEIROS', 'CATANDUVA', 'CAUCAIA DO ALTO', 
+    'CEDRAL', 'CERQUEIRA CESAR', 'CERQUILHO', 'CESARIO LANGE', 'CHARQUEADA', 
+    'CHAVANTES', 'COLINA', 'COLOMBIA', 'CONCHAL', 'CONCHAS', 'CORDEIRÓPOLIS', 
+    'CORONEL MACEDO', 'CORUMBATAÍ', 'COSMÓPOLIS', 'COSMORAMA', 'COTIA', 
+    'CRAVINHOS', 'CRUZEIRO', 'CUBATÃO', 'CUNHA', 'DESCALVADO', 'DIADEMA', 
+    'DIVINOLÂNDIA', 'DOBRADA', 'DOIS CORREGOS', 'DOURADO SP', 'DUARTINA', 
+    'ELDORADO', 'ELIAS FAUSTO', 'ELISIARIO', 'EMBAUBA', 'EMBU GUAÇU', 
+    'ENGENHEIRO COELHO', 'ESPÍRITO SANTO DO PINHAL', 'ESPÍRITO SANTO DO TURVO', 
+    'ESTIVA GERBI', 'ESTRELA D OESTE', 'FARTURA', 'FERNANDO PRESTES', 
+    'FERNANDÓPOLIS', 'FERRAZ DE VASCONCELOS', 'FRANCA', 'FRANCISCO MORATO', 
+    'FRANCO DA ROCHA', 'GARÇA', 'GAVIÃO PEIXOTO', 'GUAÍRA', 'GUAPIAÇU', 
+    'GUAPIARA', 'GUARÁ', 'GUARACI', 'GUARAREMA', 'GUARATINGUETÁ', 'GUAREÍ', 
+    'GUARIBA', 'GUARUJÁ', 'GUARULHOS1', 'GUARULHOS2', 'GUATAPARA', 'GUATAPARÁ', 
+    'HOLAMBRA', 'HORTOLANDIA', 'IBATE', 'IBIRÁ', 'IBITINGA', 'IBIUNA', 
+    'IGARAÇÚ DO TIETÊ', 'IGARATÁ', 'IGUAPE', 'ILHA BELA NORTE / CENTRO', 
+    'ILHA BELA SUL', 'ILHA COMPRIDA', 'INDAIATUBA', 'IPAUSSU', 'IPERÓ', 'IPEUNA', 
+    'IPORANGA', 'IPUÃ', 'IRACEMAPOLIS', 'ITABERA', 'ITAI', 'ITAJOBI', 
+    'ITANHAÉM', 'ITAPETININGA', 'ITAPEVA', 'ITAPEVI', 'ITAPIRA', 'ITÁPOLIS', 
+    'ITAPORANGA', 'ITAQUAQUECETUBA', 'ITARARÉ', 'ITARIRI', 'ITATIBA', 
+    'ITATINGA', 'ITIRAPINA', 'ITOBI', 'ITU', 'ITUPEVA', 'ITUVERAVA', 'JABORANDI', 
+    'JABOTICABAL', 'JACAREI', 'JACI', 'JACUPIRANGA', 'JAGUARIUNA', 'JALES', 
+    'JAMBEIRO', 'JANDIRA', 'JARDINÓPOLIS', 'JARINU', 'JAÚ', 'JOANOPOLIS', 
+    'JOÃO RAMALHO', 'JOSÉ BONIFÁCIO', 'JUMIRIM', 'JUNDIAI', 'JUQUIA', 
+    'JUQUITIBA', 'LAGOINHA', 'LARANJAL PAULISTA', 'LEME', 'LENÇOIS PAULISTA', 
+    'LIMEIRA', 'LINS', 'LORENA', 'LOUVEIRA', 'LUIS ANTONIO', 'LUTÉCIA', 
+    'MAIRINQUE', 'MAIRIPORÃ', 'MANDURI', 'MARAPOAMA', 'MARÍLIA', 'MATÃO', 
+    'MAUA', 'MENDONÇA', 'MERIDIANO', 'METRÔ 1', 'METRÔ 2', 'MIGUELÓPOLIS', 
+    'MINEIROS DO TIETE', 'MIRACATU', 'MIRANDOPOLIS', 'MIRASSOL', 'MOCOCA', 
+    'MOGI DAS CRUZES', 'MOGI GUAÇU', 'MOGI MIRIM', 'MONGAGUÁ', 
+    'MONTE ALEGRE DO SUL', 'MONTE ALTO', 'MONTE APRAZÍVEL', 'MONTE AZUL PAULISTA', 
+    'MONTE MOR', 'MONTEIRO LOBATO', 'MORRO AGUDO', 'MORUNGABA', 'MOTUCA', 
+    'NATIVIDADE DA SERRA', 'NAZARÉ PAULISTA', 'NHANDEARA', 'NOVA ALIANÇA', 
+    'NOVA CAMPINA', 'NOVA EUROPA', 'NOVA ODESSA', 'NOVA ZONA', 'NOVAIS', 
+    'NOVO HORIZONTE', 'NUPORANGA', 'OLÍMPIA', 'ORLÂNDIA', 'OSASCO', 
+    'OSCAR BRESSANE', 'OURINHOS', 'PALMITAL', 'PARAGUAÇU PAULISTA', 'PARAIBÚNA', 
+    'PARAISO', 'PARDINHO', 'PARIQUERA-ACU', 'PARISI', 'PAULÍNIA', 'PAULISTANIA', 
+    'PEDERNEIRAS', 'PEDRA BELA', 'PEDRANOPOLIS', 'PEDREGULHO', 'PEDREIRA', 
+    'PEDRO DE TOLEDO', 'PENAPOLIS', 'PEREIRAS', 'PERUÍBE', 'PIEDADE', 
+    'PILAR DO SUL', 'PINDAMONHANGABA', 'PINHALZINHO', 'PIQUETE', 'PIRACAIA', 
+    'PIRACICABA', 'PIRAJU', 'PIRAJUÍ', 'PIRAPORA DO BOM JESUS', 'PIRASSUNUNGA', 
+    'PITANGUEIRAS', 'POÁ', 'POMPÉIA', 'PONTAL', 'PORANGABA', 'PORTO FELIZ', 
+    'PORTO FERREIRA', 'POTIM', 'POTIRENDABA', 'PRADÓPOLIS', 'PRAIA GRANDE', 'PRESIDENTE PRUDENTE',	
+    'PROMISSÃO', 'QUADRA', 'QUATÁ', 'RAFARD', 'REDENÇÃO DA SERRA', 'REGISTRO', 
+    'RIBEIRA', 'RIBEIRÃO BRANCO', 'RIBEIRÃO GRANDE', 'RIBEIRÃO PIRES', 
+    'RIBEIRÃO PRETO', 'RINCAO', 'RIO CLARO', 'RIO DAS PEDRAS', 
+    'RIO GRANDE DA SERRA', 'ROSEIRA', 'SALES OLIVEIRA', 'SALESÓPOLIS', 
+    'SALTINHO', 'SALTO', 'SALTO DE PIRAPORA', 'SALTO GRANDE', 'SANTA ADÉLIA', 
+    'SANTA BARBARA D OESTE', 'SANTA BRANCA', 'SANTA CRUZ DA CONCEIÇÃO', 
+    'SANTA CRUZ DA ESPERANÇA', 'SANTA CRUZ DAS PALMEIRAS', 
+    'SANTA CRUZ DO RIO PARDO', 'SANTA ERNESTINA', 'SANTA FÉ DO SUL', 
+    'SANTA GERTRUDES', 'SANTA ISABEL', 'SANTA LUCIA', 
+    'SANTA RITA DO PASSA QUATRO', 'SANTA ROSA DE VITERBO', 'SANTANA DE PARNAIBA', 
+    'SANTO ANDRE', 'SANTO ANTONIO DA ALEGRIA', 'SANTO ANTÔNIO DE POSSE', 
+    'SANTO ANTONIO DO PINHAL', 'SANTOS', 'SÃO BENTO DO SAPUCAI', 
+    'SÃO BERNARDO DO CAMPO', 'SÃO CAETANO DO SUL', 'SÃO CARLOS', 
+    'SÃO JOÃO DA BOA VISTA', 'SÃO JOAQUIM DA BARRA', 'SÃO JOSÉ DO RIO PARDO', 
+    'SÃO JOSÉ DO RIO PRETO', 'SÃO JOSÉ DOS CAMPOS', 'SÃO LOURENÇO DA SERRA', 
+    'SÃO LUIS DO PARAITINGA', 'SÃO MANUEL', 'SÃO MIGUEL ARCANJO', 'SÃO PEDRO', 
+    'SÃO PEDRO DO TURVO', 'SÃO ROQUE', 'SÃO SEBASTIÃO', 'SÃO SIMÃO', 
+    'SÃO VICENTE', 'SARAPUI', 'SARUTAIA', 'SERRA NEGRA', 'SERRANA', 
+    'SERTÃOZINHO', 'SETE BARRAS', 'SEVERINIA', 'SILVEIRAS', 'SOCORRO', 
+    'SOROCABA', 'SUMARÉ', 'SUZANO', 'TABAPUÃ', 'TABATINGA', 'TAGUAÍ', 'TAIAÇU', 
+    'TAMBAU', 'TANABI', 'TAPIRAÍ', 'TAPIRATIBA', 'TAQUARITINGA', 'TAQUARITUBA', 
+    'TAQUARIVAÍ', 'TATUÍ', 'TAUBATÉ', 'TERRA ROXA', 'TIETÊ', 'TIMBURI', 
+    'TORRE DE PEDRA', 'TORRINHA', 'TREMEMBÉ', 'TRÊS FRONTEIRAS', 'TUIUTI', 
+    'TUPÃ', 'UBATUBA', 'UCHOA', 'URUPÊS', 'VALENTIM GENTIL', 'VALINHOS', 
+    'VARGEM', 'VARGEM GRANDE DO SUL', 'VARGEM GRANDE PAULISTA', 
+    'VARZEA PAULISTA', 'VINHEDO', 'VIRADOURO', 'VISTA ALEGRE DO ALTO', 
+    'VOTORANTIM', 'VOTUPORANGA', 'ZONA CENTRAL 1', 'ZONA CENTRAL 2', 
+    'ZONA CENTRAL 3', 'ZONA LESTE 1', 'ZONA LESTE 2', 'ZONA LESTE 3', 
+    'ZONA NORTE 1', 'ZONA NORTE 2', 'ZONA NORTE 3', 'ZONA OESTE 1', 
+    'ZONA SUL 1', 'ZONA SUL 2', 'ZONA SUL 3 - AR 1', 'ZONA SUL 3 - AR 2', 
+    'ZONA SUL 3 - AR 3', 'ZONA SUL 3A', 'ZONA SUL 3B', 'ZONA SUL 4'
+  ]
+},
+  rj: {
+    title: "🏖️ Sul do Rio de Janeiro",
+    cities: [
+      'BARRA DO PIRAÍ', 'BARRA MANSA', 'ITATIAIA', 'PARATY', 'PIRAÍ', 
+	  'PORTO REAL', 'RESENDE','VALENÇA', 'VASSOURAS', 'VOLTA REDONDA'
+    ]
+  },
+  mg: {
+    title: "⛰️ Sul de Minas Gerais", 
+    cities: [
+      'CAMANDUCAIA', 'CONCEIÇÃO DOS OUROS', 'CONGONHAL',
+      'DELFIM MOREIRA', 'EXTREMA', 'ITAJUBÁ', 'ITAMONTE',
+      'ITANHANDU', 'ITAPEVA', 'MARIA DA FÉ', 'MONTE VERDE', 'OURO FINO',
+      'PARAISÓPOLIS', 'PASSA QUATRO', 'PIRANGUINHO', 'POÇOS DE CALDAS', 'POUSO ALEGRE', 'SANTA RITA DO SAPUCAÍ',
+      'SÃO LOURENÇO', 'TRÊS PONTAS', 'VARGINHA', 'VIRGÍNIA'
+    ]
+  }
+};
 
 // ========== PRODUTOS EM OFERTA ========== //
-// VOCÊ SÓ PRECISA MUDAR ESTES PRODUTOS TODO DOMINGO!
 const featuredProducts = [
-  { id: 1746, name: 'FARINHA DE TRIGO PIZZA ANACONDA 5 KILO (FDO 25 KILO)', category: 'Ofertas', price: 80.99, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pizza-anaconda-5-kilo-fdo-25-kilo-pmg-atacadista.jpg' },
-  { id: 1749, name: 'FARINHA DE TRIGO PIZZA MARIA INÊS 5 KILO (FDO 25 KILO)', category: 'Ofertas', price: 68.00, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pizza-maria-ines-5-kilo-fdo-25-kilo-pmg-atacadista.jpg' },
-  { id: 1750, name: 'FARINHA DE TRIGO PIZZA MIRELLA 5 KILO (FDO 25 KILO)', category: 'Ofertas', price: 76.00, image: 'https://www.marquesvendaspmg.shop/images/farinha-de-trigo-pizza-mirella-5-kilo-fdo-25-kilo-pmg-atacadista.jpg' },
-  { id: 719, name: 'MUÇARELA BARI 4 KG', category: 'Ofertas', price: 26.40, image: 'https://www.marquesvendaspmg.shop/images/mucarela-bari-4-kg-pmg-atacadista.jpg' },
-  { id: 746, name: 'MUÇARELA FRIZZO 4 KG', category: 'Ofertas', price: 27.50, image: 'https://www.marquesvendaspmg.shop/images/mucarela-frizzo-4-kg-pmg-atacadista.jpg' },
-  { id: 750, name: 'MUÇARELA LA PAULINA 3.5 KG', category: 'Ofertas', price: 26.40, image: 'https://www.marquesvendaspmg.shop/images/mucarela-la-paulina-35-kg-pmg-atacadista.jpg' },
-  { id: 764, name: 'MUÇARELA SCALA 4 KG', category: 'Ofertas', price: 33.99, image: 'https://www.marquesvendaspmg.shop/images/mucarela-scala-4-kg-pmg-atacadista.jpg' },
-  { id: 770, name: 'MUÇARELA TRÊS MARIAS RONDÔNIA "OURO PRETO" 4 KG', category: 'Ofertas', price: 27.99, image: 'https://www.marquesvendaspmg.shop/images/mucarela-tres-marias-rondonia-ouro-preto-4-kg-pmg-atacadista.jpg' },
-  { id: 428, name: 'MOLHO PARA PIZZA EKMA 1,7 KILO (CX 6 BAG)', category: 'Ofertas', price: 59.00, image: 'https://www.marquesvendaspmg.shop/images/molho-para-pizza-ekma-17-kilo-cx-6-bag-pmg-atacadista.jpg' },
-  { id: 978, name: 'CALABRESA AURORA 5 KILO', category: 'Ofertas', price: 108.00, image: 'https://www.marquesvendaspmg.shop/images/calabresa-aurora-5-kilo-pmg-atacadista.jpg' },
+  { id: 52, name: 'ÁGUA MINERAL BUONAVITA COM GÁS 510 ML (PCT 12 UN)', category: 'Ofertas', price: 20.55, image: 'https://www.marquesvendaspmg.shop/images/agua-mineral-buonavita-com-gas-510-ml-pct-12-un-pmg-atacadista.jpg', gtin: '7898641870648' },
+  { id: 53, name: 'ÁGUA MINERAL BUONAVITA SEM GÁS 510 ML (PCT 12 UN)', category: 'Ofertas', price: 15.33, image: 'https://www.marquesvendaspmg.shop/images/agua-mineral-buonavita-sem-gas-510-ml-pct-12-un-pmg-atacadista.jpg', gtin: '7898641870228' },
+  { id: 3164, name: 'SUCO DE LARANJA INTEGRAL TUTTY 3 L', category: 'Ofertas', price: 27.15, image: 'https://www.marquesvendaspmg.shop/images/suco-de-laranja-integral-tutty-3-l-pct-4-un.webp', gtin: '7898945930512' },
+  { id: 896, name: 'REQUEIJÃO GALILEO COM AMIDO 1,5 KILO', category: 'Ofertas', price: 13.80, image: 'https://www.marquesvendaspmg.shop/images/requeijao-galileo-com-amido-15-kilo-pmg-atacadista.jpg', gtin: '7896728992528' },
+  { id: 924, name: 'REQUEIJÃO VALE DO PARDO COM AMIDO 1,8 KILO', category: 'Ofertas', price: 11.66, image: 'https://www.marquesvendaspmg.shop/images/requeijao-vale-do-pardo-com-amido-18-kilo-pmg-atacadista.jpg', gtin: '7896557222834' },
+  { id: 711, name: 'MISTURA DE REQUEIJÃO SABOR CHEDDAR ROSELI 1,2 KILO', category: 'Ofertas', price: 14.20, image: 'https://www.marquesvendaspmg.shop/images/mistura-de-requeijao-sabor-cheddar-roseli-12-kilo-pmg-atacadista.jpg', gtin: '7896825400124' },
+  { id: 712, name: 'MISTURA DE REQUEIJÃO SABOR CHEDDAR TOP CHEDDAR 1,2 KILO', category: 'Ofertas', price: 11.88, image: 'https://www.marquesvendaspmg.shop/images/mistura-de-requeijao-sabor-cheddar-top-cheddar-12-kilo-pmg-atacadista.jpg', gtin: '7896557222650' },
+  { id: 1282, name: 'GORDURA VEGETAL FRY 400 COAMO (BD 14,5 KILO)', category: 'Ofertas', price: 175.66, image: 'https://www.marquesvendaspmg.shop/images/gordura-vegetal-fry-400-coamo-bd-145-kilo-pmg-atacadista.jpg', gtin: '7896279602747' },
+  { id: 1355, name: 'ÓLEO DE ALGODÃO ELOGIATA FLOR DE ALGODÃO (BD 15,8 L)', category: 'Ofertas', price: 182.22, image: 'https://www.marquesvendaspmg.shop/images/oleo-de-algodao-elogiata-flor-de-algodao-bd-158-l-pmg-atacadista.jpg', gtin: '7898914796286' },
+  { id: 1365, name: 'ÓLEO DE SOJA VILA VELHA (GL 18 L)', category: 'Ofertas', price: 168.29, image: 'https://www.marquesvendaspmg.shop/images/oleo-de-soja-vila-velha-gl-18-l-pmg-atacadista.jpg', gtin: '7896223709430' },
 ];
 
 // ========== BANNERS ========== //
 const banners = [
   { 
     id: 1,
-    desktop: 'https://i.imgur.com/m9DxquV.png',
-    mobile: 'https://i.imgur.com/m9DxquV.png'
+    desktop: 'https://www.marquesvendaspmg.shop/banner-pague-na-entrega-2400x800.png',
+    mobile: 'https://www.marquesvendaspmg.shop/banner-pague-na-entrega-2400x800.png'
   },
   { 
     id: 2,
-    desktop: 'https://i.imgur.com/g6h6z2i.png',
-    mobile: 'https://i.imgur.com/g6h6z2i.png'
+    desktop: 'https://www.marquesvendaspmg.shop/banner-receba-48h-2400x800.png',
+    mobile: 'https://www.marquesvendaspmg.shop/banner-receba-48h-2400x800.png'
   },
   { 
     id: 3,
-    desktop: 'https://i.imgur.com/w9JCpKX.png',
-    mobile: 'https://i.imgur.com/w9JCpKX.png'
+    desktop: 'https://www.marquesvendaspmg.shop/banner-ofertas-imperdiveis-2400x800.png',
+    mobile: 'https://www.marquesvendaspmg.shop/banner-ofertas-imperdiveis-2400x800.png'
   },
   { 
     id: 4,
-    desktop: 'https://i.imgur.com/gX6M2lu.png',
-    mobile: 'https://i.imgur.com/gX6M2lu.png'
+    desktop: 'https://www.marquesvendaspmg.shop/banner-obrigado-2400x800.png',
+    mobile: 'https://www.marquesvendaspmg.shop/banner-obrigado-2400x800.png'
   }
 ];
 
-// ========== IMAGENS FIFO (1080x1080) ========== //
+// ========== IMAGENS FIFO (1080x1080) COM LINKS DE PRODUTO ========== //
 const fifoImages = [
-  'https://i.imgur.com/brRMBWP.mp4',
-  'https://i.imgur.com/8mbLAdB.mp4',
-  'https://i.imgur.com/C2Ltbdt.mp4',
-  'https://i.imgur.com/OTzM2vT.mp4',
+  { 
+    video: 'https://i.imgur.com/wkqk63h.mp4',
+    productId: 1746,
+    url: 'https://www.marquesvendaspmg.shop/produto/1746'
+  },
+  { 
+    video: 'https://i.imgur.com/kmRpbcB.mp4',
+    productId: 702,
+    url: 'https://www.marquesvendaspmg.shop/produto/702'
+  },
+  { 
+    video: 'https://i.imgur.com/7HNF3cf.mp4',
+    productId: 533,
+    url: 'https://www.marquesvendaspmg.shop/produto/533'
+  },
+  { 
+    video: 'https://i.imgur.com/3OTFiIM.mp4',
+    productId: 615,
+    url: 'https://www.marquesvendaspmg.shop/produto/615'
+  },
 ];
 
 // ========== FUNÇÕES DE SEO DINÂMICAS ========== //
-// FUNÇÃO 1: Gera SEO automático baseado nos produtos atuais
 const generateDynamicSEO = (products) => {
-  // Extrai categorias e marcas dos produtos atuais
   const categories = [...new Set(products.map(p => {
     if (p.name.includes('WHISKY')) return 'whisky';
     if (p.name.includes('GIN')) return 'gin';
@@ -62,7 +212,6 @@ const generateDynamicSEO = (products) => {
     return 'produtos';
   }))];
 
-  // Extrai marcas dos produtos
   const brands = products.map(p => {
     if (p.name.includes('JOHNNIE WALKER')) return 'Johnnie Walker';
     if (p.name.includes('SALTON')) return 'Salton';
@@ -72,7 +221,6 @@ const generateDynamicSEO = (products) => {
     return null;
   }).filter(Boolean);
 
-  // Gera texto SEO dinâmico
   return {
     title: `Ofertas PMG Atacadista - ${categories.join(', ').toUpperCase()} em Promoção`,
     description: `Ofertas especiais PMG Atacadista: ${products.slice(0, 3).map(p => p.name).join(', ')}. Confira todas as ofertas da semana com os melhores preços em atacado. Entrega rápida para São Paulo e região.`,
@@ -80,7 +228,6 @@ const generateDynamicSEO = (products) => {
   };
 };
 
-// FUNÇÃO 2: Gera alt e title das imagens
 const generateImageSEO = (product) => {
   return {
     alt: `${product.name} - Oferta PMG Atacadista - Atacado Food Service`,
@@ -88,37 +235,48 @@ const generateImageSEO = (product) => {
   };
 };
 
-// FUNÇÃO 3: Gera brand automático
-const generateBrand = (productName) => {
-  const brandMap = {
-    'JOHNNIE WALKER': 'Johnnie Walker',
-    'SALTON': 'Salton',
-    'ROCK´S': 'Rock´s',
-    'WHITE HORSE': 'White Horse',
-    'MIL ROTAS': 'Mil Rotas',
-    'default': 'Marcas Premium'
-  };
+// ========== GERA BRAND — lê do marcas.json ========== //
+const generateBrand = (product) => {
+  // ⚠️ IMPORTANTE: agora recebe o OBJETO product (não só o nome)
+  // porque precisamos do product.id para buscar no marcas.json
   
-  const foundBrand = Object.keys(brandMap).find(brand => 
-    productName.toUpperCase().includes(brand)
-  );
-  return brandMap[foundBrand] || brandMap.default;
+  // 1º: marca extraída por IA (100% baseada no nome real)
+  if (marcasMap[product.id]) {
+    return marcasMap[product.id];
+  }
+  
+  // 2º: fallback por categoria (só pra acessórios/embalagens genéricos)
+  const fallbackPorCategoria = {
+    'Acessórios': 'PMG Atacadista',
+    'Higiene': 'PMG Atacadista',
+    'Bebidas': 'Bebidas',
+    'Conservas/Enlatados': 'Conservas',
+    'Farináceos': 'Farináceos',
+    'Doces/Frutas': 'Doces',
+    'Panificação': 'Panificação',
+    'Salgados': 'Salgados',
+    'Orientais': 'Orientais',
+    'Derivados de Ave': 'Aves',
+    'Derivados de Bovino': 'Bovinos',
+    'Derivados de Suíno': 'Suínos',
+    'Derivados de Leite': 'Laticínios',
+    'Derivados do Mar': 'Frutos do Mar',
+    'Derivados de Vegetal': 'Vegetais',
+    'Ofertas': 'Ofertas PMG',   // ← NOVO (categoria específica de ofertas)
+  };
+  return fallbackPorCategoria[product.category] || 'PMG Atacadista';
 };
 
-// FUNÇÃO 4: Gera descrição do produto
+// ============================================================
+// DESCRIÇÃO — lê do descricoes.json (fonte única)
+// ============================================================
 const generateProductDescription = (product) => {
-  if (product.name.includes('WHISKY')) {
-    return `${product.name} em oferta especial! Whisky premium importado para seu bar ou restaurante. Melhor preço atacado com entrega garantida.`;
+  // 1º: descrição do JSON (mesma do site e do [id].js)
+  if (descricoesMap[product.id]) {
+    return descricoesMap[product.id];
   }
-  if (product.name.includes('GIN')) {
-    return `${product.name} em promoção! Gin premium nacional. Perfeito para drinks especiais em seu estabelecimento.`;
-  }
-  if (product.name.includes('ESPUMANTE')) {
-    return `${product.name} em oferta! Espumante nacional de qualidade para celebrações e eventos.`;
-  }
-  if (product.name.includes('BAÚ') || product.name.includes('MOCHILA')) {
-    return `${product.name} em promoção! Equipamento profissional para transporte de alimentos. Qualidade garantida.`;
-  }
+
+  // 2º: fallback para produtos novos ainda não cadastrados
   return `${product.name} em oferta especial PMG Atacadista! Produto selecionado com o melhor preço atacado.`;
 };
 
@@ -147,21 +305,251 @@ const useWindowSize = () => {
 };
 
 // ========== COMPONENTE PRINCIPAL ========== //
-const OfertasPage = () => {
+const OfertasPage = ({
+  // ✅ RECEBE AS PROPS DO _app.js - MESMO CARRINHO GLOBAL
+  cart = [],
+  total = 0,
+  addToCart = () => {},
+  removeFromCart = () => {},
+  setCart = () => {},
+  adjustQuantity = () => {},
+  clearCart = () => {}
+}) => {
   const { width: windowWidth } = useWindowSize();
   const isMobile = windowWidth <= 768;
+  const router = useRouter();
   
-  // Gera SEO dinâmico baseado nos produtos
+  useTrackUser();
+  
+// ========== ESTADOS PARA NOME DO USUÁRIO ========== //
+  const [userName, setUserName] = useState('');
+  const [user, setUser] = useState(null);
+  const [userAvatar, setUserAvatar] = useState('');
+
+  // NOVOS ESTADOS PARA O MENU DE CIDADES
+  const [showCitiesMenu, setShowCitiesMenu] = useState(false);
+  const [openRegions, setOpenRegions] = useState({
+    sp: false,
+    rj: false,
+    mg: false
+  });
+  
+  // ========== NOVO: DADOS DE DIAS DE ENTREGA ========== //
+  const [deliveryDaysData, setDeliveryDaysData] = useState({});
+  const [loadingDeliveryData, setLoadingDeliveryData] = useState(true);
+  const [expandedCity, setExpandedCity] = useState(null); // Qual cidade está expandida
+  
+  // ========== ESTADO PARA DETECTAR APP ========== //
+  const [isApp, setIsApp] = useState(false);
+  
+  // ========== ESTADO PARA DETECTAR SE O TEXTO ULTRAPASSOU 2 LINHAS ========== //
+  const [needsExpand, setNeedsExpand] = useState({});
+  
+  // ========== NOVO: ALTERNAR EXPANSÃO DA CIDADE ========== //
+const toggleCityExpand = (cityName) => {
+  setExpandedCity(expandedCity === cityName ? null : cityName);
+};
+
+// ========== NOVO: COMPONENTE DE DIAS DE ENTREGA ========== //
+const DeliveryDaysDisplay = ({ days }) => {
+  // Converte os true/false em nomes dos dias
+  const activeDays = [];
+  if (days.terca) activeDays.push('Terça');
+  if (days.quarta) activeDays.push('Quarta');
+  if (days.quinta) activeDays.push('Quinta');
+  if (days.sexta) activeDays.push('Sexta');
+  
+  if (activeDays.length === 0) return null;
+  
+  return (
+    <div style={{
+      marginTop: '8px',
+      padding: '10px 12px',
+      backgroundColor: '#f0f8f0',
+      borderLeft: '3px solid #095400',
+      borderRadius: '0 6px 6px 0',
+      fontSize: '13px',
+      color: '#333',
+      display: 'flex',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      gap: '8px'
+    }}>
+      <span style={{ fontWeight: 'bold', color: '#095400' }}>📅 Entrega:</span>
+      {activeDays.map((day, index) => (
+        <span key={day} style={{
+          backgroundColor: '#095400',
+          color: 'white',
+          padding: '3px 10px',
+          borderRadius: '20px',
+          fontSize: '12px',
+          fontWeight: '600'
+        }}>
+          {day} manhã
+        </span>
+      ))}
+    </div>
+  );
+};  
+
+// ========== FUNÇÃO PARA VERIFICAR SE O TEXTO ULTRAPASSOU 2 LINHAS ========== //
+const checkIfNeedsExpand = (productId, element) => {
+  if (!element || !isMobile) return;
+  
+  // Pega a altura de uma linha
+  const lineHeight = parseFloat(getComputedStyle(element).lineHeight) || 20;
+  
+  // Altura máxima para 2 linhas (2 * lineHeight + um pequeno buffer)
+  const maxHeight = lineHeight * 2.2;
+  
+  // Verifica se o texto ultrapassou 2 linhas
+  const needs = element.scrollHeight > maxHeight;
+  
+  // Só atualiza se mudou
+  setNeedsExpand(prev => {
+    if (prev[productId] !== needs) {
+      return { ...prev, [productId]: needs };
+    }
+    return prev;
+  });
+};
+  
   const dynamicSEO = generateDynamicSEO(featuredProducts);
   
-  // Estados
-  const [cart, setCart] = useState([]);
-  const [total, setTotal] = useState(0);
+  // Estados LOCAIS apenas para controle da página (não do carrinho)
   const [currentPage, setCurrentPage] = useState(1);
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
   const [expandedDescriptions, setExpandedDescriptions] = useState({});
   const [showFifoPopup, setShowFifoPopup] = useState(false);
-  const [selectedFifoImage, setSelectedFifoImage] = useState('');
+  const [selectedFifoItem, setSelectedFifoItem] = useState(null);
+  const [showAddedFeedback, setShowAddedFeedback] = useState(false);
+
+  // ✅ Efeito para verificar se o usuário voltou do login
+  useEffect(() => {
+    // Verifica se há uma mensagem de "login realizado com sucesso"
+    const params = new URLSearchParams(window.location.search);
+    const loginSuccess = params.get('login_success');
+    
+    if (loginSuccess === 'true') {
+      // Remove o parâmetro da URL
+      router.replace('/ofertas', undefined, { shallow: true });
+      
+      // Mostra mensagem de boas-vindas/bem-vindo de volta
+      const messageDiv = document.createElement('div');
+      messageDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #d4edda;
+        color: #155724;
+        padding: 15px 30px;
+        border-radius: 8px;
+        z-index: 9999;
+        border: 2px solid #c3e6cb;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        font-weight: 600;
+        font-size: 16px;
+        max-width: 90%;
+        text-align: center;
+        animation: slideDown 0.5s ease-out;
+      `;
+      messageDiv.innerHTML = `
+        ✅ Login realizado com sucesso! 
+        <br />
+        <span style="font-weight: normal; font-size: 14px;">
+          Bem-vindo de volta à página de ofertas
+        </span>
+      `;
+      document.body.appendChild(messageDiv);
+      
+      // Remove a mensagem após 4 segundos
+      setTimeout(() => {
+        messageDiv.style.opacity = '0';
+        messageDiv.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => {
+          if (messageDiv.parentNode) {
+            messageDiv.parentNode.removeChild(messageDiv);
+          }
+        }, 500);
+      }, 4000);
+    }
+  }, [router]);
+
+  // ✅ Feedback visual ao adicionar produto
+  useEffect(() => {
+    if (showAddedFeedback) {
+      const timer = setTimeout(() => {
+        setShowAddedFeedback(false);
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [showAddedFeedback]);
+
+// ========== NOVO: CARREGAR DIAS DE ENTREGA ========== //
+useEffect(() => {
+  const loadDeliveryData = async () => {
+    try {
+      // Carrega os 3 arquivos em paralelo (mais rápido!)
+      const [spData, mgData, rjData] = await Promise.all([
+        fetch('/rotas/sp.json').then(res => res.ok ? res.json() : {}),
+        fetch('/rotas/mg.json').then(res => res.ok ? res.json() : {}),
+        fetch('/rotas/rj.json').then(res => res.ok ? res.json() : {})
+      ]);
+      
+      // Junta tudo em um único objeto
+      const allData = { ...spData, ...mgData, ...rjData };
+      setDeliveryDaysData(allData);
+    } catch (error) {
+      console.error('Erro ao carregar dias de entrega:', error);
+    } finally {
+      setLoadingDeliveryData(false);
+    }
+  };
+  
+  loadDeliveryData();
+}, []);
+
+// ========== CARREGAR DADOS DO USUÁRIO DA TABELA ========== //
+useEffect(() => {
+  const carregarDadosUsuario = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) {
+      setUser(user);
+      
+      // Busca os dados na tabela usuarios
+      const { data: usuarioData } = await supabase
+        .from('usuarios')
+        .select('nome, avatar_url')
+        .eq('id', user.id)
+        .single();
+      
+      if (usuarioData?.nome) {
+        setUserName(usuarioData.nome);
+      } else {
+        // Fallback para o nome do Google
+        setUserName(user.user_metadata?.full_name || user.email);
+      }
+      
+      // Atualiza o avatar
+      if (usuarioData?.avatar_url) {
+        setUserAvatar(usuarioData.avatar_url);
+      } else {
+        setUserAvatar(user.user_metadata?.avatar_url || '');
+      }
+    }
+  };
+  
+  // Executa ao carregar
+  carregarDadosUsuario();
+  
+  // Listener para mudanças de autenticação (login/logout)
+  const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+    carregarDadosUsuario();
+  });
+  
+  return () => subscription?.unsubscribe();
+}, []);
 
   // Configuração de paginação
   const productsPerPage = 10;
@@ -172,7 +560,14 @@ const OfertasPage = () => {
 
   // Refs para intervalos
   const bannerIntervalRef = useRef(null);
-  const toastTimeoutRef = useRef(null);
+
+  // FUNÇÃO PARA ALTERNAR AS REGIÕES
+  const toggleRegion = (regionKey) => {
+    setOpenRegions(prev => ({
+      ...prev,
+      [regionKey]: !prev[regionKey]
+    }));
+  };
 
   // Função para redirecionar para detalhes do produto
   const redirectToProductDetails = (productId) => {
@@ -192,8 +587,23 @@ const OfertasPage = () => {
     }));
   };
 
+  // ✅ Função handleAddToCart com feedback visual
+  const handleAddToCart = (product) => {
+    addToCart(product);
+    setShowAddedFeedback(true);
+  };
+
+  // ✅ Verifica se produto já está no carrinho
+  const isProductInCart = (productId) => {
+    return cart.some(item => item.id === productId);
+  };
+
   // Efeitos
   useEffect(() => {
+    // Detecta se está no app
+    const inApp = isRunningInApp();
+    setIsApp(inApp);
+
     // Atualiza título da página dinamicamente
     document.title = dynamicSEO.title;
     
@@ -211,34 +621,24 @@ const OfertasPage = () => {
       setCurrentBannerIndex(prev => (prev + 1) % banners.length);
     }, 10000);
 
-    // Popup FIFO após 1 minuto
-    const fifoTimer = setTimeout(() => {
-      const randomImage = fifoImages[Math.floor(Math.random() * fifoImages.length)];
-      setSelectedFifoImage(randomImage);
-      setShowFifoPopup(true);
-    }, 27000);
+    // ⭐ POPUP FIFO - SÓ MOSTRA SE NÃO FOR APP
+    if (!inApp) {
+      const fifoTimer = setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * fifoImages.length);
+        setSelectedFifoItem(fifoImages[randomIndex]);
+        setShowFifoPopup(true);
+      }, 27000);
+      
+      return () => {
+        clearInterval(bannerIntervalRef.current);
+        clearTimeout(fifoTimer);
+      };
+    }
 
     return () => {
       clearInterval(bannerIntervalRef.current);
-      clearTimeout(toastTimeoutRef.current);
-      clearTimeout(fifoTimer);
     };
   }, []);
-
-  // Funções do carrinho
-  const addToCart = (product) => {
-    if (product.price > 0) {
-      setCart([...cart, product]);
-      setTotal(total + product.price);
-    }
-  };
-
-  const removeFromCart = (productId) => {
-    const updatedCart = cart.filter(item => item.id !== productId);
-    const removedItem = cart.find(item => item.id === productId);
-    setCart(updatedCart);
-    setTotal(total - (removedItem?.price || 0));
-  };
 
   // Funções do banner
   const goToNextBanner = () => {
@@ -269,13 +669,13 @@ const OfertasPage = () => {
       "image": product.image,
       "brand": {
         "@type": "Brand",
-        "name": generateBrand(product.name)
+        "name": generateBrand(product)
       },
       "offers": {
         "@type": "Offer",
         "price": product.price.toString(),
         "priceCurrency": "BRL",
-        "priceValidUntil": "2024-12-31", // Atualize esta data semanalmente
+        "priceValidUntil": "2024-12-31",
         "availability": "https://schema.org/InStock",
         "seller": {
           "@type": "Organization",
@@ -286,7 +686,6 @@ const OfertasPage = () => {
       }
     }));
 
-    // Schema adicional para a página de ofertas
     const pageSchema = {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -308,38 +707,7 @@ const OfertasPage = () => {
       padding: isMobile ? '10px' : '20px',
       backgroundColor: '#ffffff',
       minHeight: '100vh',
-      position: 'relative',
-      fontFamily: "'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif"
-    },
-    userWelcomeBar: {
-      backgroundColor: '#095400',
-      color: 'white',
-      padding: isMobile ? '12px 15px' : '15px 20px',
-      borderRadius: '10px',
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginBottom: '20px',
-      boxShadow: '0 2px 10px rgba(9, 84, 0, 0.2)'
-    },
-    welcomeMessage: {
-      fontSize: isMobile ? '14px' : '16px',
-      fontWeight: '600',
-      margin: 0
-    },
-    homeButton: {
-      backgroundColor: 'white',
-      color: '#095400',
-      border: 'none',
-      padding: isMobile ? '8px 16px' : '10px 20px',
-      borderRadius: '25px',
-      fontSize: isMobile ? '13px' : '14px',
-      fontWeight: '600',
-      cursor: 'pointer',
-      textDecoration: 'none',
-      whiteSpace: 'nowrap',
-      transition: 'all 0.3s ease',
-      boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
+      position: 'relative'
     },
     header: {
       textAlign: 'center',
@@ -376,15 +744,10 @@ const OfertasPage = () => {
       transition: 'all 0.3s ease',
       border: '1px solid #f0f0f0',
       position: 'relative',
-      height: '100%', // Garante que todos os cards tenham mesma altura
+      height: '100%',
       display: 'flex',
-      flexDirection: 'column',
-      ':hover': {
-        transform: 'translateY(-5px)',
-        boxShadow: '0 8px 25px rgba(0,0,0,0.15)'
-      }
+      flexDirection: 'column'
     },
-    // IMAGEM AJUSTADA PARA NÃO CORTAR
     productImageContainer: {
       width: '100%',
       height: isMobile ? '160px' : '220px',
@@ -398,12 +761,9 @@ const OfertasPage = () => {
     productImage: {
       width: '100%',
       height: '100%',
-      objectFit: 'contain', // Mudei de 'cover' para 'contain' para não cortar
+      objectFit: 'contain',
       padding: '10px',
-      transition: 'transform 0.3s ease',
-      ':hover': {
-        transform: 'scale(1.05)'
-      }
+      transition: 'transform 0.3s ease'
     },
     productInfo: {
       padding: isMobile ? '15px' : '20px',
@@ -430,6 +790,7 @@ const OfertasPage = () => {
     },
     showMoreButton: {
       background: 'none',
+      backgroundColor: 'transparent',
       border: 'none',
       color: '#095400',
       fontSize: '12px',
@@ -437,7 +798,11 @@ const OfertasPage = () => {
       padding: '0',
       marginTop: '5px',
       fontWeight: '600',
-      textDecoration: 'underline'
+      textDecoration: 'underline',
+      outline: 'none',
+      appearance: 'none',
+      WebkitAppearance: 'none',
+      boxShadow: 'none'
     },
     productPrice: {
       fontSize: isMobile ? '18px' : '20px',
@@ -458,21 +823,16 @@ const OfertasPage = () => {
       cursor: 'pointer',
       transition: 'all 0.3s ease',
       boxShadow: '0 2px 8px rgba(9, 84, 0, 0.3)',
-      marginTop: 'auto', // Empurra o botão para baixo
-      ':hover': {
-        backgroundColor: '#0a6b00',
-        transform: 'translateY(-2px)'
-      }
+      marginTop: 'auto'
+    },
+    addedButton: {
+      backgroundColor: '#27AE60',
+      cursor: 'default'
     },
     disabledButton: {
       backgroundColor: '#ccc',
-      cursor: 'not-allowed',
-      ':hover': {
-        backgroundColor: '#ccc',
-        transform: 'none'
-      }
+      cursor: 'not-allowed'
     },
-    // LUPA DE DETALHES
     productDetailsButton: {
       position: 'absolute',
       top: '8px',
@@ -491,11 +851,7 @@ const OfertasPage = () => {
       fontWeight: 'bold',
       transition: 'all 0.3s ease',
       zIndex: 5,
-      boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
-      ':hover': {
-        backgroundColor: '#b92c2b',
-        transform: 'scale(1.1)'
-      }
+      boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
     },
     pagination: {
       display: 'flex',
@@ -514,11 +870,7 @@ const OfertasPage = () => {
       fontSize: isMobile ? '14px' : '16px',
       fontWeight: '600',
       color: '#095400',
-      transition: 'all 0.3s ease',
-      ':hover': {
-        backgroundColor: '#095400',
-        color: '#fff'
-      }
+      transition: 'all 0.3s ease'
     },
     activePage: {
       backgroundColor: '#095400',
@@ -560,11 +912,7 @@ const OfertasPage = () => {
       justifyContent: 'center',
       boxShadow: '0 2px 10px rgba(0,0,0,0.2)',
       transition: 'all 0.3s ease',
-      fontWeight: 'bold',
-      ':hover': {
-        backgroundColor: '#095400',
-        color: 'white'
-      }
+      fontWeight: 'bold'
     },
     prevButton: {
       left: '15px'
@@ -599,7 +947,6 @@ const OfertasPage = () => {
       boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
       border: '1px solid #e0f0e0'
     },
-    // ESTILOS DO POPUP FIFO
     fifoPopupOverlay: {
       position: 'fixed',
       top: 0,
@@ -663,11 +1010,46 @@ const OfertasPage = () => {
       cursor: 'pointer',
       textDecoration: 'none',
     },
+    feedbackToast: {
+      position: 'fixed',
+      top: '20px',
+      right: '20px',
+      backgroundColor: '#27AE60',
+      color: 'white',
+      padding: '12px 20px',
+      borderRadius: '8px',
+      zIndex: 9999,
+      animation: 'fadeInOut 2s ease-in-out',
+      fontWeight: 'bold',
+      boxShadow: '0 4px 12px rgba(39, 174, 96, 0.3)',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
+    },
+    // ✅ ESTILO PARA MENSAGEM DE BOAS-VINDAS (igual ao [id].js)
+    welcomeMessage: {
+      backgroundColor: '#f8f9fa',
+      padding: '10px 15px',
+      borderRadius: '8px',
+      fontSize: '14px',
+      color: '#333',
+      fontWeight: '600',
+      textAlign: 'center',
+      marginBottom: '15px',
+      border: '1px solid #e0e0e0'
+    }
   };
 
   // ========== RENDERIZAÇÃO ========== //
   return (
     <div style={styles.container}>
+      {/* ✅ FEEDBACK VISUAL AO ADICIONAR PRODUTO */}
+      {showAddedFeedback && (
+        <div style={styles.feedbackToast}>
+          ✅ Produto adicionado ao carrinho!
+        </div>
+      )}
+
       {/* ✅ SCHEMA.ORG DINÂMICO */}
       {generateSchemaOrg().map((schema, index) => (
         <script
@@ -677,24 +1059,416 @@ const OfertasPage = () => {
         />
       ))}
 
-      {/* Barra de boas-vindas */}
-      <div
-        style={{
-          ...styles.userWelcomeBar,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center'
-        }}
-      >
-        <p style={styles.welcomeMessage}>
+      {/* ✅ MENSAGEM DE BOAS-VINDAS SE USUÁRIO ESTIVER LOGADO (IGUAL AO [id].js) */}
+      {user && (
+        <div style={styles.welcomeMessage}>
+          Olá {userName || 'Cliente'}, seja bem-vindo(a)!
+        </div>
+      )}
+
+      {/* ========== BARRA COM OS 3 BOTÕES - SEMPRE VISÍVEL ========== */}
+      <div style={{
+        backgroundColor: '#095400',
+        color: 'white',
+        padding: isMobile ? '12px 15px' : '15px 20px',
+        borderRadius: '8px',
+        marginBottom: isMobile ? '15px' : '20px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        boxShadow: '0 2px 10px rgba(9, 84, 0, 0.2)'
+      }}>
+        {/* Linha 1: Mensagem */}
+        <p style={{
+          fontSize: isMobile ? '16px' : '18px',
+          fontWeight: '600',
+          margin: 0,
+          marginBottom: '10px',
+          textAlign: 'left',
+          width: '100%'
+        }}>
           🎯 OFERTAS DA SEMANA - Marques Vendas PMG
         </p>
-        <a
-          href="/"
-          style={{ ...styles.homeButton, marginTop: '8px' }}
-        >
-          🏠 Página Inicial
-        </a>
+        
+        {/* Linha 2: Botões */}
+        <div style={{
+          display: 'flex',
+          gap: '10px',
+          alignItems: 'center',
+          flexWrap: 'wrap'
+        }}>
+          {/* BOTÃO PÁGINA INICIAL */}
+          <a href="/" className="btn-top btn-top-primary">
+            Página Inicial
+          </a>
+          
+          {/* BOTÃO ONDE ENTREGAMOS */}
+          <div style={{ position: 'relative', display: 'inline-block' }}>
+            <button
+              onClick={() => setShowCitiesMenu(!showCitiesMenu)}
+              className="btn-top btn-top-danger"
+            >
+              Onde Entregamos
+              <span style={{
+                transition: 'transform 0.3s',
+                fontSize: '12px',
+                transform: showCitiesMenu ? 'rotate(180deg)' : 'rotate(0deg)'
+              }}>
+                ▼
+              </span>
+            </button>
+            
+            {/* MENU DROPDOWN */}
+            {showCitiesMenu && (
+              <>
+                {/* Overlay para fechar ao clicar fora */}
+                <div 
+                  style={{
+                    position: 'fixed',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    zIndex: 998,
+                    backgroundColor: 'transparent'
+                  }}
+                  onClick={() => setShowCitiesMenu(false)}
+                />
+                
+                {/* Container do Menu */}
+                <div 
+                  style={{
+                    position: 'absolute',
+                    top: '100%',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    zIndex: 999,
+                    backgroundColor: 'white',
+                    borderRadius: '8px',
+                    boxShadow: '0 4px 15px rgba(0,0,0,0.15)',
+                    border: '2px solid #e53935',
+                    width: windowWidth > 768 ? '350px' : '280px',
+                    maxHeight: '400px',
+                    overflowY: 'auto',
+                    marginTop: '8px'
+                  }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {/* Cabeçalho do Menu */}
+                  <div style={{
+                    padding: '12px 15px',
+                    borderBottom: '1px solid #eee',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    backgroundColor: '#fff5f5'
+                  }}>
+                    <strong style={{ 
+                      color: '#095400', 
+                      fontSize: windowWidth > 768 ? '16px' : '14px',
+                      fontWeight: '600'
+                    }}>
+                      📍 Onde Entregamos
+                    </strong>
+                    <button
+                      onClick={() => setShowCitiesMenu(false)}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: '#e53935',
+                        cursor: 'pointer',
+                        fontSize: '20px',
+                        fontWeight: 'bold',
+                        padding: '0',
+                        width: '24px',
+                        height: '24px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        borderRadius: '50%'
+                      }}
+                    >
+                      ×
+                    </button>
+                  </div>
+                  
+                  {/* Conteúdo do Menu */}
+                  <div style={{ padding: '15px' }}>
+                    {/* SÃO PAULO */}
+                    <div style={{ marginBottom: '15px' }}>
+                      <div 
+                        onClick={() => toggleRegion('sp')}
+                        style={{
+                          color: '#095400',
+                          fontWeight: '600',
+                          fontSize: windowWidth > 768 ? '15px' : '13px',
+                          marginBottom: '8px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          cursor: 'pointer',
+                          padding: '5px',
+                          borderRadius: '4px'
+                        }}
+                      >
+                        <span>🏢</span>
+                        <span>Estado de São Paulo</span>
+                        <span style={{
+                          marginLeft: 'auto',
+                          fontSize: '12px',
+                          transform: openRegions.sp ? 'rotate(180deg)' : 'rotate(0deg)',
+                          transition: 'transform 0.2s'
+                        }}>
+                          ▼
+                        </span>
+                      </div>
+                      
+                      {openRegions.sp && (
+                        <div style={{
+                          marginLeft: '10px',
+                          paddingLeft: '10px',
+                          borderLeft: '2px solid #095400',
+                          maxHeight: '120px',
+                          overflowY: 'auto'
+                        }}>
+                          {citiesData.sp.regions.map((city, index) => {
+                            const cityKey = city;
+                            const hasDeliveryData = deliveryDaysData[cityKey];
+                            
+                            return (
+                              <div key={index}>
+                                <div style={{ 
+                                  padding: '5px 0', 
+                                  color: '#555',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                  cursor: hasDeliveryData ? 'pointer' : 'default'
+                                }}>
+                                  <span>• {city}</span>
+                                  {hasDeliveryData && (
+                                    <button
+                                      onClick={() => toggleCityExpand(cityKey)}
+                                      style={{
+                                        background: 'none',
+                                        border: 'none',
+                                        color: '#e53935',
+                                        cursor: 'pointer',
+                                        fontSize: '12px',
+                                        padding: '4px 8px',
+                                        borderRadius: '4px'
+                                      }}
+                                    >
+                                      ▼
+                                    </button>
+                                  )}
+                                </div>
+                                
+                                {expandedCity === cityKey && hasDeliveryData && (
+                                  <DeliveryDaysDisplay days={deliveryDaysData[cityKey]} />
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* RIO DE JANEIRO */}
+                    <div style={{ marginBottom: '15px' }}>
+                      <div 
+                        onClick={() => toggleRegion('rj')}
+                        style={{
+                          color: '#095400',
+                          fontWeight: '600',
+                          fontSize: windowWidth > 768 ? '15px' : '13px',
+                          marginBottom: '8px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          cursor: 'pointer',
+                          padding: '5px',
+                          borderRadius: '4px'
+                        }}
+                      >
+                        <span>🏖️</span>
+                        <span>Sul do Rio de Janeiro</span>
+                        <span style={{
+                          marginLeft: 'auto',
+                          fontSize: '12px',
+                          transform: openRegions.rj ? 'rotate(180deg)' : 'rotate(0deg)',
+                          transition: 'transform 0.2s'
+                        }}>
+                          ▼
+                        </span>
+                      </div>
+                      
+                      {openRegions.rj && (
+                        <div style={{
+                          marginLeft: '10px',
+                          paddingLeft: '10px',
+                          borderLeft: '2px solid #e53935',
+                          maxHeight: '120px',
+                          overflowY: 'auto'
+                        }}>
+                          {citiesData.rj.cities.map((city, index) => {
+                            const cityKey = `${city}-RJ`;
+                            const hasDeliveryData = deliveryDaysData[cityKey];
+                            
+                            return (
+                              <div key={index}>
+                                <div style={{ 
+                                  padding: '5px 0', 
+                                  color: '#555',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                  cursor: hasDeliveryData ? 'pointer' : 'default'
+                                }}>
+                                  <span>• {city}</span>
+                                  {hasDeliveryData && (
+                                    <button
+                                      onClick={() => toggleCityExpand(cityKey)}
+                                      style={{
+                                        background: 'none',
+                                        border: 'none',
+                                        color: '#e53935',
+                                        cursor: 'pointer',
+                                        fontSize: '12px',
+                                        padding: '4px 8px',
+                                        borderRadius: '4px'
+                                      }}
+                                    >
+                                      ▼
+                                    </button>
+                                  )}
+                                </div>
+                                
+                                {expandedCity === cityKey && hasDeliveryData && (
+                                  <DeliveryDaysDisplay days={deliveryDaysData[cityKey]} />
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* MINAS GERAIS */}
+                    <div>
+                      <div 
+                        onClick={() => toggleRegion('mg')}
+                        style={{
+                          color: '#095400',
+                          fontWeight: '600',
+                          fontSize: windowWidth > 768 ? '15px' : '13px',
+                          marginBottom: '8px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          cursor: 'pointer',
+                          padding: '5px',
+                          borderRadius: '4px'
+                        }}
+                      >
+                        <span>⛰️</span>
+                        <span>Sul de Minas Gerais</span>
+                        <span style={{
+                          marginLeft: 'auto',
+                          fontSize: '12px',
+                          transform: openRegions.mg ? 'rotate(180deg)' : 'rotate(0deg)',
+                          transition: 'transform 0.2s'
+                        }}>
+                          ▼
+                        </span>
+                      </div>
+                      
+                      {openRegions.mg && (
+                        <div style={{
+                          marginLeft: '10px',
+                          paddingLeft: '10px',
+                          borderLeft: '2px solid #e53935',
+                          maxHeight: '120px',
+                          overflowY: 'auto'
+                        }}>
+                          {citiesData.mg.cities.map((city, index) => {
+                            const cityKey = `${city}-MG`;
+                            const hasDeliveryData = deliveryDaysData[cityKey];
+                            
+                            return (
+                              <div key={index}>
+                                <div style={{ 
+                                  padding: '5px 0', 
+                                  color: '#555',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                  cursor: hasDeliveryData ? 'pointer' : 'default'
+                                }}>
+                                  <span>• {city}</span>
+                                  {hasDeliveryData && (
+                                    <button
+                                      onClick={() => toggleCityExpand(cityKey)}
+                                      style={{
+                                        background: 'none',
+                                        border: 'none',
+                                        color: '#e53935',
+                                        cursor: 'pointer',
+                                        fontSize: '12px',
+                                        padding: '4px 8px',
+                                        borderRadius: '4px'
+                                      }}
+                                    >
+                                      ▼
+                                    </button>
+                                  )}
+                                </div>
+                                
+                                {expandedCity === cityKey && hasDeliveryData && (
+                                  <DeliveryDaysDisplay days={deliveryDaysData[cityKey]} />
+                                )}
+                              </div>
+                            );
+                          })}
+                          
+                          {citiesData.mg.cities.length > 59 && (
+                            <div style={{
+                              color: '#888',
+                              fontSize: '12px',
+                              fontStyle: 'italic',
+                              padding: '5px 0'
+                            }}>
+                              + {citiesData.mg.cities.length - 59} cidades...
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  
+                  {/* Rodapé do Menu */}
+                  <div style={{
+                    padding: '10px 15px',
+                    borderTop: '1px solid #eee',
+                    fontSize: '12px',
+                    color: '#888',
+                    textAlign: 'center',
+                    backgroundColor: '#f9f9f9'
+                  }}>
+                    Clique nas regiões para expandir
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+          
+          {/* BOTÃO PERGUNTAS FREQUENTES */}
+          <Link href="/faq" legacyBehavior>
+            <a className="btn-top btn-top-primary">
+              ❓ Perguntas
+            </a>
+          </Link>
+        </div>
       </div>
 
       {/* Cabeçalho */}
@@ -709,10 +1483,8 @@ const OfertasPage = () => {
           }}
         />
         
-        {/* ✅ H1 DINÂMICO */}
         <h1 style={styles.title}>🔥 Ofertas PMG Atacadista</h1>
         
-        {/* ✅ H2 DINÂMICO */}
         <h2 style={{ 
           color: '#e53935', 
           fontSize: isMobile ? '18px' : '24px',
@@ -763,7 +1535,6 @@ const OfertasPage = () => {
         Mostrando {indexOfFirstProduct + 1}-{Math.min(indexOfLastProduct, featuredProducts.length)} de {featuredProducts.length} produtos em oferta
       </div>
 
-      {/* ✅ H3 DINÂMICO */}
       <h3 style={{ 
         color: '#333', 
         fontSize: isMobile ? '18px' : '22px',
@@ -774,13 +1545,14 @@ const OfertasPage = () => {
         🛒 Produtos em Destaque - Clique na Lupa para Detalhes
       </h3>
 
-      {/* Grade de produtos COM IMAGENS AJUSTADAS */}
+      {/* Grade de produtos */}
       <div style={styles.productsGrid}>
         {currentProducts.map(product => {
           const seo = generateImageSEO(product);
+          const inCart = isProductInCart(product.id);
           
           return (
-            <div key={product.id} style={styles.productCard}>
+            <div key={product.id} className="product-card-hover" style={styles.productCard}>
               {/* BOTÃO LUPA */}
               <button
                 onClick={() => redirectToProductDetails(product.id)}
@@ -790,7 +1562,7 @@ const OfertasPage = () => {
                 🔍
               </button>
               
-              {/* CONTAINER DA IMAGEM - AJUSTADO */}
+              {/* CONTAINER DA IMAGEM */}
               <div style={styles.productImageContainer}>
                 <img 
                   src={product.image} 
@@ -805,13 +1577,21 @@ const OfertasPage = () => {
               
               <div style={styles.productInfo}>
                 <div style={styles.productNameContainer}>
-                  <h4 style={{
-                    ...styles.productName,
-                    WebkitLineClamp: expandedDescriptions[product.id] ? 'unset' : (isMobile ? 3 : 3)
-                  }}>
+                  <h4 
+                    ref={(el) => {
+                      if (el && isMobile) {
+                        checkIfNeedsExpand(product.id, el);
+                      }
+                    }}
+                    style={{
+                      ...styles.productName,
+                      WebkitLineClamp: expandedDescriptions[product.id] ? 'unset' : (isMobile ? 2 : 5)
+                    }}
+                  >
                     {product.name}
                   </h4>
-                  {product.name.length > (isMobile ? 40 : 60) && (
+                  
+                  {isMobile && needsExpand[product.id] && (
                     <button 
                       onClick={() => toggleDescription(product.id)}
                       style={styles.showMoreButton}
@@ -826,14 +1606,18 @@ const OfertasPage = () => {
                 </p>
 
                 <button
-                  onClick={() => addToCart(product)}
+                  onClick={() => handleAddToCart(product)}
                   disabled={product.price === 0}
+                  className={!inCart && product.price > 0 ? 'add-to-cart-btn' : ''}
                   style={{
                     ...styles.addButton,
+                    ...(inCart && styles.addedButton),
                     ...(product.price === 0 && styles.disabledButton)
                   }}
                 >
-                  {product.price > 0 ? '🛒 Adicionar ao Carrinho' : '❌ Indisponível'}
+                  {product.price > 0 ? 
+                    (inCart ? '✓ Adicionado' : '🛒 Adicionar ao Carrinho') : 
+                    '❌ Indisponível'}
                 </button>
               </div>
             </div>
@@ -879,8 +1663,14 @@ const OfertasPage = () => {
         </button>
       </div>
 
-      {/* Carrinho */}
-      <Cart cart={cart} setCart={setCart} removeFromCart={removeFromCart} total={total} />
+      {/* ✅ CARRINHO GLOBAL - usa as mesmas props */}
+      <Cart 
+        cart={cart} 
+        setCart={setCart} 
+        removeFromCart={removeFromCart} 
+        adjustQuantity={adjustQuantity}
+        total={total} 
+      />
 
       {/* CTA */}
       <div style={styles.ctaSection}>
@@ -959,8 +1749,8 @@ const OfertasPage = () => {
         </div>
       </div>
       
-      {/* Popup FIFO */}
-      {showFifoPopup && (
+      {/* ⭐ Popup FIFO - SÓ MOSTRA SE NÃO FOR APP */}
+      {!isApp && showFifoPopup && selectedFifoItem && (
         <div style={styles.fifoPopupOverlay}>
           <div style={styles.fifoPopupContent}>
             <button 
@@ -977,17 +1767,17 @@ const OfertasPage = () => {
                 playsInline
                 style={styles.fifoPopupImage}
               >
-                <source src={selectedFifoImage} type="video/mp4" />
+                <source src={selectedFifoItem.video} type="video/mp4" />
                 Seu navegador não suporta vídeo HTML5
               </video>
             </div>
             <a
-              href="http://localhost:3000/indicacoes"
+              href={selectedFifoItem.url}
               target="_blank"
               rel="noopener noreferrer"
               style={styles.fifoPopupButton}
             >
-              PARTICIPE
+              COMPRAR AGORA
             </a>
           </div>
         </div>
@@ -1035,7 +1825,7 @@ const OfertasPage = () => {
         </p>
       </div>
 
-      {/* Rodapé (mantido igual) */}
+      {/* Rodapé */}
       <footer style={{
         marginTop: '60px',
         padding: '30px 15px',
@@ -1067,171 +1857,86 @@ const OfertasPage = () => {
             📋 Informações Legais
           </h3>
 
-          {/* Links Principais em Grid Responsivo */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-            gap: '15px',
-            marginBottom: '30px',
-            width: '100%'
-          }}>
-            
-            {/* Política de Privacidade */}
-            <Link href="/politica-de-privacidade" passHref legacyBehavior>
-              <a style={{ 
-                color: '#095400', 
-                textDecoration: 'none',
-                fontWeight: '600',
-                fontSize: '14px',
-                padding: '12px 8px',
-                borderRadius: '8px',
-                transition: 'all 0.3s ease',
-                backgroundColor: 'white',
-                border: '1px solid #e0e0e0',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
-                minHeight: '50px'
-              }}
-              onMouseOver={(e) => {
-                e.target.style.backgroundColor = '#095400';
-                e.target.style.color = 'white';
-                e.target.style.transform = 'translateY(-2px)';
-                e.target.style.boxShadow = '0 4px 8px rgba(9, 84, 0, 0.2)';
-              }}
-              onMouseOut={(e) => {
-                e.target.style.backgroundColor = 'white';
-                e.target.style.color = '#095400';
-                e.target.style.transform = 'translateY(0)';
-                e.target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
-              }}
-              title="Política de Privacidade"
-              aria-label="Leia nossa Política de Privacidade"
-            >
-              <span>🔒</span>
-              Privacidade
-            </a>
-            </Link>
+{/* Links Principais em Grid Responsivo */}
+<div style={{
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+  gap: '15px',
+  marginBottom: '30px',
+  width: '100%'
+}}>
+  
+  {/* Política de Privacidade */}
+  <Link href="/politica-de-privacidade" passHref legacyBehavior>
+    <a className="btn-top btn-top-primary" style={{
+      minHeight: '50px',
+      justifyContent: 'center',
+      fontSize: '14px',
+      padding: '12px 8px',
+      borderRadius: '8px',
+      backgroundColor: 'white',
+      border: '1px solid #e0e0e0',
+      boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+    }}>
+      <span>🔒</span>
+      Privacidade
+    </a>
+  </Link>
 
-            {/* Política de Devolução e Reembolso */}
-            <Link href="/politica-devolucao-e-reembolso" passHref legacyBehavior>
-              <a style={{ 
-                color: '#095400', 
-                textDecoration: 'none',
-                fontWeight: '600',
-                fontSize: '14px',
-                padding: '12px 8px',
-                borderRadius: '8px',
-                transition: 'all 0.3s ease',
-                backgroundColor: 'white',
-                border: '1px solid #e0e0e0',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
-                minHeight: '50px'
-              }}
-              onMouseOver={(e) => {
-                e.target.style.backgroundColor = '#095400';
-                e.target.style.color = 'white';
-                e.target.style.transform = 'translateY(-2px)';
-                e.target.style.boxShadow = '0 4px 8px rgba(9, 84, 0, 0.2)';
-              }}
-              onMouseOut={(e) => {
-                e.target.style.backgroundColor = 'white';
-                e.target.style.color = '#095400';
-                e.target.style.transform = 'translateY(0)';
-                e.target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
-              }}
-              title="Política de Devolução e Reembolso"
-              aria-label="Leia nossa Política de Devolução e Reembolso"
-            >
-              <span>🔄</span>
-              Política de Devolução e Reembolso
-            </a>
-            </Link>
+  {/* Política de Devolução e Reembolso - SÓ QUEBRA O TEXTO, MANTÉM O PADRÃO */}
+  <Link href="/politica-devolucao-e-reembolso" passHref legacyBehavior>
+    <a className="btn-top btn-top-primary" style={{
+      minHeight: '50px',
+      justifyContent: 'center',
+      fontSize: '14px',
+      padding: '12px 8px',
+      borderRadius: '8px',
+      backgroundColor: 'white',
+      border: '1px solid #e0e0e0',
+      boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
+      whiteSpace: 'normal',
+      textAlign: 'center',
+      lineHeight: '1.3'
+    }}>
+      <span>🔄</span>
+      Política de Devolução e Reembolso
+    </a>
+  </Link>
 
-            {/* Termos de Uso */}
-            <Link href="/termos" passHref legacyBehavior>
-              <a style={{ 
-                color: '#095400', 
-                textDecoration: 'none',
-                fontWeight: '600',
-                fontSize: '14px',
-                padding: '12px 8px',
-                borderRadius: '8px',
-                transition: 'all 0.3s ease',
-                backgroundColor: 'white',
-                border: '1px solid #e0e0e0',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
-                minHeight: '50px'
-              }}
-              onMouseOver={(e) => {
-                e.target.style.backgroundColor = '#095400';
-                e.target.style.color = 'white';
-                e.target.style.transform = 'translateY(-2px)';
-                e.target.style.boxShadow = '0 4px 8px rgba(9, 84, 0, 0.2)';
-              }}
-              onMouseOut={(e) => {
-                e.target.style.backgroundColor = 'white';
-                e.target.style.color = '#095400';
-                e.target.style.transform = 'translateY(0)';
-                e.target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
-              }}
-              title="Termos de Uso"
-              aria-label="Leia nossos Termos de Uso"
-            >
-              <span>📄</span>
-              Termos
-            </a>
-            </Link>
+  {/* Termos de Uso */}
+  <Link href="/termos" passHref legacyBehavior>
+    <a className="btn-top btn-top-primary" style={{
+      minHeight: '50px',
+      justifyContent: 'center',
+      fontSize: '14px',
+      padding: '12px 8px',
+      borderRadius: '8px',
+      backgroundColor: 'white',
+      border: '1px solid #e0e0e0',
+      boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+    }}>
+      <span>📄</span>
+      Termos
+    </a>
+  </Link>
 
-            {/* Quem Somos */}
-            <Link href="/quem-somos" passHref legacyBehavior>
-              <a style={{ 
-                color: '#095400', 
-                textDecoration: 'none',
-                fontWeight: '600',
-                fontSize: '14px',
-                padding: '12px 8px',
-                borderRadius: '8px',
-                transition: 'all 0.3s ease',
-                backgroundColor: 'white',
-                border: '1px solid #e0e0e0',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.05)',
-                minHeight: '50px'
-              }}
-              onMouseOver={(e) => {
-                e.target.style.backgroundColor = '#095400';
-                e.target.style.color = 'white';
-                e.target.style.transform = 'translateY(-2px)';
-                e.target.style.boxShadow = '0 4px 8px rgba(9, 84, 0, 0.2)';
-              }}
-              onMouseOut={(e) => {
-                e.target.style.backgroundColor = 'white';
-                e.target.style.color = '#095400';
-                e.target.style.transform = 'translateY(0)';
-                e.target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
-              }}
-              title="Quem Somos"
-              aria-label="Conheça mais sobre nós"
-            >
-              <span>👥</span>
-              Sobre
-            </a>
-            </Link>
-          </div>
+  {/* Quem Somos */}
+  <Link href="/quem-somos" passHref legacyBehavior>
+    <a className="btn-top btn-top-primary" style={{
+      minHeight: '50px',
+      justifyContent: 'center',
+      fontSize: '14px',
+      padding: '12px 8px',
+      borderRadius: '8px',
+      backgroundColor: 'white',
+      border: '1px solid #e0e0e0',
+      boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+    }}>
+      <span>👥</span>
+      Sobre
+    </a>
+  </Link>
+</div>
 
           {/* Linha Divisa */}
           <div style={{
@@ -1280,14 +1985,6 @@ const OfertasPage = () => {
                   border: '1px solid #e0e0e0',
                   boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
                 }}
-                onMouseOver={(e) => {
-                  e.target.style.transform = 'scale(1.1)';
-                  e.target.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
-                }}
-                onMouseOut={(e) => {
-                  e.target.style.transform = 'scale(1)';
-                  e.target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-                }}
               >
                 <img 
                   src="https://i.imgur.com/prULUUA.png" 
@@ -1316,14 +2013,6 @@ const OfertasPage = () => {
                   backgroundColor: 'white',
                   border: '1px solid #e0e0e0',
                   boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-                }}
-                onMouseOver={(e) => {
-                  e.target.style.transform = 'scale(1.1)';
-                  e.target.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
-                }}
-                onMouseOut={(e) => {
-                  e.target.style.transform = 'scale(1)';
-                  e.target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
                 }}
               >
                 <img 
@@ -1354,14 +2043,6 @@ const OfertasPage = () => {
                   border: '1px solid #e0e0e0',
                   boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
                 }}
-                onMouseOver={(e) => {
-                  e.target.style.transform = 'scale(1.1)';
-                  e.target.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
-                }}
-                onMouseOut={(e) => {
-                  e.target.style.transform = 'scale(1)';
-                  e.target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-                }}
               >
                 <img 
                   src="https://i.imgur.com/WfpZ8Gg.png" 
@@ -1381,6 +2062,23 @@ const OfertasPage = () => {
             paddingTop: '15px',
             borderTop: '1px solid #e0e0e0'
           }}>
+            <p style={{ 
+              margin: '0 0 15px 0', 
+              fontSize: '11px', 
+              color: '#999',
+              lineHeight: '1.4',
+              fontStyle: 'italic',
+              maxWidth: '800px',
+              marginLeft: 'auto',
+              marginRight: 'auto',
+              padding: '0 10px'
+            }}>
+              <strong>PMG Atacadista</strong> - Seu fornecedor de confiança em <strong>São Paulo</strong>. 
+              Especializados em <strong>atacado food service</strong> para restaurantes, bares e mercados. 
+              Atendemos <strong>Itapecerica da Serra, Grande SP, Sul de Minas Gerais e Sul do Rio de Janeiro</strong>. 
+              Trabalhamos com as melhores marcas do mercado para garantir qualidade e satisfação aos nossos clientes.
+            </p>
+            
             <p style={{ 
               margin: '8px 0', 
               fontSize: '14px',
@@ -1409,6 +2107,24 @@ const OfertasPage = () => {
           </div>
         </div>
       </footer>
+
+      {/* ✅ ESTILOS CSS ADICIONAIS */}
+      <style jsx>{`
+        @keyframes fadeInOut {
+          0%, 100% { opacity: 0; transform: translateY(-10px); }
+          10%, 90% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideDown {
+          from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+          }
+        }
+      `}</style>
     </div>
   );
 };

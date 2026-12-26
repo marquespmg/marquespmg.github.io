@@ -1,91 +1,661 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
+import { useRouter } from 'next/router';
+// ==============================================
+// ✅ IMPORTA SOMENTE O ARRAY DE PRODUTOS
+// ==============================================
+import { produtosArray } from './produtos';
+
+// ✅ IMPORTA O HOOK DE VALIDADE
+import { useProdutoIdPmg } from '../hook/useProdutoIdPmg';
+import { useEstoque } from '../hook/useEstoque';
+
+// ==============================================
+// 🎁 CONFIGURAÇÃO DAS CAMPANHAS "COMPRE E GANHE"
+// ==============================================
+
+// ⭐ CAMPANHA McCAIN (Super Campanha Dezembro 2026)
+const CAMPANHA_MCCAIN_CART = {
+  ativa: false,
+  ids: [
+    1098, 1170, 1171, 1174, 1176, 1177, 1178, 1195, 1203,
+    1204, 1208, 1213, 1215, 1895, 2158, 2162, 2164, 2423
+  ],
+  minimo: 5
+};
+
+// ==============================================
+// ⚡ CONFIGURAÇÃO DA OFERTA RELÂMPAGO
+// ==============================================
+const OFERTA_RELAMPAGO_CART = {
+  ativa: false,
+  ids: [746, 765, 752, 877]
+};
+
+// ==============================================
+// 🎉 CONFIGURAÇÃO: PROMOÇÃO QUINTA-FEIRA (R$ 600)
+// - true  → ativa a promoção (R$ 600 até 11h de quinta)
+// - false → desativa (pedido mínimo sempre R$ 900)
+// ==============================================
+const PROMOCAO_QUINTA_ATIVA = false; // 👈 MUDE AQUI PRA ATIVAR/DESATIVAR
+
+// ✅ Array com IDs dos produtos em oferta
+const PRODUTOS_EM_OFERTA = [52, 53, 3164, 896, 924, 711, 712, 1282, 1355, 1365];
+
+// ⭐ NOVO: Array com IDs da Oferta Relâmpago
+const PRODUTOS_OFERTA_RELAMPAGO = OFERTA_RELAMPAGO_CART.ids;
+
+// ⭐ FUNÇÃO PARA VERIFICAR SE É OFERTA RELÂMPAGO
+const isOfertaRelampago = (productId) => {
+  if (!OFERTA_RELAMPAGO_CART.ativa) return false;
+  return PRODUTOS_OFERTA_RELAMPAGO.includes(productId);
+};
+
+// ✅ Configuração dos cupons
+const CUPONS = {
+  PEDIDO1000: {
+    nome: 'PEDIDO1000',
+    minimo: 1000,
+    desconto: 1.5,
+    descricao: '1.5% de desconto para pedidos acima de R$ 1.000'
+  },
+  PEDIDO2000: {
+    nome: 'PEDIDO2000',
+    minimo: 2000,
+    desconto: 2,
+    descricao: '2% de desconto para pedidos acima de R$ 2.000'
+  }
+};
+
+const CART_STORAGE_KEY = 'cart_data';
+
+// ==============================================
+// ✅ FUNÇÃO PARA FILTRAR PRODUTOS INDISPONÍVEIS
+// (preço zerado OU estoque 0)
+// ==============================================
+const filtrarProdutosZerados = (cartItems, temEstoque) => {
+  if (!cartItems || cartItems.length === 0) return cartItems;
+
+  const itensFiltrados = cartItems.filter(item => {
+    // 1️⃣ Verifica preço
+    const temPrecoValido = item.price > 0;
+
+    if (!temPrecoValido) {
+      console.log(`🗑️ Removendo produto ID ${item.id} - ${item.name} (preço zerado)`);
+      return false;
+    }
+
+    // 2️⃣ Verifica estoque (se a função foi passada)
+    if (typeof temEstoque === 'function') {
+      const temNoEstoque = temEstoque(item.id);
+      if (!temNoEstoque) {
+        console.log(`🗑️ Removendo produto ID ${item.id} - ${item.name} (sem estoque)`);
+        return false;
+      }
+    }
+
+    return true;
+  });
+
+  const removidos = cartItems.length - itensFiltrados.length;
+  if (removidos > 0) {
+    console.log(`🗑️ ${removidos} produto(s) indisponível(eis) removido(s) do carrinho`);
+  }
+
+  return itensFiltrados;
+};
+
+// ==============================================
+// ✅ FUNÇÃO PARA VERIFICAR CAMPANHA (McCAIN)
+// ==============================================
+const verificarCampanha = (cartItems) => {
+  const mccainCount = cartItems
+    .filter(item => CAMPANHA_MCCAIN_CART.ids.includes(item.id) && !isOfertaRelampago(item.id))
+    .reduce((sum, item) => sum + (item.quantity || 1), 0);
+
+  const qualificada = CAMPANHA_MCCAIN_CART.ativa && mccainCount >= CAMPANHA_MCCAIN_CART.minimo;
+
+  return {
+    qualificada,
+    desconto: qualificada ? 2 : 0,
+    nomeCampanhaAtiva: qualificada ? 'McCain' : '',
+    mccain: {
+      count: mccainCount,
+      minimo: CAMPANHA_MCCAIN_CART.minimo,
+      qualificada
+    }
+  };
+};
+
+// ==============================================
+// ✅ FUNÇÃO PARA CALCULAR DESCONTO DA CAMPANHA
+// ==============================================
+const calcularDescontoCampanha = (cartItems, groupedItems) => {
+  const campanhaInfo = verificarCampanha(cartItems);
+  
+  if (!campanhaInfo.qualificada) {
+    return { totalDesconto: 0, itensComDesconto: {}, nomeCampanha: '' };
+  }
+
+  const itensElegiveis = groupedItems.filter(
+    item => !PRODUTOS_EM_OFERTA.includes(item.id) && !isOfertaRelampago(item.id)
+  );
+
+  if (itensElegiveis.length === 0) {
+    return { totalDesconto: 0, itensComDesconto: {}, nomeCampanha: '' };
+  }
+
+  const totalElegivel = itensElegiveis.reduce((sum, item) => sum + item.totalPrice, 0);
+  const percentualDesconto = 2 / 100;
+  const descontoTotal = totalElegivel * percentualDesconto;
+
+  const itensComDesconto = {};
+  itensElegiveis.forEach(item => {
+    itensComDesconto[item.id] = {
+      totalPrice: item.totalPrice,
+      proporcao: item.totalPrice / totalElegivel,
+      descontoAplicado: descontoTotal * (item.totalPrice / totalElegivel)
+    };
+  });
+
+  return {
+    totalDesconto: descontoTotal,
+    itensComDesconto,
+    percentualAplicado: 2,
+    nomeCampanha: campanhaInfo.nomeCampanhaAtiva
+  };
+};
+
+// ==============================================
+// ✅ FUNÇÃO: PEDIDO MÍNIMO DINÂMICO
+// - Se PROMOCAO_QUINTA_ATIVA = false → sempre R$ 900
+// - Se PROMOCAO_QUINTA_ATIVA = true:
+//   - Quinta até 10h59 → R$ 600
+//   - Outros dias/horários → R$ 900
+// ==============================================
+const getPedidoMinimo = () => {
+  // Se a promoção estiver desativada, sempre R$ 900
+  if (!PROMOCAO_QUINTA_ATIVA) {
+    return 900;
+  }
+
+  const agora = new Date();
+  const brasilia = new Date(
+    agora.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })
+  );
+
+  const dia = brasilia.getDay();    // 0 = domingo, ..., 4 = quinta, ..., 6 = sábado
+  const hora = brasilia.getHours();
+
+  // Quinta-feira (4) até 10h59 → R$ 600
+  if (dia === 4 && hora < 11) {
+    return 600;
+  }
+
+  // Outros dias/horários → R$ 900
+  return 900;
+};
+
+// ==============================================
+// ✅ FUNÇÃO: VERIFICAR SE ESTÁ NA JANELA DE ATUALIZAÇÃO
+// - Se PROMOCAO_QUINTA_ATIVA = false → sempre false (não atualiza)
+// - Se PROMOCAO_QUINTA_ATIVA = true:
+//   - Quinta, entre 10h30 e 10h59 → true
+//   - Outros horários → false
+// ==============================================
+const isNaJanelaDeAtualizacao = () => {
+  // Se a promoção estiver desativada, não precisa atualizar
+  if (!PROMOCAO_QUINTA_ATIVA) {
+    return false;
+  }
+
+  const agora = new Date();
+  const brasilia = new Date(
+    agora.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })
+  );
+
+  const dia = brasilia.getDay();
+  const hora = brasilia.getHours();
+  const minuto = brasilia.getMinutes();
+
+  // Quinta-feira (4), entre 10h30 e 11h00 (incluindo 11h00)
+  if (dia === 4 && hora === 10 && minuto >= 30) {
+    return true;
+  }
+  if (dia === 4 && hora === 11 && minuto === 0) {
+    return true;
+  }
+
+  return false;
+};
 
 const Cart = ({ cart, setCart, removeFromCart }) => {
+  const router = useRouter();
   const [paymentMethod, setPaymentMethod] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
   const [showAddedFeedback, setShowAddedFeedback] = useState(false);
   const [user, setUser] = useState(null);
+  const [isCollapsed, setIsCollapsed] = useState(true);
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [cupomExpanded, setCupomExpanded] = useState(false);
+  const [finalizando, setFinalizando] = useState(false);
 
-  // ✅ 1. Verifica se usuário está logado (SIMPLEX)
-  useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
-        setUser(session?.user || null);
+  // ✅ Estado para controle da mensagem de login
+  const [showLoginMessage, setShowLoginMessage] = useState(false);
+  
+  // ✅ Estado para quantidades digitadas
+  const [inputQuantities, setInputQuantities] = useState({});
+
+  // Estados para cupom
+  const [cupomInput, setCupomInput] = useState('');
+  const [cupomAplicado, setCupomAplicado] = useState(null);
+  const [mensagemCupom, setMensagemCupom] = useState({ texto: '', tipo: '' });
+
+  // ==============================================
+  // ✅ ESTADO: PEDIDO MÍNIMO DINÂMICO
+  // ==============================================
+  const [pedidoMinimo, setPedidoMinimo] = useState(() => getPedidoMinimo());
+
+  // ==============================================
+  // ✅ HOOKS
+  // ==============================================
+  const { getIdPmg, loading: loadingIdPmg } = useProdutoIdPmg();
+  const { temEstoque, getQuantidade, getPesoKg, loading: loadingEstoque } = useEstoque();
+
+// ==============================================
+// ✅ EFFECT: ATUALIZA O PEDIDO MÍNIMO
+// - Roda a cada 1 minuto (sempre)
+// - Só chama getPedidoMinimo() se estiver na janela (10h30-10h59)
+// - Fora da janela: custo zero (não chama a função)
+// ==============================================
+useEffect(() => {
+  const interval = setInterval(() => {
+    if (isNaJanelaDeAtualizacao()) {
+      const novoMinimo = getPedidoMinimo();
+      setPedidoMinimo(prev => {
+        if (prev !== novoMinimo) {
+          console.log(`⏰ [PEDIDO MÍNIMO] Atualizado: ${prev} → ${novoMinimo}`);
+          return novoMinimo;
+        }
+        return prev;
+      });
+    }
+  }, 60000);
+
+  return () => clearInterval(interval);
+}, []);
+
+  // ==============================================
+  // ✅ FUNÇÃO PARA REMOVER DO CARRINHO COM VERIFICAÇÃO DE CUPOM
+  // ==============================================
+  const handleRemoveFromCart = (productId) => {
+    removeFromCart(productId);
+    
+    setTimeout(() => {
+      if (cupomAplicado) {
+        const cartAtual = cart.filter(item => item.id !== productId);
+        
+        const newGrouped = cartAtual.reduce((acc, product) => {
+          const existing = acc.find(p => p.id === product.id);
+          const calculated = calculateProductPrice(product);
+          const quantity = product.quantity || 1;
+          
+          if (existing) {
+            existing.quantity += quantity;
+            existing.totalPrice += calculated.totalPrice * quantity;
+          } else {
+            acc.push({
+              ...product,
+              quantity: quantity,
+              totalPrice: calculated.totalPrice * quantity
+            });
+          }
+          return acc;
+        }, []);
+        
+        const novoTotal = newGrouped.reduce((sum, item) => sum + item.totalPrice, 0);
+        
+        if (novoTotal < cupomAplicado.minimo) {
+          setMensagemCupom({
+            texto: `⚠️ Cupom ${cupomAplicado.nome} removido: pedido abaixo de R$ ${cupomAplicado.minimo.toFixed(2)}`,
+            tipo: 'info'
+          });
+          setCupomAplicado(null);
+          
+          setTimeout(() => {
+            setMensagemCupom({ texto: '', tipo: '' });
+          }, 4000);
+        }
       }
-    );
+    }, 100);
+  };
 
-    return () => subscription.unsubscribe();
-  }, []);
+  // ==============================================
+  // ✅ FUNÇÃO PARA ALTERAR QUANTIDADE DIGITADA
+  // (COM TRAVA DE ESTOQUE)
+  // ==============================================
+  const handleQuantityChange = (productId, newQuantity) => {
+    // Se for 0 ou negativo, remove o produto
+    if (newQuantity <= 0) {
+      handleRemoveFromCart(productId);
+      setInputQuantities(prev => ({
+        ...prev,
+        [productId]: undefined
+      }));
+      return;
+    }
 
-  // ✅ 2. Verificação de mobile (SEMPRE EXECUTA)
+    // Limita a 999 (máximo razoável)
+    if (newQuantity > 999) {
+      newQuantity = 999;
+    }
+
+    // 🔒 TRAVA NO ESTOQUE DISPONÍVEL
+    const qtdDisponivel = getQuantidade(productId);
+    if (qtdDisponivel !== null && newQuantity > qtdDisponivel) {
+      newQuantity = qtdDisponivel;
+      setInputQuantities(prev => ({
+        ...prev,
+        [productId]: String(qtdDisponivel)
+      }));
+    }
+
+    // Encontra o produto no carrinho
+    const productIndex = cart.findIndex(item => item.id === productId);
+    if (productIndex === -1) return;
+
+    // Cria novo carrinho com a quantidade atualizada
+    const newCart = [...cart];
+    newCart[productIndex] = {
+      ...newCart[productIndex],
+      quantity: newQuantity
+    };
+
+    // Atualiza o estado
+    setCart(newCart);
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(newCart));
+
+    // ✅ VERIFICA SE O CUPOM AINDA É VÁLIDO
+    if (cupomAplicado) {
+      const newGrouped = newCart.reduce((acc, product) => {
+        const existing = acc.find(p => p.id === product.id);
+        const calculated = calculateProductPrice(product);
+        const quantity = product.quantity || 1;
+        
+        if (existing) {
+          existing.quantity += quantity;
+          existing.totalPrice += calculated.totalPrice * quantity;
+        } else {
+          acc.push({
+            ...product,
+            quantity: quantity,
+            totalPrice: calculated.totalPrice * quantity
+          });
+        }
+        return acc;
+      }, []);
+      
+      const novoTotal = newGrouped.reduce((sum, item) => sum + item.totalPrice, 0);
+      
+      if (novoTotal < cupomAplicado.minimo) {
+        setMensagemCupom({
+          texto: `⚠️ Cupom ${cupomAplicado.nome} removido: pedido abaixo de R$ ${cupomAplicado.minimo.toFixed(2)}`,
+          tipo: 'info'
+        });
+        setCupomAplicado(null);
+        
+        setTimeout(() => {
+          setMensagemCupom({ texto: '', tipo: '' });
+        }, 4000);
+      }
+    }
+  };
+
+  // ==============================================
+  // ✅ FUNÇÃO - USA produtosArray (ATUALIZADA COM FILTRO DE ZERADOS)
+  // ==============================================
+  const updateCartPrices = (currentCart) => {
+    if (!currentCart || currentCart.length === 0) return currentCart;
+
+    try {
+      if (!produtosArray || !Array.isArray(produtosArray)) {
+        console.error('❌ produtosArray não está disponível ou não é um array');
+        return currentCart;
+      }
+
+      console.log(`📦 Atualizando produtos com ${produtosArray.length} produtos`);
+
+      const priceMap = {};
+      produtosArray.forEach(product => {
+        priceMap[product.id] = {
+          price: product.price,
+          name: product.name,
+          image: product.image
+        };
+      });
+
+      let mudou = false;
+      let itensZerados = [];
+      
+      const cartFiltrado = currentCart.filter(item => {
+        const productData = priceMap[item.id];
+        
+        if (productData && productData.price <= 0) {
+          itensZerados.push({ id: item.id, name: item.name });
+          console.log(`🗑️ Produto ID ${item.id} - ${item.name} está com preço zerado, removendo...`);
+          mudou = true;
+          return false;
+        }
+        
+        if (!productData) {
+          itensZerados.push({ id: item.id, name: item.name || 'Produto removido' });
+          console.log(`🗑️ Produto ID ${item.id} não encontrado no catálogo, removendo...`);
+          mudou = true;
+          return false;
+        }
+        
+        return true;
+      });
+
+      if (itensZerados.length > 0) {
+        const nomesProdutos = itensZerados.map(p => p.name).join(', ');
+        console.log(`⚠️ Produtos removidos por indisponibilidade: ${nomesProdutos}`);
+        
+        if (typeof window !== 'undefined') {
+          console.warn(`🛒 ${itensZerados.length} produto(s) foram removidos do carrinho por estarem indisponíveis.`);
+        }
+      }
+
+      const updatedCart = cartFiltrado.map(item => {
+        const updatedProduct = priceMap[item.id];
+        if (updatedProduct) {
+          let itemModificado = false;
+          let novoItem = { ...item };
+          
+          if (updatedProduct.price !== item.price) {
+            console.log(`🔄 Produto ${item.id}: R$ ${item.price} → R$ ${updatedProduct.price}`);
+            novoItem.price = updatedProduct.price;
+            itemModificado = true;
+          }
+          
+          if (updatedProduct.name !== item.name) {
+            console.log(`🔄 Produto ${item.id}: "${item.name}" → "${updatedProduct.name}"`);
+            novoItem.name = updatedProduct.name;
+            itemModificado = true;
+          }
+          
+          if (updatedProduct.image && updatedProduct.image !== item.image) {
+            console.log(`🔄 Produto ${item.id}: imagem atualizada`);
+            novoItem.image = updatedProduct.image;
+            itemModificado = true;
+          }
+          
+          if (itemModificado) {
+            mudou = true;
+            return novoItem;
+          }
+        }
+        return item;
+      });
+
+      if (mudou) {
+        console.log('✅ Produtos atualizados com sucesso!');
+        if (cupomAplicado) {
+          setMensagemCupom({
+            texto: '⚠️ Produtos atualizados, verifique se o cupom ainda é válido',
+            tipo: 'info'
+          });
+        }
+        return updatedCart;
+      }
+
+      console.log('⏺️ Nenhuma atualização necessária');
+      return currentCart;
+    } catch (error) {
+      console.error('❌ Erro ao atualizar produtos:', error);
+      return currentCart;
+    }
+  };
+
+  // ==============================================
+  // ✅ LOAD INICIAL - Carrega e atualiza preços
+  // ==============================================
   useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    const initializeCart = () => {
+      const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+      if (savedCart) {
+        try {
+          const parsedCart = JSON.parse(savedCart);
+          
+          // ✅ FILTRA PRODUTOS ZERADOS
+          const cartSemZerados = filtrarProdutosZerados(parsedCart, temEstoque);  
+		  
+          // ✅ ATUALIZA PREÇOS
+          const updatedCart = updateCartPrices(cartSemZerados);
+          
+          if (updatedCart.length !== parsedCart.length) {
+            console.log('🔄 Carrinho atualizado: produtos zerados removidos');
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedCart));
+            
+            if (updatedCart.length < parsedCart.length) {
+              const removidos = parsedCart.length - updatedCart.length;
+              console.log(`🔔 ${removidos} produto(s) indisponível(eis) removido(s) do carrinho`);
+            }
+          }
+          
+          setCart(updatedCart);
+        } catch (error) {
+          console.error('Erro ao carregar carrinho:', error);
+        }
+      }
+    };
+    
+    initializeCart();
+  }, [loadingEstoque]);
+
+  // Verificação de mobile
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth <= 768;
+      setIsMobile(mobile);
+      if (!mobile) setIsCollapsed(true);
+    };
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // ✅ 3. SÓ EXECUTA SE USUÁRIO ESTIVER LOGADO
+  // Verifica usuário logado
   useEffect(() => {
-    if (!user) {
-      setIsLoading(false);
-      return;
-    }
-
-    // ✅ Carrega carrinho do Supabase APENAS se usuário logado
-    const loadCart = async () => {
-      setIsLoading(true);
-      try {
-        const { data, error } = await supabase
-          .from('user_carts')
-          .select('cart_items')
-          .eq('user_id', user.id)
-          .single();
-
-        if (error && error.code === 'PGRST116') {
-          await supabase.from('user_carts').insert({ 
-            user_id: user.id, 
-            cart_items: [] 
-          });
-          setCart([]);
-        } else if (data) {
-          setCart(data.cart_items || []);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      async (event, session) => {
+        const newUser = session?.user || null;
+        setUser(newUser);
+        
+        if (newUser && cart.length > 0) {
+          console.log('👤 Usuário logou, atualizando preços...');
+          const updatedCart = updateCartPrices(cart);
+          if (updatedCart !== cart) {
+            setCart(updatedCart);
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedCart));
+          }
         }
-      } catch (error) {
-        console.error('Erro ao carregar carrinho:', error);
-      } finally {
-        setIsLoading(false);
       }
-    };
+    );
+    return () => subscription.unsubscribe();
+  }, [cart]);
 
-    loadCart();
-  }, [user]); // ✅ Só executa quando user mudar
-
-  // ✅ 4. Salva no Supabase APENAS se usuário logado
+  // Atualiza preços quando abre o carrinho
   useEffect(() => {
-    if (!user) return;
-
-    const saveCart = async () => {
+    const isCartOpen = isMobile ? isOpen : !isCollapsed;
+    
+    if (isCartOpen && cart.length > 0) {
+      console.log('🛒 Carrinho aberto, verificando preços...');
+      
+      const cartSemZerados = filtrarProdutosZerados(cart, temEstoque);
+      const updatedCart = updateCartPrices(cartSemZerados);
+      
+      const mudou = updatedCart.length !== cart.length || 
+                    JSON.stringify(updatedCart) !== JSON.stringify(cart);
+      
+      if (mudou) {
+        console.log('💰 Preços atualizados ao abrir o carrinho!');
+        setCart(updatedCart);
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedCart));
+        
+        if (user) {
+          setTimeout(() => {
+            supabase
+              .from('user_carts')
+              .upsert({
+                user_id: user.id,
+                cart_items: updatedCart,
+                updated_at: new Date().toISOString()
+              })
+              .then(() => console.log('✅ Carrinho sincronizado com Supabase'))
+              .catch(err => console.error('❌ Erro ao sincronizar:', err));
+          }, 500);
+        }
+      }
+    }
+  }, [isOpen, isCollapsed, isMobile, cart, user, loadingEstoque]);
+  
+  // Sincroniza com Supabase
+  useEffect(() => {
+    const syncWithSupabase = async () => {
+      if (!user || cart.length === 0 || isSyncing) return;
+      
+      const cartFiltrado = filtrarProdutosZerados(cart, temEstoque);
+      
+      if (cartFiltrado.length !== cart.length) {
+        console.log('🔄 Removendo produtos zerados durante sincronização');
+        setCart(cartFiltrado);
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartFiltrado));
+        return;
+      }
+      
+      setIsSyncing(true);
       try {
         await supabase
           .from('user_carts')
           .upsert({ 
             user_id: user.id, 
-            cart_items: cart, 
-            updated_at: new Date().toISOString() 
+            cart_items: cartFiltrado,
+            updated_at: new Date().toISOString()
           });
       } catch (error) {
-        console.error('Erro ao salvar carrinho:', error);
+        console.error('Erro ao sincronizar carrinho:', error);
+      } finally {
+        setIsSyncing(false);
       }
     };
 
-    saveCart();
-  }, [cart, user]); // ✅ Só executa quando cart ou user mudar
-
-  // ✅ 5. Feedback visual
+    const timeoutId = setTimeout(syncWithSupabase, 1000);
+    return () => clearTimeout(timeoutId);
+  }, [cart, user, loadingEstoque]);
+  
+  // Feedback visual
   useEffect(() => {
     if (cart.length > 0) {
       setShowAddedFeedback(true);
@@ -94,7 +664,326 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
     }
   }, [cart.length]);
 
-  // Funções de cálculo (mantidas iguais)
+  // Função para alternar carrinho
+  const toggleCart = () => {
+    if (isMobile) setIsOpen(!isOpen);
+    else setIsCollapsed(!isCollapsed);
+  };
+
+  // ==============================================
+  // ✅ FUNÇÃO: verificarLoginERedirecionar
+  // ==============================================
+  const verificarLoginERedirecionar = async () => {
+    const { data: { user: currentUser } } = await supabase.auth.getUser();
+    
+    if (!currentUser) {
+      const currentPath = window.location.pathname;
+      const currentUrl = window.location.href;
+      
+      sessionStorage.setItem('redirectAfterLogin', currentPath);
+      sessionStorage.setItem('redirectAfterLoginFull', currentUrl);
+      
+      setShowLoginMessage(true);
+      
+      setTimeout(() => {
+        router.push(`/produtos?login=required&redirect=${encodeURIComponent(currentPath)}`);
+      }, 1500);
+      
+      return false;
+    }
+    
+    return true;
+  };
+
+  // ==============================================
+  // ✅ FUNÇÃO: finalizarPedido
+  // - Verifica o pedido mínimo no momento de finalizar
+  // - Reserva estoque no Supabase
+  // ==============================================
+  const finalizarPedido = async () => {
+    // 🔥 Recalcula o pedido mínimo no momento de finalizar
+    const pedidoMinimoAtual = getPedidoMinimo();
+    
+    if (totalComDesconto < pedidoMinimoAtual) {
+      alert(`⚠️ O pedido mínimo é R$ ${pedidoMinimoAtual.toFixed(2)}. Seu pedido é R$ ${totalComDesconto.toFixed(2)}.`);
+      return;
+    }
+
+    if (!paymentMethod) {
+      alert('⚠️ Selecione a forma de pagamento');
+      return;
+    }
+
+    // 🔐 VERIFICA SE USUÁRIO ESTÁ LOGADO
+    const isLoggedIn = await verificarLoginERedirecionar();
+    if (!isLoggedIn) {
+      return;
+    }
+
+    setFinalizando(true);
+
+    try {
+      // 1️⃣ GERA O LINK DO WHATSAPP PRIMEIRO
+      const whatsappUrl = generateWhatsAppMessage(pedidoMinimoAtual);
+      
+      // 2️⃣ ABRE O WHATSAPP IMEDIATAMENTE
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS) {
+        window.location.href = whatsappUrl;
+      } else {
+        window.open(whatsappUrl, '_blank');
+      }
+
+      // 3️⃣ PEGA OS DADOS DO USUÁRIO
+      const { data: { user: currentUser } } = await supabase.auth.getUser();
+
+      // 4️⃣ MONTA OS DADOS DO PEDIDO
+      const orderItems = groupedCart.map(product => ({
+        id: product.id,
+        name: product.name,
+        price: product.unitPrice || product.price,
+        quantity: product.quantity,
+        image: product.image,
+        totalPrice: product.totalPrice
+      }));
+
+      const orderData = {
+        user_id: currentUser.id,
+        order_items: orderItems,
+        total_amount: totalComDesconto,
+        payment_method: paymentMethod,
+        cupom_applied: cupomAplicado?.nome || null,
+        campanha_applied: campanhaAtiva ? (dadosDesconto?.nomeCampanha || 'McCain') : null,
+        discount_amount: cupomAplicado?.desconto || (campanhaAtiva ? 2 : 0),
+        status: 'completed'
+      };
+
+      // 5️⃣ SALVA O PEDIDO EM SEGUNDO PLANO
+      fetch('/api/finalizar-pedido', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData)
+      }).catch(error => {
+        console.error('❌ Erro ao salvar pedido:', error);
+      });
+
+      // ================================================
+      // 5️⃣.5 🆕 RESERVA O ESTOQUE NO SUPABASE (TEMPO REAL)
+      // ================================================
+      try {
+        const itensParaReservar = groupedCart
+          .map(product => {
+            const idPMG = getIdPmg(product.id);
+            const pesoKg = getPesoKg(product.id);
+            return {
+              id_pmg: idPMG,
+              quantidade_kg: product.quantity * pesoKg,
+            };
+          })
+          .filter(item => item.id_pmg);
+
+        if (itensParaReservar.length > 0) {
+          const { data: reservaData, error: reservaError } = await supabase.rpc('reservar_estoque', {
+            p_itens: itensParaReservar,
+          });
+
+          if (reservaError) {
+            console.error('❌ Erro ao reservar estoque:', reservaError);
+          } else {
+            console.log('✅ Estoque reservado:', reservaData);
+          }
+        }
+      } catch (reservaErr) {
+        console.error('❌ Erro inesperado ao reservar estoque:', reservaErr);
+      }
+
+      // 6️⃣ LIMPA O CARRINHO E O SUPABASE (EM SEGUNDO PLANO)
+      setCart([]);
+      localStorage.removeItem(CART_STORAGE_KEY);
+      
+      supabase
+        .from('user_carts')
+        .upsert({
+          user_id: currentUser.id,
+          cart_items: [],
+          updated_at: new Date().toISOString()
+        })
+        .then(() => console.log('✅ Carrinho limpo no Supabase'))
+        .catch(err => console.error('❌ Erro ao limpar Supabase:', err));
+
+      // 7️⃣ RESETA OS ESTADOS VISUAIS
+      setCupomAplicado(null);
+      setPaymentMethod('');
+      
+      if (isMobile) setIsOpen(false);
+      else setIsCollapsed(true);
+
+    } catch (error) {
+      console.error('❌ Erro ao finalizar pedido:', error);
+      alert('❌ Erro ao finalizar pedido. Tente novamente.');
+    } finally {
+      setFinalizando(false);
+    }
+  };
+  
+  // ==============================================
+  // ✅ FUNÇÃO PARA FECHAR A MENSAGEM DE LOGIN
+  // ==============================================
+  const dismissLoginMessage = () => {
+    setShowLoginMessage(false);
+  };
+
+  // ==============================================
+  // ✅ Função para calcular desconto do cupom
+  // ==============================================
+  const calcularDescontoCupom = (cartItems, cupom) => {
+    if (!cupom || !cartItems || cartItems.length === 0) {
+      return { 
+        totalComDesconto: 0, 
+        itensComDesconto: [], 
+        totalDesconto: 0,
+        totalElegivel: 0 
+      };
+    }
+
+    const groupedItems = cartItems.reduce((acc, item) => {
+      const existing = acc.find(p => p.id === item.id);
+      const calculated = calculateProductPrice(item);
+      const totalPrice = calculated.totalPrice * (item.quantity || 1);
+      
+      if (existing) {
+        existing.quantity += (item.quantity || 1);
+        existing.totalPrice += totalPrice;
+      } else {
+        acc.push({
+          ...item,
+          quantity: item.quantity || 1,
+          totalPrice: totalPrice,
+          unitPrice: calculated.unitPrice,
+          weight: calculated.weight,
+          isBox: calculated.isBox
+        });
+      }
+      return acc;
+    }, []);
+
+    const itensElegiveis = groupedItems.filter(
+      item => !PRODUTOS_EM_OFERTA.includes(item.id) && !isOfertaRelampago(item.id)
+    );
+
+    if (itensElegiveis.length === 0) {
+      return {
+        itensComDesconto: {},
+        totalDesconto: 0,
+        totalElegivel: 0,
+        percentualAplicado: 0,
+        mensagem: 'Nenhum item elegível para desconto (todos estão em oferta ou oferta relâmpago)'
+      };
+    }
+
+    const totalElegivel = itensElegiveis.reduce((sum, item) => sum + item.totalPrice, 0);
+    const percentualDesconto = cupom.desconto / 100;
+    const descontoTotal = totalElegivel * percentualDesconto;
+
+    const itensComDesconto = {};
+    itensElegiveis.forEach(item => {
+      itensComDesconto[item.id] = {
+        totalPrice: item.totalPrice,
+        quantidade: item.quantity,
+        proporcao: item.totalPrice / totalElegivel,
+        descontoAplicado: descontoTotal * (item.totalPrice / totalElegivel)
+      };
+    });
+
+    return {
+      itensComDesconto,
+      totalDesconto: descontoTotal,
+      totalElegivel,
+      percentualAplicado: cupom.desconto
+    };
+  };
+
+  // ==============================================
+  // ✅ Função para aplicar cupom
+  // ==============================================
+  const aplicarCupom = () => {
+    const cupomUpper = cupomInput.toUpperCase().trim();
+    const cupom = CUPONS[cupomUpper];
+
+    setMensagemCupom({ texto: '', tipo: '' });
+
+    if (!cupom) {
+      setMensagemCupom({
+        texto: '❌ Cupom inválido!',
+        tipo: 'erro'
+      });
+      setCupomAplicado(null);
+      return;
+    }
+
+    const itensElegiveis = cart.filter(
+      item => !PRODUTOS_EM_OFERTA.includes(item.id) && !isOfertaRelampago(item.id)
+    );
+    
+    if (itensElegiveis.length === 0) {
+      setMensagemCupom({
+        texto: `❌ Cupom ${cupom.nome} não é válido para carrinhos com apenas produtos em oferta`,
+        tipo: 'erro'
+      });
+      setCupomAplicado(null);
+      return;
+    }
+
+    const groupedCart = cart.reduce((acc, product) => {
+      const existing = acc.find(p => p.id === product.id);
+      const calculated = calculateProductPrice(product);
+      const quantity = product.quantity || 1;
+      
+      if (existing) {
+        existing.quantity += quantity;
+        existing.totalPrice += calculated.totalPrice * quantity;
+      } else {
+        acc.push({
+          ...product,
+          quantity: quantity,
+          totalPrice: calculated.totalPrice * quantity
+        });
+      }
+      return acc;
+    }, []);
+
+    const totalCarrinho = groupedCart.reduce((sum, item) => sum + item.totalPrice, 0);
+
+    if (totalCarrinho < cupom.minimo) {
+      setMensagemCupom({
+        texto: `❌ Cupom ${cupom.nome} válido apenas para pedidos ACIMA de R$ ${cupom.minimo.toFixed(2)}. Seu pedido atual é R$ ${totalCarrinho.toFixed(2)}`,
+        tipo: 'erro'
+      });
+      setCupomAplicado(null);
+      return;
+    }
+
+    setCupomAplicado(cupom);
+    setMensagemCupom({
+      texto: `✅ Cupom ${cupom.nome} aplicado! ${cupom.desconto}% de desconto distribuído entre os itens`,
+      tipo: 'sucesso'
+    });
+    setCupomInput('');
+  };
+
+  // ==============================================
+  // ✅ Função para remover cupom
+  // ==============================================
+  const removerCupom = () => {
+    setCupomAplicado(null);
+    setMensagemCupom({
+      texto: '🏷️ Cupom removido',
+      tipo: 'info'
+    });
+    setTimeout(() => setMensagemCupom({ texto: '', tipo: '' }), 3000);
+  };
+
+  // Funções de cálculo
   const isBoxProduct = (productName) => {
     return /\(?\s*CX\s*\d+\.?\d*\s*KG\s*\)?/i.test(productName);
   };
@@ -133,21 +1022,22 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
     return weightMatch ? parseFloat(weightMatch[1]) : null;
   };
 
-  // Agrupa itens do carrinho e calcula totais
+  // Agrupa itens do carrinho
   const groupedCart = cart.reduce((acc, product) => {
     const existing = acc.find(p => p.id === product.id);
     const calculated = calculateProductPrice(product);
     const quantity = product.quantity || 1;
+    const totalPrice = calculated.totalPrice * quantity;
     
     if (existing) {
       existing.quantity += quantity;
-      existing.totalPrice += calculated.totalPrice * quantity;
+      existing.totalPrice += totalPrice;
     } else {
       acc.push({
         ...product,
         quantity: quantity,
         unitPrice: calculated.unitPrice,
-        totalPrice: calculated.totalPrice * quantity,
+        totalPrice: totalPrice,
         weight: calculated.weight,
         isBox: calculated.isBox,
         boxWeight: calculated.isBox ? extractBoxWeight(product.name) : null
@@ -156,26 +1046,60 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
     return acc;
   }, []);
 
-  const total = groupedCart.reduce((sum, product) => sum + product.totalPrice, 0);
-  const isTotalValid = total >= 900;
+  // ==============================================
+  // ✅ CÁLCULO DE TOTAIS COM CUPOM E CAMPANHA
+  // ==============================================
+  const totalSemDesconto = groupedCart.reduce((sum, product) => sum + product.totalPrice, 0);
+  
+  let totalComDesconto = totalSemDesconto;
+  let dadosDesconto = null;
+  let cupomAtivo = false;
+  let campanhaAtiva = false;
+  
+  const campanhaInfo = verificarCampanha(cart);
+  const dadosCampanha = calcularDescontoCampanha(cart, groupedCart);
+  
+  if (cupomAplicado) {
+    cupomAtivo = true;
+    dadosDesconto = calcularDescontoCupom(cart, cupomAplicado);
+    totalComDesconto = totalSemDesconto - dadosDesconto.totalDesconto;
+  } else if (campanhaInfo.qualificada) {
+    campanhaAtiva = true;
+    dadosDesconto = dadosCampanha;
+    totalComDesconto = totalSemDesconto - dadosCampanha.totalDesconto;
+  }
 
-  // Função para ajustar quantidade
+  const isTotalValid = totalComDesconto >= pedidoMinimo;
+
+  const getPrecoComDesconto = (productId, precoOriginal) => {
+    if (!dadosDesconto || !dadosDesconto.itensComDesconto[productId]) {
+      return precoOriginal;
+    }
+    const itemDesconto = dadosDesconto.itensComDesconto[productId];
+    return precoOriginal - itemDesconto.descontoAplicado;
+  };
+
+  // ==============================================
+  // ✅ FUNÇÃO PARA AJUSTAR QUANTIDADE (COM TRAVA DE ESTOQUE)
+  // ==============================================
   const adjustQuantity = (productId, adjustment) => {
     const newCart = [...cart];
     let productFound = false;
 
     for (let i = 0; i < newCart.length; i++) {
       if (newCart[i].id === productId) {
-        const newQuantity = (newCart[i].quantity || 1) + adjustment;
-        
-        if (newQuantity <= 0) {
-          newCart.splice(i, 1);
-        } else {
-          newCart[i] = {
-            ...newCart[i],
-            quantity: newQuantity
-          };
+        let newQuantity = (newCart[i].quantity || 1) + adjustment;
+
+        // 🔒 TRAVA NO ESTOQUE (só quando for AUMENTAR)
+        if (adjustment > 0) {
+          const qtdDisponivel = getQuantidade(productId);
+          if (qtdDisponivel !== null && newQuantity > qtdDisponivel) {
+            newQuantity = qtdDisponivel;
+          }
         }
+
+        if (newQuantity <= 0) newCart.splice(i, 1);
+        else newCart[i] = { ...newCart[i], quantity: newQuantity };
         productFound = true;
         break;
       }
@@ -184,51 +1108,186 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
     if (!productFound && adjustment > 0) {
       const productToAdd = groupedCart.find(p => p.id === productId);
       if (productToAdd) {
-        newCart.push({
-          ...productToAdd,
-          quantity: 1
-        });
+        const qtdDisponivel = getQuantidade(productId);
+        if (qtdDisponivel !== null && qtdDisponivel < 1) {
+          return;
+        }
+        newCart.push({ ...productToAdd, quantity: 1 });
       }
     }
 
     setCart(newCart);
-  };
-
-  const generateWhatsAppMessage = () => {
-    const itemsText = groupedCart.map(product => {
-      const baseText = `▪ ${product.name}`;
-      if (product.isBox && product.boxWeight) {
-        return `${baseText} (${product.quantity}x CX ${product.boxWeight}KG) - R$ ${product.totalPrice.toFixed(2)}`;
-      } else if (product.weight) {
-        return `${baseText} (${product.quantity}x ${product.weight}KG) - R$ ${product.unitPrice.toFixed(2)}/KG = R$ ${product.totalPrice.toFixed(2)}`;
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(newCart));
+    
+    if (cupomAplicado) {
+      const newGrouped = newCart.reduce((acc, product) => {
+        const existing = acc.find(p => p.id === product.id);
+        const calculated = calculateProductPrice(product);
+        const quantity = product.quantity || 1;
+        
+        if (existing) {
+          existing.quantity += quantity;
+          existing.totalPrice += calculated.totalPrice * quantity;
+        } else {
+          acc.push({
+            ...product,
+            quantity: quantity,
+            totalPrice: calculated.totalPrice * quantity
+          });
+        }
+        return acc;
+      }, []);
+      
+      const novoTotal = newGrouped.reduce((sum, item) => sum + item.totalPrice, 0);
+      
+      if (novoTotal < cupomAplicado.minimo) {
+        setMensagemCupom({
+          texto: `⚠️ Cupom ${cupomAplicado.nome} removido: pedido abaixo de R$ ${cupomAplicado.minimo.toFixed(2)}`,
+          tipo: 'info'
+        });
+        setCupomAplicado(null);
       }
-      return `${baseText} (${product.quantity}x) - R$ ${product.totalPrice.toFixed(2)}`;
-    }).join('\n');
-
-    return `https://wa.me/5511913572902?text=${encodeURIComponent(
-      `🛒 *PEDIDO* 🛒\n\n${itemsText}\n\n` +
-      `💰 *TOTAL: R$ ${total.toFixed(2)}*\n` +
-      `💳 *Pagamento:* ${paymentMethod}\n` +
-      `📦 *Entrega:* Frete grátis\n\n` +
-      `Por favor, confirme meu pedido!`
-    )}`;
+    }
   };
 
-  // ✅ JSX DO CARRINHO CORRIGIDO PARA MOBILE
+  // ==============================================
+  // ✅ GERAR MENSAGEM DO WHATSAPP
+  // - Inclui aviso da promoção quinta (se aplicável)
+  // ==============================================
+  const generateWhatsAppMessage = (pedidoMinimoAtual) => {
+    const itemsText = groupedCart.map(product => {
+      const precoFinal = getPrecoComDesconto(product.id, product.totalPrice);
+      const precoExibir = precoFinal !== product.totalPrice ? precoFinal : product.totalPrice;
+      
+      const idPMG = getIdPmg(product.id);
+      
+      const baseText = `- (ID ${idPMG}) ${product.name}`;
+      
+      let linhaProduto;
+      if (product.isBox && product.boxWeight) {
+        linhaProduto = `${baseText} (${product.quantity}x CX ${product.boxWeight}KG) - R$ ${precoExibir.toFixed(2)}`;
+      } else if (product.weight) {
+        linhaProduto = `${baseText} (${product.quantity}x ${product.weight}KG) - R$ ${product.unitPrice.toFixed(2)}/KG = R$ ${precoExibir.toFixed(2)}`;
+      } else {
+        linhaProduto = `${baseText} (${product.quantity}x) - R$ ${precoExibir.toFixed(2)}`;
+      }
+      
+      return linhaProduto;
+    }).join('\n\n');
+
+    const cupomText = cupomAtivo
+      ? `\n *Pedido usando cupom ${cupomAplicado.nome}*\n`
+      : '';
+
+    const campanhaText = campanhaAtiva
+      ? `\n *Campanha aplicada: ${dadosDesconto?.nomeCampanha || 'McCain'} (2% de desconto)*\n`
+      : '';
+
+    // 🎉 Aviso de promoção quinta-feira
+    const promocaoQuintaText = pedidoMinimoAtual === 600
+      ? `\n⚡ *PEDIDO MÍNIMO R$ 600* (válido até 11h de quinta)\n` +
+        `⚠️ *Apenas para entregas na sexta-feira*\n` +
+        `Se sua cidade não tem entrega na sexta, o pedido mínimo volta a ser R$ 900.\n`
+      : '';
+
+    const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    
+    let mensagemTexto;
+    
+    if (isMobileDevice) {
+      mensagemTexto = 
+        `🛒 *PEDIDO* 🛒\n\n${itemsText}\n\n` +
+        `💰 *TOTAL: R$ ${totalComDesconto.toFixed(2)}*\n` +
+        `${cupomText}` +
+        `${campanhaText}` +
+        `${promocaoQuintaText}` +
+        `💳 *Pagamento:* ${paymentMethod}\n` +
+        `📦 *Entrega:* Frete grátis\n\n` +
+        `Por favor, confirme meu pedido!`;
+    } else {
+      mensagemTexto = 
+        `*PEDIDO*\n\n${itemsText}\n\n` +
+        `*TOTAL: R$ ${totalComDesconto.toFixed(2)}*\n` +
+        `${cupomText}` +
+        `${campanhaText}` +
+        `${promocaoQuintaText}` +
+        `*Pagamento:* ${paymentMethod}\n` +
+        `*Entrega:* Frete grátis\n\n` +
+        `Por favor, confirme meu pedido!`;
+    }
+
+    return `https://wa.me/5511913572902?text=${encodeURIComponent(mensagemTexto)}`;
+  };
+
+  // ==============================================
+  // ✅ JSX
+  // ==============================================
   return (
     <>
-      {/* Botão flutuante do carrinho - MELHORADO */}
+      {/* ✅ MENSAGEM INFORMATIVA DE LOGIN */}
+      {showLoginMessage && (
+        <div style={{
+          position: 'fixed',
+          top: '20px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          backgroundColor: '#fff3cd',
+          color: '#856404',
+          padding: '15px 25px',
+          borderRadius: '8px',
+          zIndex: 9999,
+          boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
+          border: '2px solid #ffeeba',
+          maxWidth: '90%',
+          textAlign: 'center',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '15px',
+          animation: 'slideDown 0.5s ease-out'
+        }}>
+          <span style={{ fontSize: '24px' }}>🔑</span>
+          <div>
+            <strong style={{ fontSize: '16px', display: 'block' }}>
+              Você está sendo redirecionado para a página de login
+            </strong>
+            <span style={{ fontSize: '14px' }}>
+              {(() => {
+                const currentPath = window.location.pathname;
+                if (currentPath && currentPath.includes('/produto/')) {
+                  return '📦 Após o login, você voltará para o produto que estava vendo';
+                }
+                return '🛍️ Após o login, você voltará para a página de ofertas';
+              })()}
+            </span>
+          </div>
+          <button
+            onClick={dismissLoginMessage}
+            style={{
+              background: 'none',
+              border: 'none',
+              fontSize: '20px',
+              cursor: 'pointer',
+              color: '#856404',
+              padding: '0 5px'
+            }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      {/* Botão flutuante do carrinho */}
       <div style={{
         position: 'fixed',
         right: isMobile ? '20px' : '15px',
         bottom: isMobile ? '20px' : '15px',
         zIndex: 1001,
-        display: isMobile ? 'block' : 'none'
+        display: 'block'
       }}>
         <button 
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={toggleCart}
           style={{
-            backgroundColor: '#2ECC71',
+            backgroundColor: '#095400',
             color: 'white',
             border: 'none',
             borderRadius: '50%',
@@ -241,8 +1300,11 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
             alignItems: 'center',
             justifyContent: 'center',
             position: 'relative',
-            transition: 'all 0.2s ease'
+            transition: 'all 0.2s ease',
+            zIndex: 1002
           }}
+          onMouseOver={(e) => e.target.style.transform = 'scale(1.05)'}
+          onMouseOut={(e) => e.target.style.transform = 'scale(1)'}
         >
           🛒 
           {cart.length > 0 && (
@@ -304,158 +1366,155 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
         />
       )}
 
-      {/* Container principal do carrinho - CORREÇÕES DE RESPONSIVIDADE */}
-      <div style={{
-        position: 'fixed',
-        right: isMobile ? (isOpen ? '0' : '-100%') : '25px',
-        bottom: isMobile ? '0' : 'auto',
-        top: isMobile ? 'auto' : '25px',
-        width: isMobile ? '100%' : '380px',
-        height: isMobile ? '85vh' : 'auto', // Aumentei a altura para mobile
-        backgroundColor: '#fff',
-        borderRadius: isMobile ? '20px 20px 0 0' : '12px',
-        boxShadow: '0 -5px 25px rgba(0, 0, 0, 0.15)',
-        padding: isMobile ? '25px 20px' : '20px',
-        zIndex: 1000,
-        maxHeight: isMobile ? '85vh' : '85vh',
-        overflowY: 'auto',
-        overflowX: 'hidden',
-        fontFamily: "'Segoe UI', Roboto, 'Helvetica Neue', sans-serif",
-        transition: isMobile ? 'transform 0.3s ease-out' : 'right 0.3s ease',
-        boxSizing: 'border-box',
-        transform: isMobile ? (isOpen ? 'translateY(0)' : 'translateY(100%)') : 'none',
-        WebkitOverflowScrolling: 'touch' // Melhor scroll no iOS
-      }}>
+      {/* Container principal do carrinho */}
+      <div 
+        className={!isMobile && !isCollapsed ? 'cart-container-anim' : ''}
+        style={{
+          position: 'fixed',
+          right: isMobile ? (isOpen ? '0' : '-100%') : (isCollapsed ? '-380px' : '15px'),
+          bottom: isMobile ? '0' : 'auto',
+          top: isMobile ? 'auto' : '15px',
+          width: isMobile ? '100%' : '380px',
+          height: isMobile ? '85vh' : 'auto',
+          backgroundColor: '#fff',
+          borderRadius: isMobile ? '20px 20px 0 0' : '12px',
+          boxShadow: '0 -5px 25px rgba(0, 0, 0, 0.15)',
+          padding: isMobile ? '20px 15px' : '15px',
+          zIndex: 1000,
+          maxHeight: isMobile ? '85vh' : '85vh',
+          overflowY: 'auto',
+          overflowX: 'hidden',
+          transition: isMobile ? 'transform 0.3s ease-out' : 'right 0.3s ease-in-out',
+          boxSizing: 'border-box',
+          transform: isMobile ? (isOpen ? 'translateY(0)' : 'translateY(100%)') : 'none',
+          opacity: isMobile ? (isOpen ? 1 : 0) : (isCollapsed ? 0 : 1),
+          pointerEvents: isMobile ? (isOpen ? 'auto' : 'none') : (isCollapsed ? 'none' : 'auto')
+        }}
+      >
         
-        {/* Header do carrinho mobile - MELHORADO */}
-        {isMobile && (
-          <div style={{
-            position: 'sticky',
-            top: 0,
-            backgroundColor: '#fff',
-            paddingBottom: '15px',
-            zIndex: 1,
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            borderBottom: '2px solid #f0f0f0',
-            marginBottom: '15px'
+        {/* Header do carrinho */}
+        <div style={{
+          position: 'sticky',
+          top: 0,
+          backgroundColor: '#fff',
+          paddingBottom: '12px',
+          zIndex: 1,
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          borderBottom: '2px solid #f0f0f0',
+          marginBottom: '15px'
+        }}>
+          <h2 style={{ 
+            fontSize: isMobile ? '18px' : '16px', 
+            fontWeight: 700, 
+            margin: 0, 
+            color: '#2C3E50',
+            paddingLeft: '5px'
           }}>
-            <h2 style={{ 
-              fontSize: '20px', 
-              fontWeight: 700, 
-              margin: 0, 
-              color: '#2C3E50',
-              paddingLeft: '5px'
-            }}>
-              🛒 Seu Carrinho
-            </h2>
-            <button 
-              onClick={() => setIsOpen(false)}
-              style={{ 
-                background: 'none', 
-                border: 'none', 
-                fontSize: '28px', 
-                cursor: 'pointer', 
-                color: '#7F8C8D', 
-                padding: '8px',
-                borderRadius: '50%',
-                width: '40px',
-                height: '40px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'background 0.2s'
-              }}
-              onMouseOver={(e) => e.target.style.background = '#f8f9fa'}
-              onMouseOut={(e) => e.target.style.background = 'none'}
-            >
-              ×
-            </button>
-          </div>
-        )}
+            🛒 Seu Carrinho ({cart.length})
+          </h2>
+          <button 
+            onClick={toggleCart}
+            className="cart-close-btn"
+            style={{
+              fontSize: isMobile ? '24px' : '20px'
+            }}
+          >
+            ×
+          </button>
+        </div>
 
-        {/* Banner de frete grátis - MELHORADO */}
+        {/* Banner de frete grátis */}
         <div style={{
           backgroundColor: '#E8F5E8',
           color: '#27AE60',
-          padding: isMobile ? '14px' : '12px',
-          borderRadius: '10px',
+          padding: isMobile ? '12px' : '10px',
+          borderRadius: '8px',
           textAlign: 'center',
-          marginBottom: '20px',
-          fontSize: isMobile ? '14px' : '14px',
+          marginBottom: '15px',
+          fontSize: isMobile ? '13px' : '12px',
           fontWeight: 700,
           border: '1px solid #C8E6C9',
-          lineHeight: '1.4'
+          lineHeight: '1.3'
         }}>
-          🚚 FRETE GRÁTIS • PEDIDO MÍNIMO R$ 900
+          🚚 FRETE GRÁTIS • PEDIDO MÍNIMO R$ {pedidoMinimo.toFixed(2)}
         </div>
 
-        {isLoading ? (
-          <div style={{ 
-            display: 'flex', 
-            justifyContent: 'center', 
-            alignItems: 'center', 
-            height: '100px',
-            flexDirection: 'column',
-            gap: '15px'
-          }}>
-            <div style={{
-              border: '4px solid #f3f3f3',
-              borderTop: '4px solid #2ECC71',
-              borderRadius: '50%',
-              width: '40px',
-              height: '40px',
-              animation: 'spin 1s linear infinite'
-            }}></div>
-            <p style={{ color: '#666', fontSize: '14px' }}>Carregando carrinho...</p>
-          </div>
-        ) : groupedCart.length === 0 ? (
+{/* 🎉 Aviso de promoção quinta-feira */}
+{PROMOCAO_QUINTA_ATIVA && pedidoMinimo === 600 && (
+  <div style={{
+    backgroundColor: '#FFF3E0',
+    color: '#E65100',
+    padding: isMobile ? '12px' : '10px',
+    borderRadius: '8px',
+    marginBottom: '15px',
+    textAlign: 'center',
+    fontSize: isMobile ? '12px' : '11px',
+    fontWeight: 600,
+    border: '2px solid #FFE0B2',
+    lineHeight: '1.4'
+  }}>
+    🎉 PEDIDO MÍNIMO R$ 600 VÁLIDO ATÉ 11H DE QUINTA!
+    <br />
+    <span style={{ fontSize: isMobile ? '11px' : '10px', fontWeight: 'normal' }}>
+      ⚠️ Válido apenas para entregas na sexta-feira
+    </span>
+  </div>
+)}
+
+        {groupedCart.length === 0 ? (
           <div style={{ 
             textAlign: 'center', 
-            padding: '40px 20px', 
+            padding: '30px 15px', 
             color: '#7F8C8D' 
           }}>
-            <div style={{ fontSize: '48px', marginBottom: '15px' }}>🛒</div>
-            <p style={{ fontSize: '18px', fontWeight: 500, marginBottom: '8px' }}>Seu carrinho está vazio</p>
-            <p style={{ fontSize: '15px' }}>Adicione produtos para continuar</p>
+            <div style={{ fontSize: '40px', marginBottom: '10px' }}>🛒</div>
+            <p style={{ fontSize: '16px', fontWeight: 500, marginBottom: '5px' }}>Seu carrinho está vazio</p>
+            <p style={{ fontSize: '14px' }}>Adicione produtos para continuar</p>
           </div>
         ) : (
           <>
-            {/* Lista de produtos - CORREÇÕES CRÍTICAS PARA MOBILE */}
+            {/* Lista de produtos */}
             <div style={{ 
-              marginBottom: '20px', 
-              maxHeight: isMobile ? 'calc(85vh - 400px)' : 'none', 
+              marginBottom: '15px', 
+              maxHeight: isMobile ? 'calc(85vh - 350px)' : 'calc(85vh - 400px)', 
               overflowY: 'auto',
               paddingRight: '5px'
             }}>
               {groupedCart.map((product) => {
                 const calculated = calculateProductPrice(product);
+                const isElegivel = !PRODUTOS_EM_OFERTA.includes(product.id);
+                const precoComDesconto = getPrecoComDesconto(product.id, product.totalPrice);
+                const temDesconto = precoComDesconto !== product.totalPrice;
+                const qtdDisponivel = getQuantidade(product.id);
+                
                 return (
                   <div 
                     key={`${product.id}-${product.quantity}`} 
+                    className="cart-item"
                     style={{ 
-                      padding: isMobile ? '18px 0' : '14px 0', 
+                      padding: isMobile ? '15px 0' : '12px 0', 
                       borderBottom: '2px solid #f8f9fa',
                       backgroundColor: '#fff',
-                      borderRadius: '8px',
-                      marginBottom: '8px'
+                      borderRadius: '6px',
+                      marginBottom: '6px',
+                      opacity: cupomAtivo && !isElegivel ? 0.7 : 1
                     }}
                   >
-                    {/* Layout do produto - MELHORADO PARA MOBILE */}
                     <div style={{ 
                       display: 'flex', 
                       alignItems: 'flex-start', 
-                      gap: isMobile ? '15px' : '12px',
-                      marginBottom: '12px'
+                      gap: isMobile ? '12px' : '10px',
+                      marginBottom: '10px'
                     }}>
                       <img 
                         src={product.image} 
                         alt={product.name}
                         style={{ 
-                          width: isMobile ? '70px' : '60px', 
-                          height: isMobile ? '70px' : '60px', 
-                          borderRadius: '8px', 
+                          width: isMobile ? '60px' : '50px', 
+                          height: isMobile ? '60px' : '50px', 
+                          borderRadius: '6px', 
                           objectFit: 'cover', 
                           border: '1px solid #eee',
                           flexShrink: 0
@@ -468,18 +1527,64 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
                       }}>
                         <p style={{ 
                           fontWeight: 600, 
-                          margin: '0 0 6px 0', 
+                          margin: '0 0 5px 0', 
                           color: '#2C3E50', 
-                          fontSize: isMobile ? '16px' : '15px',
+                          fontSize: isMobile ? '14px' : '13px',
                           lineHeight: '1.3',
                           wordWrap: 'break-word'
                         }}>
                           {product.name}
+                          
+                          {isOfertaRelampago(product.id) && (
+                            <span style={{
+                              display: 'inline-block',
+                              marginLeft: '6px',
+                              padding: '2px 8px',
+                              backgroundColor: '#FF1744',
+                              color: 'white',
+                              borderRadius: '12px',
+                              fontSize: '10px',
+                              fontWeight: 700,
+                              textTransform: 'uppercase'
+                            }}>
+                              ⚡ RELÂMPAGO
+                            </span>
+                          )}
+                          
+                          {!isOfertaRelampago(product.id) && PRODUTOS_EM_OFERTA.includes(product.id) && (
+                            <span style={{
+                              display: 'inline-block',
+                              marginLeft: '6px',
+                              padding: '2px 6px',
+                              backgroundColor: '#FF6B6B',
+                              color: 'white',
+                              borderRadius: '12px',
+                              fontSize: '10px',
+                              fontWeight: 700
+                            }}>
+                              OFERTA
+                            </span>
+                          )}
+                          
+                          {temDesconto && !isOfertaRelampago(product.id) && !PRODUTOS_EM_OFERTA.includes(product.id) && (cupomAtivo || campanhaAtiva) && (
+                            <span style={{
+                              display: 'inline-block',
+                              marginLeft: '6px',
+                              padding: '2px 6px',
+                              backgroundColor: '#27AE60',
+                              color: 'white',
+                              borderRadius: '12px',
+                              fontSize: '10px',
+                              fontWeight: 700
+                            }}>
+                              {cupomAtivo ? `${cupomAplicado?.desconto}% OFF` : `2% OFF`}
+                            </span>
+                          )}
                         </p>
                         {product.isBox && product.boxWeight ? (
                           <p style={{ 
                             margin: '2px 0 0', 
-                            fontSize: isMobile ? '14px' : '13px', 
+                            fontSize: isMobile ? '12px' : '11px', 
                             color: '#666',
                             lineHeight: '1.2'
                           }}>
@@ -488,7 +1593,7 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
                         ) : calculated.weight ? (
                           <p style={{ 
                             margin: '2px 0 0', 
-                            fontSize: isMobile ? '14px' : '13px', 
+                            fontSize: isMobile ? '12px' : '11px', 
                             color: '#666',
                             lineHeight: '1.2'
                           }}>
@@ -497,7 +1602,7 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
                         ) : (
                           <p style={{ 
                             margin: '2px 0 0', 
-                            fontSize: isMobile ? '14px' : '13px', 
+                            fontSize: isMobile ? '12px' : '11px', 
                             color: '#666',
                             lineHeight: '1.2'
                           }}>
@@ -507,185 +1612,567 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
                       </div>
                     </div>
 
-                    {/* Controles de quantidade e preço - MELHORADOS */}
+                    {/* Controles de quantidade e preço */}
                     <div style={{ 
                       display: 'flex', 
                       alignItems: 'center', 
                       justifyContent: 'space-between',
-                      marginTop: '12px',
-                      paddingLeft: isMobile ? '0' : '72px'
+                      marginTop: '10px',
+                      paddingLeft: isMobile ? '0' : '60px'
                     }}>
-                      <div style={{ 
-                        display: 'flex', 
-                        alignItems: 'center', 
-                        gap: isMobile ? '12px' : '8px',
-                        background: '#f8f9fa',
-                        borderRadius: '25px',
-                        padding: isMobile ? '8px 12px' : '6px 10px'
-                      }}>
-                        <button
-                          onClick={() => adjustQuantity(product.id, -1)}
-                          style={{ 
-                            background: '#E74C3C', 
-                            color: 'white',
-                            border: 'none', 
-                            borderRadius: '50%', 
-                            width: isMobile ? '36px' : '28px', 
-                            height: isMobile ? '36px' : '28px', 
-                            cursor: 'pointer',
-                            fontSize: isMobile ? '18px' : '14px',
-                            fontWeight: 'bold',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            transition: 'all 0.2s'
-                          }}
-                          onMouseOver={(e) => e.target.style.background = '#C0392B'}
-                          onMouseOut={(e) => e.target.style.background = '#E74C3C'}
-                        > - </button>
-                        <span style={{ 
-                          fontSize: isMobile ? '16px' : '14px', 
-                          fontWeight: '600',
-                          minWidth: '20px',
-                          textAlign: 'center'
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                        <div style={{ 
+                          display: 'flex', 
+                          alignItems: 'center', 
+                          gap: isMobile ? '10px' : '6px',
+                          background: '#f8f9fa',
+                          borderRadius: '20px',
+                          padding: isMobile ? '6px 10px' : '4px 8px'
                         }}>
-                          {product.quantity}
-                        </span>
-                        <button
-                          onClick={() => adjustQuantity(product.id, 1)}
-                          style={{ 
-                            background: '#2ECC71', 
-                            color: 'white',
-                            border: 'none', 
-                            borderRadius: '50%', 
-                            width: isMobile ? '36px' : '28px', 
-                            height: isMobile ? '36px' : '28px', 
-                            cursor: 'pointer',
-                            fontSize: isMobile ? '18px' : '14px',
-                            fontWeight: 'bold',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            transition: 'all 0.2s'
-                          }}
-                          onMouseOver={(e) => e.target.style.background = '#27AE60'}
-                          onMouseOut={(e) => e.target.style.background = '#2ECC71'}
-                        > + </button>
+                          <button
+                            onClick={() => {
+                              adjustQuantity(product.id, -1);
+                              setInputQuantities(prev => ({
+                                ...prev,
+                                [product.id]: undefined
+                              }));
+                            }}
+                            className="cart-qty-btn cart-qty-minus"
+                            style={{
+                              width: isMobile ? '28px' : '24px',
+                              height: isMobile ? '28px' : '24px',
+                              fontSize: isMobile ? '16px' : '14px'
+                            }}
+                          > - </button>
+                          
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            pattern="[0-9]*"
+                            value={inputQuantities[product.id] !== undefined ? inputQuantities[product.id] : product.quantity}
+                            onChange={(e) => {
+                              const value = e.target.value.replace(/\D/g, '');
+                              
+                              setInputQuantities(prev => ({
+                                ...prev,
+                                [product.id]: value
+                              }));
+                              
+                              if (value !== '') {
+                                const newQuantity = Number(value);
+                                if (newQuantity >= 1) {
+                                  handleQuantityChange(product.id, newQuantity);
+                                }
+                              }
+                            }}
+                            onBlur={(e) => {
+                              const value = e.target.value.replace(/\D/g, '');
+                              
+                              if (value === '' || parseInt(value) <= 0) {
+                                handleQuantityChange(product.id, 1);
+                                setInputQuantities(prev => ({
+                                  ...prev,
+                                  [product.id]: undefined
+                                }));
+                              } else {
+                                const newQuantity = parseInt(value);
+                                if (newQuantity > 999) {
+                                  handleQuantityChange(product.id, 999);
+                                  setInputQuantities(prev => ({
+                                    ...prev,
+                                    [product.id]: '999'
+                                  }));
+                                } else {
+                                  handleQuantityChange(product.id, newQuantity);
+                                  setInputQuantities(prev => ({
+                                    ...prev,
+                                    [product.id]: undefined
+                                  }));
+                                }
+                              }
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                e.target.blur();
+                              }
+                            }}
+                            className="cart-qty-input"
+                            style={{
+                              width: isMobile ? '40px' : '35px',
+                              padding: isMobile ? '6px 2px' : '4px 2px',
+                              fontSize: isMobile ? '14px' : '12px'
+                            }}
+                          />
+                          
+                          <button
+                            onClick={() => {
+                              adjustQuantity(product.id, 1);
+                              setInputQuantities(prev => ({
+                                ...prev,
+                                [product.id]: undefined
+                              }));
+                            }}
+                            className="cart-qty-btn cart-qty-plus"
+                            style={{
+                              width: isMobile ? '28px' : '24px',
+                              height: isMobile ? '28px' : '24px',
+                              fontSize: isMobile ? '16px' : '14px'
+                            }}
+                          > + </button>
+                        </div>
+
+                        {/* 🔔 MENSAGEM DE ALERTA DE ESTOQUE */}
+                        {(() => {
+                          const noLimite = qtdDisponivel !== null && product.quantity >= qtdDisponivel;
+                          const estoqueBaixo = qtdDisponivel !== null && qtdDisponivel < 10;
+
+                          if (!noLimite && !estoqueBaixo) return null;
+
+                          return (
+                            <div style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              fontSize: '11px',
+                              color: '#E74C3C',
+                              fontWeight: '600',
+                              paddingLeft: '8px',
+                              lineHeight: '1.2'
+                            }}>
+                              <span style={{ fontSize: '12px' }}>⚠️</span>
+                              <span>
+                                {noLimite
+                                  ? `Máximo em estoque: ${qtdDisponivel} un`
+                                  : `Apenas ${qtdDisponivel} un em estoque`}
+                              </span>
+                            </div>
+                          );
+                        })()}
                       </div>
                       
                       <div style={{ 
                         display: 'flex', 
                         alignItems: 'center', 
-                        gap: isMobile ? '15px' : '12px' 
+                        gap: isMobile ? '12px' : '8px' 
                       }}>
-                        <p style={{ 
-                          fontWeight: 700, 
-                          margin: 0, 
-                          color: '#E74C3C', 
-                          fontSize: isMobile ? '17px' : '15px',
-                          textAlign: 'right'
-                        }}>
-                          R$ {product.totalPrice.toFixed(2)}
-                        </p>
+                        <div style={{ textAlign: 'right' }}>
+                          {temDesconto && (cupomAtivo || campanhaAtiva) ? (
+                            <>
+                              <p style={{ 
+                                fontWeight: 700, 
+                                margin: 0, 
+                                color: '#27AE60', 
+                                fontSize: isMobile ? '15px' : '14px'
+                              }}>
+                                R$ {precoComDesconto.toFixed(2)}
+                              </p>
+                              <p style={{ 
+                                margin: 0, 
+                                color: '#999', 
+                                fontSize: isMobile ? '11px' : '10px',
+                                textDecoration: 'line-through'
+                              }}>
+                                R$ {product.totalPrice.toFixed(2)}
+                              </p>
+                            </>
+                          ) : (
+                            <p style={{ 
+                              fontWeight: 700, 
+                              margin: 0, 
+                              color: '#E74C3C', 
+                              fontSize: isMobile ? '15px' : '14px'
+                            }}>
+                              R$ {product.totalPrice.toFixed(2)}
+                            </p>
+                          )}
+                        </div>
                         <button
-                          onClick={() => removeFromCart(product.id)}
-                          style={{ 
-                            background: '#FF6B6B', 
-                            color: 'white', 
-                            border: 'none', 
-                            borderRadius: '50%',
-                            width: isMobile ? '38px' : '32px',
-                            height: isMobile ? '38px' : '32px',
-                            cursor: 'pointer', 
-                            fontSize: isMobile ? '18px' : '16px',
-                            fontWeight: 'bold',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            transition: 'all 0.2s'
+                          onClick={() => {
+                            handleRemoveFromCart(product.id);
+                            setInputQuantities(prev => ({
+                              ...prev,
+                              [product.id]: undefined
+                            }));
                           }}
-                          onMouseOver={(e) => e.target.style.background = '#EE5A52'}
-                          onMouseOut={(e) => e.target.style.background = '#FF6B6B'}
+                          className="cart-remove-btn"
+                          style={{
+                            width: isMobile ? '32px' : '28px',
+                            height: isMobile ? '32px' : '28px',
+                            fontSize: isMobile ? '16px' : '14px'
+                          }}
                         > × </button>
                       </div>
                     </div>
+
+                    {/* Mostra o desconto distribuído */}
+                    {dadosDesconto && dadosDesconto.itensComDesconto[product.id] && (
+                      <div style={{
+                        marginTop: '8px',
+                        padding: '5px 10px',
+                        backgroundColor: '#E8F5E8',
+                        borderRadius: '6px',
+                        fontSize: '11px',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        border: '1px solid #C8E6C9'
+                      }}>
+                        <span style={{ color: '#27AE60' }}>
+                          Desconto distribuído ({dadosDesconto.percentualAplicado}%):
+                        </span>
+                        <span style={{ fontWeight: 600, color: '#27AE60' }}>
+                          - R$ {dadosDesconto.itensComDesconto[product.id].descontoAplicado.toFixed(2)}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 );
               })}
             </div>
 
-            {/* Aviso de pagamento - MELHORADO */}
+            {/* AVISO DE PAGAMENTO */}
             <div style={{ 
               backgroundColor: '#FFF3E0', 
               color: '#E65100', 
-              padding: isMobile ? '15px' : '12px', 
-              borderRadius: '10px', 
-              marginBottom: '20px', 
+              padding: isMobile ? '12px' : '10px', 
+              borderRadius: '8px', 
+              marginBottom: '15px', 
               textAlign: 'center',
               border: '1px solid #FFE0B2',
-              fontSize: isMobile ? '14px' : '13px',
+              fontSize: isMobile ? '12px' : '11px',
               fontWeight: 500
             }}>
               ⚠️ Não aceitamos pagamento antecipado, pague no ato da entrega
             </div>
 
-            {/* Resumo do pedido - MELHORADO */}
+            {/* AVISO DA CAMPANHA ATIVA */}
+            {CAMPANHA_MCCAIN_CART.ativa && campanhaAtiva && (
+              <div style={{
+                backgroundColor: '#E8F5E8',
+                padding: '12px',
+                borderRadius: '8px',
+                marginBottom: '15px',
+                border: '2px solid #66BB6A',
+                textAlign: 'center'
+              }}>
+                <div style={{ fontSize: '20px', marginBottom: '4px' }}>🎉</div>
+                <p style={{ margin: 0, color: '#1B5E20', fontWeight: 600, fontSize: '14px' }}>
+                  Parabéns! Você ganhou 2% de desconto!
+                </p>
+                <p style={{ margin: '5px 0 0', color: '#2E7D32', fontSize: '12px' }}>
+                  Campanha ativada: {dadosDesconto?.nomeCampanha || 'McCain'}
+                  <br />
+                  Desconto distribuído entre os itens elegíveis
+                  <br />
+                  ( Não aplicado para produtos em oferta )
+                </p>
+              </div>
+            )}
+
+            {/* Resumo do pedido */}
             <div style={{ 
               backgroundColor: '#F8F9FA', 
-              padding: isMobile ? '20px' : '16px', 
-              borderRadius: '12px', 
-              marginBottom: '20px', 
+              padding: isMobile ? '15px' : '12px', 
+              borderRadius: '10px', 
+              marginBottom: '15px', 
               border: '2px solid #E9ECEF' 
             }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
-                <span style={{ color: '#495057', fontSize: isMobile ? '15px' : '14px' }}>Subtotal:</span>
-                <span style={{ fontWeight: 600, fontSize: isMobile ? '15px' : '14px' }}>R$ {total.toFixed(2)}</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
+                <span style={{ color: '#495057', fontSize: isMobile ? '14px' : '13px' }}>Subtotal:</span>
+                <span style={{ fontWeight: 600, fontSize: isMobile ? '14px' : '13px' }}>R$ {totalSemDesconto.toFixed(2)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '15px' }}>
-                <span style={{ color: '#495057', fontSize: isMobile ? '15px' : '14px' }}>Frete:</span>
-                <span style={{ color: '#27AE60', fontWeight: 600, fontSize: isMobile ? '15px' : '14px' }}>Grátis</span>
+              
+              {dadosDesconto && dadosDesconto.totalDesconto > 0 && (
+                <div style={{ 
+                  display: 'flex', 
+                  justifyContent: 'space-between', 
+                  marginBottom: '10px',
+                  color: '#27AE60',
+                  fontSize: isMobile ? '12px' : '11px'
+                }}>
+                  <span style={{ 
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    maxWidth: '220px'
+                  }}>
+                    {cupomAtivo ? (
+                      <>🏷️ Desconto ({cupomAplicado.nome} - {cupomAplicado.desconto}%):</>
+                    ) : campanhaAtiva ? (
+                      <>🎁 Desconto Campanha (2%):</>
+                    ) : null}
+                  </span>
+                  <span style={{ 
+                    fontWeight: 600, 
+                    marginLeft: '8px',
+                    whiteSpace: 'nowrap'
+                  }}>
+                    - R$ {dadosDesconto.totalDesconto.toFixed(2)}
+                  </span>
+                </div>
+              )}
+
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
+                <span style={{ color: '#495057', fontSize: isMobile ? '14px' : '13px' }}>Frete:</span>
+                <span style={{ color: '#27AE60', fontWeight: 600, fontSize: isMobile ? '14px' : '13px' }}>Grátis</span>
               </div>
               <div style={{ 
                 display: 'flex', 
                 justifyContent: 'space-between', 
-                paddingTop: '15px', 
+                paddingTop: '12px', 
                 borderTop: '2px solid #DEE2E6' 
               }}>
-                <span style={{ fontWeight: 700, fontSize: isMobile ? '17px' : '16px' }}>Total:</span>
+                <span style={{ fontWeight: 700, fontSize: isMobile ? '15px' : '14px' }}>Total:</span>
                 <span style={{ 
                   fontWeight: 700, 
-                  color: '#E74C3C', 
-                  fontSize: isMobile ? '18px' : '17px' 
+                  color: (cupomAtivo || campanhaAtiva) ? '#27AE60' : '#E74C3C', 
+                  fontSize: isMobile ? '16px' : '15px' 
                 }}>
-                  R$ {total.toFixed(2)}
+                  R$ {totalComDesconto.toFixed(2)}
                 </span>
               </div>
             </div>
 
-            {/* Seleção de pagamento - MELHORADO */}
-            <div style={{ marginBottom: '25px' }}>
+            {/* SEÇÃO DE CUPOM */}
+            {(!CAMPANHA_MCCAIN_CART.ativa || !campanhaAtiva) && (
+              <div style={{
+                backgroundColor: '#F8F9FA',
+                borderRadius: '10px',
+                marginBottom: '15px',
+                border: '2px solid #E9ECEF',
+                overflow: 'hidden'
+              }}>
+                <div 
+                  onClick={() => setCupomExpanded(!cupomExpanded)}
+                  style={{
+                    padding: '12px 15px',
+                    backgroundColor: cupomAplicado ? '#E8F5E8' : '#F8F9FA',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    borderBottom: cupomExpanded ? '2px solid #E9ECEF' : 'none',
+                    transition: 'all 0.2s'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ 
+                      fontSize: isMobile ? '16px' : '15px',
+                      color: cupomAplicado ? '#27AE60' : '#2C3E50',
+                      fontWeight: 600
+                    }}>
+                      {cupomAplicado ? (
+                        <>🏷️ Cupom aplicado: <span style={{ color: '#27AE60' }}>{cupomAplicado.nome}</span></>
+                      ) : (
+                        '🏷️ Aplicar Desconto'
+                      )}
+                    </span>
+                    {cupomAplicado && (
+                      <span style={{
+                        backgroundColor: '#27AE60',
+                        color: 'white',
+                        padding: '2px 8px',
+                        borderRadius: '12px',
+                        fontSize: '11px',
+                        fontWeight: 600
+                      }}>
+                        {cupomAplicado.desconto}% OFF
+                      </span>
+                    )}
+                  </div>
+                  <span style={{
+                    fontSize: '18px',
+                    color: '#095400',
+                    transform: cupomExpanded ? 'rotate(180deg)' : 'rotate(0)',
+                    transition: 'transform 0.3s'
+                  }}>
+                    ▼
+                  </span>
+                </div>
+
+                <div style={{
+                  maxHeight: cupomExpanded ? '300px' : '0',
+                  padding: cupomExpanded ? '15px' : '0 15px',
+                  overflow: 'hidden',
+                  transition: 'all 0.3s ease-in-out',
+                  opacity: cupomExpanded ? 1 : 0
+                }}>
+                  
+                  {!cupomAplicado ? (
+                    <div style={{ display: 'flex', gap: '8px', marginBottom: '15px' }}>
+                      <input
+                        type="text"
+                        value={cupomInput}
+                        onChange={(e) => setCupomInput(e.target.value)}
+                        placeholder="Digite PEDIDO1000 ou PEDIDO2000"
+                        style={{
+                          flex: 1,
+                          padding: isMobile ? '12px' : '10px',
+                          border: '2px solid #E9ECEF',
+                          borderRadius: '8px',
+                          fontSize: isMobile ? '14px' : '13px',
+                          outline: 'none',
+                          transition: 'border 0.2s',
+                          textTransform: 'uppercase',
+                          backgroundColor: '#fff'
+                        }}
+                        onFocus={(e) => e.target.style.borderColor = '#095400'}
+                        onBlur={(e) => e.target.style.borderColor = '#E9ECEF'}
+                        onKeyPress={(e) => e.key === 'Enter' && aplicarCupom()}
+                      />
+                      <button
+                        onClick={aplicarCupom}
+                        className="cart-cupom-btn"
+                        style={{
+                          padding: isMobile ? '0 15px' : '0 12px',
+                          fontSize: isMobile ? '14px' : '13px'
+                        }}
+                      >
+                        Aplicar
+                      </button>
+                    </div>
+                  ) : (
+                    <div style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      backgroundColor: '#E8F5E8',
+                      padding: '10px',
+                      borderRadius: '8px',
+                      border: '1px solid #C8E6C9',
+                      marginBottom: '15px'
+                    }}>
+                      <div>
+                        <span style={{ 
+                          fontWeight: 700, 
+                          color: '#27AE60',
+                          fontSize: isMobile ? '14px' : '13px'
+                        }}>
+                          {cupomAplicado.nome}
+                        </span>
+                        <span style={{ 
+                          display: 'block',
+                          fontSize: isMobile ? '12px' : '11px',
+                          color: '#1B5E20'
+                        }}>
+                          {cupomAplicado.desconto}% distribuído entre os itens
+                        </span>
+                      </div>
+                      <button
+                        onClick={removerCupom}
+                        style={{
+                          backgroundColor: '#E74C3C',
+                          color: 'white',
+                          border: 'none',
+                          borderRadius: '6px',
+                          padding: '5px 10px',
+                          fontSize: '12px',
+                          cursor: 'pointer',
+                          transition: 'all 0.2s'
+                        }}
+                        onMouseOver={(e) => e.target.style.backgroundColor = '#C0392B'}
+                        onMouseOut={(e) => e.target.style.backgroundColor = '#E74C3C'}
+                      >
+                        Remover
+                      </button>
+                    </div>
+                  )}
+
+                  {mensagemCupom.texto && (
+                    <div style={{
+                      marginBottom: '15px',
+                      padding: '8px',
+                      borderRadius: '6px',
+                      fontSize: isMobile ? '12px' : '11px',
+                      backgroundColor: 
+                        mensagemCupom.tipo === 'sucesso' ? '#E8F5E8' :
+                        mensagemCupom.tipo === 'erro' ? '#FFEBEE' : '#F8F9FA',
+                      color: 
+                        mensagemCupom.tipo === 'sucesso' ? '#27AE60' :
+                        mensagemCupom.tipo === 'erro' ? '#E74C3C' : '#2C3E50',
+                      border: `1px solid ${
+                        mensagemCupom.tipo === 'sucesso' ? '#C8E6C9' :
+                        mensagemCupom.tipo === 'erro' ? '#FFCDD2' : '#E9ECEF'
+                      }`
+                    }}>
+                      {mensagemCupom.texto}
+                    </div>
+                  )}
+
+                  <div style={{
+                    fontSize: isMobile ? '11px' : '10px',
+                    color: '#666',
+                    borderTop: '2px dashed #E9ECEF',
+                    paddingTop: '10px'
+                  }}>
+                    <div style={{ fontWeight: 600, marginBottom: '5px', color: '#2C3E50' }}>Cupons disponíveis:</div>
+                    {Object.values(CUPONS).map(cupom => (
+                      <div key={cupom.nome} style={{ marginBottom: '3px' }}>
+                        <strong style={{ color: '#095400' }}>{cupom.nome}</strong>: {cupom.descricao}
+                      </div>
+                    ))}
+                    <div style={{ marginTop: '5px', color: '#999' }}>
+                      * Desconto não aplicado para produtos em ofertas
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* AVISO QUANDO CAMPANHA ESTÁ ATIVA E QUALIFICADA */}
+            {CAMPANHA_MCCAIN_CART.ativa && campanhaAtiva && (
+              <div style={{
+                padding: '10px',
+                backgroundColor: '#FFF3E0',
+                borderRadius: '8px',
+                marginBottom: '15px',
+                border: '1px solid #FFE0B2',
+                textAlign: 'center',
+                fontSize: isMobile ? '12px' : '11px',
+                color: '#E65100'
+              }}>
+                ⚠️ Cupons indisponíveis enquanto a campanha estiver ativa
+              </div>
+            )}
+
+            {/* SEGUNDO AVISO DE PAGAMENTO */}
+            <div style={{ 
+              backgroundColor: '#FFF3E0', 
+              color: '#E65100', 
+              padding: isMobile ? '12px' : '10px', 
+              borderRadius: '8px', 
+              marginBottom: '15px', 
+              textAlign: 'center',
+              border: '1px solid #FFE0B2',
+              fontSize: isMobile ? '12px' : '11px',
+              fontWeight: 500
+            }}>
+              ⚠️ Não aceitamos pagamento antecipado, pague no ato da entrega
+            </div>
+
+            {/* Seleção de pagamento */}
+            <div style={{ marginBottom: '20px' }}>
               <h3 style={{ 
-                fontSize: isMobile ? '17px' : '16px', 
+                fontSize: isMobile ? '15px' : '14px', 
                 fontWeight: 700, 
-                marginBottom: '15px', 
+                marginBottom: '12px', 
                 color: '#2C3E50' 
               }}>
                 💳 Forma de Pagamento
               </h3>
-              <div style={{ display: 'grid', gap: '10px' }}>
+              <div style={{ display: 'grid', gap: '8px' }}>
                 {['Dinheiro', 'Cartão de Débito', 'Cartão de Crédito'].map(method => (
                   <label 
                     key={method} 
                     style={{ 
                       display: 'flex', 
                       alignItems: 'center', 
-                      padding: isMobile ? '16px' : '12px 14px', 
-                      borderRadius: '10px', 
+                      padding: isMobile ? '12px 10px' : '10px 12px', 
+                      borderRadius: '8px', 
                       background: paymentMethod === method ? '#E8F5E9' : '#FAFAFA', 
                       border: `2px solid ${paymentMethod === method ? '#2ECC71' : '#EEE'}`, 
                       cursor: 'pointer',
                       transition: 'all 0.2s',
-                      fontSize: isMobile ? '15px' : '14px'
+                      fontSize: isMobile ? '14px' : '13px'
                     }}
                   >
                     <input 
@@ -695,10 +2182,10 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
                       checked={paymentMethod === method} 
                       onChange={() => setPaymentMethod(method)} 
                       style={{ 
-                        marginRight: '15px', 
+                        marginRight: '12px', 
                         accentColor: '#2ECC71',
-                        width: isMobile ? '18px' : '16px',
-                        height: isMobile ? '18px' : '16px'
+                        width: isMobile ? '16px' : '14px',
+                        height: isMobile ? '16px' : '14px'
                       }} 
                     />
                     {method}
@@ -707,48 +2194,44 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
               </div>
             </div>
 
-            {/* Botão finalizar - MELHORADO */}
+            {/* BOTÃO FINALIZAR */}
             <button
-              onClick={() => window.open(generateWhatsAppMessage(), '_blank')}
-              disabled={!isTotalValid || !paymentMethod}
+              onClick={finalizarPedido}
+              disabled={!isTotalValid || !paymentMethod || finalizando}
+              className="cart-finalizar-btn"
               style={{ 
-                width: '100%', 
-                padding: isMobile ? '18px' : '16px', 
-                background: isTotalValid && paymentMethod ? '#2ECC71' : '#BDC3C7', 
-                color: 'white', 
-                border: 'none', 
-                borderRadius: '12px', 
-                fontWeight: 700, 
-                fontSize: isMobile ? '17px' : '16px', 
-                cursor: isTotalValid && paymentMethod ? 'pointer' : 'not-allowed',
-                transition: 'all 0.3s',
-                boxShadow: isTotalValid && paymentMethod ? '0 4px 15px rgba(46, 204, 113, 0.3)' : 'none'
-              }}
-              onMouseOver={(e) => {
-                if (isTotalValid && paymentMethod) {
-                  e.target.style.background = '#27AE60';
-                  e.target.style.transform = 'translateY(-2px)';
-                }
-              }}
-              onMouseOut={(e) => {
-                if (isTotalValid && paymentMethod) {
-                  e.target.style.background = '#2ECC71';
-                  e.target.style.transform = 'translateY(0)';
-                }
+                padding: isMobile ? '16px' : '14px', 
+                fontSize: isMobile ? '15px' : '14px'
               }}
             > 
-              📲 {isMobile ? 'FINALIZAR PEDIDO' : 'Finalizar Pedido'} 
+              {finalizando ? (
+                '🔄 Finalizando...'
+              ) : (
+                user ? '📲 FINALIZAR PEDIDO' : '🔑 FAZER LOGIN PARA FINALIZAR'
+              )}
             </button>
 
             {!isTotalValid && (
               <p style={{ 
                 color: '#E74C3C', 
                 textAlign: 'center', 
-                marginTop: '15px', 
-                fontSize: isMobile ? '14px' : '13px',
+                marginTop: '12px', 
+                fontSize: isMobile ? '12px' : '11px',
                 fontWeight: 500
               }}>
-                ❌ O pedido mínimo é R$ 900.00
+                ❌ O pedido mínimo é R$ {pedidoMinimo.toFixed(2)}
+                {(cupomAtivo || campanhaAtiva) && ` (com desconto aplicado)`}
+                {pedidoMinimo === 600 && (
+                  <span style={{ 
+                    display: 'block', 
+                    fontSize: isMobile ? '11px' : '10px', 
+                    color: '#E65100', 
+                    marginTop: '4px',
+                    fontWeight: 600
+                  }}>
+                    ⚠️ Válido apenas para entregas na sexta-feira
+                  </span>
+                )}
               </p>
             )}
           </>
@@ -766,8 +2249,17 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
           80% { opacity: 1; transform: translateY(0); }
           100% { opacity: 0; transform: translateY(-10px); }
         }
+        @keyframes slideDown {
+          from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+          }
+        }
         
-        /* Melhorias de scroll para mobile */
         @media (max-width: 768px) {
           ::-webkit-scrollbar {
             width: 6px;
@@ -776,7 +2268,7 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
             background: #f1f1f1;
           }
           ::-webkit-scrollbar-thumb {
-            background: #c1c1c1;
+            background: #095400;
             border-radius: 10px;
           }
         }
@@ -786,5 +2278,3 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
 };
 
 export default Cart;
-
-
