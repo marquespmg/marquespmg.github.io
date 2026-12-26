@@ -1,1 +1,12 @@
-"node_modules/" 
+node_modules/
+.next/
+.env.local
+*.apk
+*.aab
+*.jks
+*.keystore
+Marques Vendas PMG/
+marques-vendas-pmg/
+out/
+.gradle/
+build/

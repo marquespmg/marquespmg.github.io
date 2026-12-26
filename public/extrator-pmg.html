@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extrator PMG - Validade e Lote</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #095400 0%, #0a6e00 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #095400 0%, #0a6e00 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 { margin: 0; font-size: 28px; }
+        .header p { margin: 10px 0 0; opacity: 0.9; }
+        .content { padding: 30px; }
+        .section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .section h2 { color: #095400; margin-bottom: 15px; font-size: 18px; }
+        .upload-area {
+            border: 2px dashed #095400;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .upload-area:hover { background: #e9ecef; border-color: #0a6e00; }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        button {
+            background: #095400;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        button:hover:not(:disabled) { background: #0a6e00; transform: translateY(-2px); }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .btn-danger { background: #dc3545; }
+        .btn-danger:hover:not(:disabled) { background: #c82333; }
+        .btn-warning { background: #ffc107; color: #333; }
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #095400, #0a6e00);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .stat-card .label { color: #666; font-size: 12px; margin-bottom: 5px; }
+        .stat-card .value { font-size: 24px; font-weight: bold; color: #095400; }
+        .log-area {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 10px;
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        .log-entry { padding: 5px; border-bottom: 1px solid #333; }
+        .log-success { color: #4ec9b0; }
+        .log-error { color: #f48771; }
+        .log-info { color: #569cd6; }
+        .results-table {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #095400;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-running { background: #28a745; color: white; }
+        .status-paused { background: #ffc107; color: #333; }
+        .status-stopped { background: #dc3545; color: white; }
+        .info-box {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .info-box ul { margin-left: 20px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📦 Extrator de Validade e Lote - PMG</h1>
+            <p>Extraia automaticamente validade e lote dos produtos</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <strong>✅ IMPORTANTE:</strong>
+                <ul>
+                    <li>Você precisa estar <strong>logado no sistema PMG</strong> nesta mesma aba do navegador</li>
+                    <li>O script vai acessar diretamente as páginas de estoque</li>
+                    <li>Mantenha a aba do PMG aberta enquanto o script roda</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>📁 1. Carregar arquivo mapa.json</h2>
+                <div class="upload-area" id="uploadArea">
+                    📂 Clique ou arraste o arquivo mapa.json aqui
+                    <input type="file" id="fileInput" accept=".json" style="display: none;">
+                </div>
+                <div id="fileInfo" style="margin-top: 10px; display: none;"></div>
+            </div>
+
+            <div class="section">
+                <h2>🎮 2. Controles</h2>
+                <div class="button-group">
+                    <button id="startBtn" disabled>▶ Iniciar Extração</button>
+                    <button id="pauseBtn" disabled>⏸ Pausar</button>
+                    <button id="resumeBtn" disabled>▶ Continuar</button>
+                    <button id="stopBtn" disabled>⏹ Parar</button>
+                    <button id="downloadBtn" disabled>💾 Baixar Resultados</button>
+                    <button id="clearBtn" class="btn-danger">🗑 Limpar Tudo</button>
+                </div>
+                <div style="margin-top: 15px;">
+                    Status: <span id="statusText" class="status-badge status-stopped">Parado</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📊 3. Estatísticas</h2>
+                <div class="stats">
+                    <div class="stat-card"><div class="label">Progresso</div><div class="value" id="progressPercent">0%</div></div>
+                    <div class="stat-card"><div class="label">Processados</div><div class="value" id="processedCount">0</div></div>
+                    <div class="stat-card"><div class="label">Total</div><div class="value" id="totalCount">0</div></div>
+                    <div class="stat-card"><div class="label">Com Validade</div><div class="value" id="successCount">0</div></div>
+                    <div class="stat-card"><div class="label">Apenas Lote</div><div class="value" id="loteOnlyCount">0</div></div>
+                    <div class="stat-card"><div class="label">Sem Dados</div><div class="value" id="errorCount">0</div></div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0%</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📝 4. Log de Execução</h2>
+                <div class="log-area" id="logArea">
+                    <div class="log-entry log-info">Aguardando carregamento do arquivo...</div>
+                </div>
+                <button id="clearLogsBtn" style="margin-top: 10px;">🗑 Limpar Logs</button>
+            </div>
+
+            <div class="section">
+                <h2>📋 5. Resultados Extraídos</h2>
+                <div class="results-table">
+                    <table>
+                        <thead>
+                            <tr><th>ID Produto</th><th>Validade</th><th>Lote</th></tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                            <tr><td colspan="3">Nenhum dado extraído ainda</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ESTADO ====================
+        let mapaArray = [];
+        let results = {};
+        let processedIds = [];
+        let currentIndex = 0;
+        let totalProducts = 0;
+        let isRunning = false;
+        let isPaused = false;
+        let shouldStop = false;
+        let startTime = null;
+        let currentRequest = null;
+        
+        const delayMs = 1500;
+        
+        // ==================== ELEMENTOS DOM ====================
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resumeBtn = document.getElementById('resumeBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const clearLogsBtn = document.getElementById('clearLogsBtn');
+        const logArea = document.getElementById('logArea');
+        const resultsBody = document.getElementById('resultsBody');
+        const statusText = document.getElementById('statusText');
+        
+        // ==================== FUNÇÕES AUXILIARES ====================
+        function addLog(message, type = 'info') {
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry log-${type}`;
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logArea.appendChild(logEntry);
+            logArea.scrollTop = logArea.scrollHeight;
+            console.log(`[${type}] ${message}`);
+        }
+        
+        function updateStats() {
+            const processed = processedIds.length;
+            const percent = totalProducts > 0 ? (processed / totalProducts * 100).toFixed(1) : 0;
+            
+            document.getElementById('progressBar').style.width = `${percent}%`;
+            document.getElementById('progressBar').textContent = `${percent}%`;
+            document.getElementById('progressPercent').textContent = `${percent}%`;
+            document.getElementById('processedCount').textContent = processed;
+            document.getElementById('totalCount').textContent = totalProducts;
+            
+            let success = 0, loteOnly = 0, errors = 0;
+            for (const id in results) {
+                if (results[id].validade) success++;
+                else if (results[id].lote) loteOnly++;
+                else errors++;
+            }
+            document.getElementById('successCount').textContent = success;
+            document.getElementById('loteOnlyCount').textContent = loteOnly;
+            document.getElementById('errorCount').textContent = errors;
+        }
+        
+        function updateResultsTable() {
+            if (Object.keys(results).length === 0) {
+                resultsBody.innerHTML = '<tr><td colspan="3">Nenhum dado extraído ainda</td></tr>';
+                return;
+            }
+            
+            resultsBody.innerHTML = '';
+            const entries = Object.entries(results).slice(-20);
+            for (const [id, data] of entries) {
+                const row = resultsBody.insertRow();
+                row.insertCell(0).textContent = id;
+                row.insertCell(1).innerHTML = data.validade ? `<span style="color: #28a745;">${data.validade}</span>` : '<span style="color: #dc3545;">❌</span>';
+                row.insertCell(2).innerHTML = data.lote ? `<span style="color: #17a2b8;">${data.lote}</span>` : '<span style="color: #dc3545;">❌</span>';
+            }
+        }
+        
+        function saveToLocalStorage() {
+            localStorage.setItem('pmg_results', JSON.stringify(results));
+            localStorage.setItem('pmg_processedIds', JSON.stringify(processedIds));
+            localStorage.setItem('pmg_currentIndex', currentIndex);
+            if (mapaArray.length) {
+                localStorage.setItem('pmg_mapa', JSON.stringify(mapaArray));
+            }
+        }
+        
+        function loadFromLocalStorage() {
+            const savedResults = localStorage.getItem('pmg_results');
+            const savedProcessedIds = localStorage.getItem('pmg_processedIds');
+            const savedCurrentIndex = localStorage.getItem('pmg_currentIndex');
+            const savedMapa = localStorage.getItem('pmg_mapa');
+            
+            if (savedResults) results = JSON.parse(savedResults);
+            if (savedProcessedIds) processedIds = JSON.parse(savedProcessedIds);
+            if (savedCurrentIndex) currentIndex = parseInt(savedCurrentIndex);
+            if (savedMapa) {
+                mapaArray = JSON.parse(savedMapa);
+                totalProducts = mapaArray.length;
+                document.getElementById('totalCount').textContent = totalProducts;
+                fileInfo.style.display = 'block';
+                fileInfo.innerHTML = `📄 Arquivo carregado: ${totalProducts} produtos encontrados. Continuando de onde parou...`;
+                startBtn.disabled = false;
+                downloadBtn.disabled = false;
+                updateStats();
+                updateResultsTable();
+                addLog(`📦 Dados carregados do localStorage. ${processedIds.length} produtos já processados.`, 'info');
+            }
+        }
+        
+        // ==================== EXTRAÇÃO DE DADOS ====================
+        async function extractFromURL(productId) {
+            const url = `https://sistema.pmg.com.br/EstoqueProd.aspx?produto=${productId}&estoque=0`;
+            
+            try {
+                const controller = new AbortController();
+                currentRequest = controller;
+                const timeoutId = setTimeout(() => controller.abort(), 30000);
+                
+                const response = await fetch(url, {
+                    signal: controller.signal,
+                    credentials: 'include',
+                    headers: {
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                    }
+                });
+                
+                clearTimeout(timeoutId);
+                
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const html = await response.text();
+                
+                // Extrair a tabela Datagrid_Protocolos
+                const tableMatch = html.match(/<table[^>]*id="Datagrid_Protocolos"[^>]*>([\s\S]*?)<\/table>/i);
+                
+                let validade = null;
+                let lote = null;
+                
+                if (tableMatch) {
+                    const tableHtml = tableMatch[1];
+                    const validadeMatch = tableHtml.match(/\b(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/(19|20)\d{2}\b/);
+                    if (validadeMatch) validade = validadeMatch[0];
+                    
+                    const loteMatch = tableHtml.match(/PRSV\d{2}|PW\d{2,4}|[A-Z]{2,4}\d{2,4}/i);
+                    if (loteMatch) lote = loteMatch[0];
+                }
+                
+                return { validade, lote, success: true };
+                
+            } catch (error) {
+                if (error.name === 'AbortError') {
+                    addLog(`❌ ID ${productId} - Timeout`, 'error');
+                } else {
+                    addLog(`❌ ID ${productId} - Erro: ${error.message}`, 'error');
+                }
+                return { validade: null, lote: null, success: false, error: error.message };
+            }
+        }
+        
+        // ==================== EXTRAÇÃO PRINCIPAL ====================
+        async function startExtraction() {
+            if (!mapaArray.length) {
+                addLog('❌ Carregue o arquivo mapa.json primeiro!', 'error');
+                return;
+            }
+            
+            if (isRunning && !isPaused) {
+                addLog('⚠️ Extração já está em andamento!', 'error');
+                return;
+            }
+            
+            shouldStop = false;
+            isPaused = false;
+            isRunning = true;
+            startTime = Date.now();
+            
+            statusText.textContent = 'Executando...';
+            statusText.className = 'status-badge status-running';
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            stopBtn.disabled = false;
+            resumeBtn.disabled = true;
+            
+            const total = mapaArray.length;
+            addLog(`🚀 Iniciando extração de ${total} produtos...`, 'info');
+            
+            for (let i = currentIndex; i < total; i++) {
+                if (shouldStop) {
+                    addLog('⏹ Extração interrompida pelo usuário', 'info');
+                    break;
+                }
+                
+                while (isPaused) {
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                    if (shouldStop) break;
+                }
+                
+                if (shouldStop) break;
+                
+                const item = mapaArray[i];
+                const productId = item.idPMG;
+                
+                if (!productId) {
+                    addLog(`⚠️ Item na posição ${i} não tem idPMG`, 'error');
+                    continue;
+                }
+                
+                const productIdStr = String(productId);
+                
+                if (processedIds.includes(productIdStr)) {
+                    continue;
+                }
+                
+                addLog(`🔄 [${i + 1}/${total}] Buscando ID ${productId}...`, 'info');
+                
+                const data = await extractFromURL(productId);
+                
+                results[productIdStr] = { validade: data.validade, lote: data.lote };
+                processedIds.push(productIdStr);
+                currentIndex = i + 1;
+                
+                if (data.validade) {
+                    addLog(`✅ ID ${productId} - Validade: ${data.validade}, Lote: ${data.lote || 'não encontrado'}`, 'success');
+                } else if (data.lote) {
+                    addLog(`⚠️ ID ${productId} - Sem validade (acessório), Lote: ${data.lote}`, 'info');
+                } else {
+                    addLog(`⚠️ ID ${productId} - Nenhum dado encontrado`, 'error');
+                }
+                
+                saveToLocalStorage();
+                updateStats();
+                updateResultsTable();
+                
+                if (i < total - 1 && !shouldStop && !isPaused) {
+                    await new Promise(resolve => setTimeout(resolve, delayMs));
+                }
+            }
+            
+            if (!shouldStop && !isPaused) {
+                addLog('🎉 Extração concluída com sucesso!', 'success');
+                statusText.textContent = 'Concluído';
+                statusText.className = 'status-badge status-stopped';
+            } else if (!shouldStop) {
+                statusText.textContent = 'Pausado';
+                statusText.className = 'status-badge status-paused';
+            } else {
+                statusText.textContent = 'Parado';
+                statusText.className = 'status-badge status-stopped';
+            }
+            
+            isRunning = false;
+            isPaused = false;
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            stopBtn.disabled = true;
+            resumeBtn.disabled = true;
+            currentRequest = null;
+        }
+        
+        function pauseExtraction() {
+            if (isRunning && !isPaused) {
+                isPaused = true;
+                addLog('⏸ Extração pausada', 'info');
+                statusText.textContent = 'Pausado';
+                statusText.className = 'status-badge status-paused';
+                pauseBtn.disabled = true;
+                resumeBtn.disabled = false;
+            }
+        }
+        
+        function resumeExtraction() {
+            if (isRunning && isPaused) {
+                isPaused = false;
+                addLog('▶ Extração retomada', 'info');
+                statusText.textContent = 'Executando...';
+                statusText.className = 'status-badge status-running';
+                pauseBtn.disabled = false;
+                resumeBtn.disabled = true;
+                startExtraction();
+            }
+        }
+        
+        function stopExtraction() {
+            if (isRunning) {
+                shouldStop = true;
+                isPaused = false;
+                if (currentRequest) {
+                    currentRequest.abort();
+                }
+                addLog('⏹ Parando extração...', 'info');
+            }
+        }
+        
+        function downloadResults() {
+            if (Object.keys(results).length === 0) {
+                addLog('❌ Não há dados para baixar!', 'error');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(results, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `validade_${new Date().toISOString().slice(0,19)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            addLog('💾 Arquivo JSON baixado com sucesso!', 'success');
+        }
+        
+        function clearAll() {
+            if (confirm('Tem certeza? Isso vai apagar todos os dados e progresso.')) {
+                localStorage.clear();
+                mapaArray = [];
+                results = {};
+                processedIds = [];
+                currentIndex = 0;
+                totalProducts = 0;
+                isRunning = false;
+                isPaused = false;
+                shouldStop = false;
+                
+                fileInfo.style.display = 'none';
+                updateStats();
+                updateResultsTable();
+                addLog('🗑 Todos os dados foram limpos!', 'info');
+                statusText.textContent = 'Parado';
+                statusText.className = 'status-badge status-stopped';
+                startBtn.disabled = true;
+                pauseBtn.disabled = true;
+                resumeBtn.disabled = true;
+                stopBtn.disabled = true;
+                downloadBtn.disabled = true;
+            }
+        }
+        
+        function clearLogs() {
+            logArea.innerHTML = '';
+            addLog('Logs limpos', 'info');
+        }
+        
+        // ==================== UPLOAD DO ARQUIVO ====================
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.background = '#e9ecef';
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.background = '';
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.background = '';
+            const file = e.dataTransfer.files[0];
+            if (file && file.name === 'mapa.json') {
+                loadMapaFile(file);
+            } else {
+                addLog('Por favor, carregue o arquivo mapa.json', 'error');
+            }
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) {
+                loadMapaFile(e.target.files[0]);
+            }
+        });
+        
+        async function loadMapaFile(file) {
+            try {
+                const text = await file.text();
+                const data = JSON.parse(text);
+                
+                if (!Array.isArray(data)) {
+                    addLog('❌ Arquivo deve ser um array de objetos', 'error');
+                    return;
+                }
+                
+                mapaArray = data;
+                totalProducts = data.length;
+                results = {};
+                processedIds = [];
+                currentIndex = 0;
+                
+                saveToLocalStorage();
+                
+                fileInfo.style.display = 'block';
+                fileInfo.innerHTML = `📄 Arquivo carregado: ${totalProducts} produtos encontrados. IDs: ${data.slice(0, 3).map(i => i.idPMG).join(', ')}...`;
+                
+                startBtn.disabled = false;
+                downloadBtn.disabled = false;
+                updateStats();
+                updateResultsTable();
+                addLog(`✅ Arquivo carregado! ${totalProducts} produtos encontrados.`, 'success');
+                
+            } catch (error) {
+                addLog(`❌ Erro ao carregar arquivo: ${error.message}`, 'error');
+            }
+        }
+        
+        // ==================== EVENT LISTENERS ====================
+        startBtn.addEventListener('click', startExtraction);
+        pauseBtn.addEventListener('click', pauseExtraction);
+        resumeBtn.addEventListener('click', resumeExtraction);
+        stopBtn.addEventListener('click', stopExtraction);
+        downloadBtn.addEventListener('click', downloadResults);
+        clearBtn.addEventListener('click', clearAll);
+        clearLogsBtn.addEventListener('click', clearLogs);
+        
+        // ==================== INICIALIZAÇÃO ====================
+        loadFromLocalStorage();
+        
+        // Verificar se está logado no PMG
+        fetch('https://sistema.pmg.com.br/EstoqueProd.aspx?produto=167&estoque=0', { credentials: 'include' })
+            .then(r => r.text())
+            .then(html => {
+                if (html.includes('Datagrid_Protocolos')) {
+                    addLog('✅ Conexão com PMG estabelecida! Você está logado.', 'success');
+                } else {
+                    addLog('⚠️ Faça login no sistema PMG em outra aba e recarregue esta página.', 'error');
+                }
+            })
+            .catch(() => {
+                addLog('❌ Não foi possível conectar ao PMG. Verifique sua conexão.', 'error');
+            });
+    </script>
+</body>
+</html>
