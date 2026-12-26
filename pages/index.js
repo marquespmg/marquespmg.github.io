@@ -1,39 +1,36 @@
 import Link from 'next/link';
 import Head from 'next/head';
 import { useState, useEffect, useRef } from 'react';
+import useTrackUser from '../hook/useTrackUser';
+
 
 export default function Home() {
-  // Dados do carrossel com versões otimizadas para desktop e mobile
+  useTrackUser(); // ← ADICIONE ESTA LINHA
   const banners = [
     { 
       id: 1,
-      desktop: 'https://i.imgur.com/MiXi0pu.png',
-      mobile: 'https://i.imgur.com/MiXi0pu.png'
+      desktop: 'https://www.marquesvendaspmg.shop/banner-frete-gratis-2400x800.png',
+      mobile: 'https://www.marquesvendaspmg.shop/banner-frete-gratis-2400x800.png'
     },
     { 
       id: 2,
-      desktop: 'https://i.imgur.com/ivorfK2.png',
-      mobile: 'https://i.imgur.com/ivorfK2.png'
+      desktop: 'https://www.marquesvendaspmg.shop/banner-ofertas-2400x800.png',
+      mobile: 'https://www.marquesvendaspmg.shop/banner-ofertas-2400x800.png'
     },
     { 
       id: 3,
-      desktop: 'https://i.imgur.com/ennvys5.png',
-      mobile: 'https://i.imgur.com/ennvys5.png'
+      desktop: 'https://www.marquesvendaspmg.shop/banner-distribuidora-2400x800.png',
+      mobile: 'https://www.marquesvendaspmg.shop/banner-distribuidora-2400x800.png'
     },
     { 
       id: 4,
-      desktop: 'https://i.imgur.com/8toaBek.png',
-      mobile: 'https://i.imgur.com/8toaBek.png'
+      desktop: 'https://www.marquesvendaspmg.shop/banner-2200-produtos-2400x800.png',
+      mobile: 'https://www.marquesvendaspmg.shop/banner-2200-produtos-2400x800.png'
     },
     { 
       id: 5,
-      desktop: 'https://i.imgur.com/fRuEjY3.png',
-      mobile: 'https://i.imgur.com/fRuEjY3.png'
-    },
-    { 
-      id: 6,
-      desktop: 'https://i.imgur.com/JD4UqWo.png',
-      mobile: 'https://i.imgur.com/JD4UqWo.png'
+      desktop: 'https://www.marquesvendaspmg.shop/banner-compre-online-2400x800.png',
+      mobile: 'https://www.marquesvendaspmg.shop/banner-compre-online-2400x800.png'
     }
   ];
 
@@ -530,21 +527,153 @@ const avaliacoes = [
             "unitCode": "KGM"
           }
         },
-        "seller": {
-          "@type": "LocalBusiness",
-          "priceRange": "$$",
-          "name": "Marques Vendas PMG",
-          "image": "https://i.imgur.com/jrERRsC.png",
-          "telephone": "+55-11-91357-2902",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Estrada Ferreira Guedes, 784 - Potuverá",
-            "postalCode": "06885-150",
-            "addressLocality": "Itapecerica da Serra",
-            "addressRegion": "SP",
-            "addressCountry": "BR"
-          }
-        }
+"seller": {
+  "@type": "LocalBusiness",
+  "priceRange": "$$",
+  "name": "Marques Vendas PMG",
+  "image": "https://i.imgur.com/jrERRsC.png",
+  "telephone": "+55-11-91357-2902",
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Grande São Paulo",
+      "description": "Atacado Grande São Paulo, Distribuidora Grande SP, Fornecedor alimentos Grande São Paulo, Atacadista food service Grande SP"
+    },
+    {
+      "@type": "AdministrativeArea", 
+      "name": "Interior de São Paulo",
+      "description": "Atacado interior São Paulo, Distribuidora interior SP, Fornecedor interior São Paulo, Atacadista food service interior SP"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Capital de São Paulo",
+      "description": "Atacado São Paulo capital, Distribuidora São Paulo, Fornecedor alimentos São Paulo, Atacadista bebidas São Paulo, Food service São Paulo"
+    },
+    {
+      "@type": "City",
+      "name": "Santo Amaro - SP",
+      "description": "Atacado Santo Amaro, Distribuidora Santo Amaro, Fornecedor alimentos Santo Amaro, Atacadista bebidas Santo Amaro, Food service Santo Amaro SP"
+    },
+    {
+      "@type": "City",
+      "name": "Santo André - SP",
+      "description": "Atacado Santo André, Distribuidora Santo André, Fornecedor Santo André, Atacadista alimentos Santo André, Food service Santo André SP"
+    },
+    {
+      "@type": "City",
+      "name": "Barueri - SP", 
+      "description": "Atacado Barueri, Distribuidora Barueri, Fornecedor alimentos Barueri, Atacadista bebidas Barueri, Food service Barueri SP"
+    },
+    {
+      "@type": "City",
+      "name": "São Bernardo do Campo - SP",
+      "description": "Atacado São Bernardo do Campo, Distribuidora São Bernardo, Fornecedor São Bernardo, Atacadista alimentos São Bernardo, Food service São Bernardo SP"
+    },
+    {
+      "@type": "City",
+      "name": "Mauá - SP",
+      "description": "Atacado Mauá, Distribuidora Mauá, Fornecedor alimentos Mauá, Atacadista bebidas Mauá, Food service Mauá SP"
+    },
+    {
+      "@type": "City",
+      "name": "Guarulhos - SP",
+      "description": "Atacado Guarulhos, Distribuidora Guarulhos, Fornecedor alimentos Guarulhos, Atacadista bebidas Guarulhos, Food service Guarulhos SP"
+    },
+    {
+      "@type": "City",
+      "name": "Arujá - SP",
+      "description": "Atacado Arujá, Distribuidora Arujá, Fornecedor alimentos Arujá, Atacadista bebidas Arujá, Food service Arujá SP"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Sul de Minas Gerais",
+      "description": "Atacado Sul de Minas, Distribuidora Sul de Minas, Fornecedor alimentos Sul de Minas, Atacadista bebidas Sul de Minas, Food service Sul de Minas"
+    },
+    {
+      "@type": "City",
+      "name": "Extrema - MG",
+      "description": "Atacado Extrema MG, Distribuidora Extrema, Fornecedor alimentos Extrema, Atacadista bebidas Extrema, Food service Extrema, Atacado para restaurantes Extrema"
+    },
+    {
+      "@type": "City",
+      "name": "Poços de Caldas - MG",
+      "description": "Atacado Poços de Caldas, Distribuidora Poços de Caldas, Fornecedor alimentos Poços de Caldas, Atacadista bebidas Poços de Caldas, Food service Poços de Caldas MG"
+    },
+    {
+      "@type": "City",
+      "name": "São Lourenço - MG",
+      "description": "Atacado São Lourenço, Distribuidora São Lourenço, Fornecedor alimentos São Lourenço, Atacadista bebidas São Lourenço, Food service São Lourenço MG"
+    },
+    {
+      "@type": "City",
+      "name": "Itajubá - MG",
+      "description": "Atacado Itajubá, Distribuidora Itajubá, Fornecedor alimentos Itajubá, Atacadista bebidas Itajubá, Food service Itajubá, Atacado para mercados Itajubá"
+    },
+    {
+      "@type": "City",
+      "name": "Pouso Alegre - MG",
+      "description": "Atacado Pouso Alegre, Distribuidora Pouso Alegre, Fornecedor alimentos Pouso Alegre, Atacadista bebidas Pouso Alegre, Food service Pouso Alegre MG"
+    },
+    {
+      "@type": "City",
+      "name": "Camanducaia - MG",
+      "description": "Atacado Camanducaia, Distribuidora Camanducaia, Fornecedor alimentos Camanducaia, Atacadista bebidas Camanducaia, Food service Camanducaia MG"
+    },
+    {
+      "@type": "City",
+      "name": "Varginha - MG",
+      "description": "Atacado Varginha, Distribuidora Varginha, Fornecedor alimentos Varginha, Atacadista bebidas Varginha, Food service Varginha, Atacado para restaurantes Varginha"
+    },
+    {
+      "@type": "City",
+      "name": "Três Pontas - MG",
+      "description": "Atacado Três Pontas, Distribuidora Três Pontas, Fornecedor alimentos Três Pontas, Atacadista bebidas Três Pontas, Food service Três Pontas MG"
+    },
+    {
+      "@type": "City",
+      "name": "Virgínia - MG",
+      "description": "Atacado Virgínia MG, Distribuidora Virgínia, Fornecedor alimentos Virgínia, Atacadista bebidas Virgínia, Food service Virgínia MG"
+    },
+    {
+      "@type": "City",
+      "name": "Santa Rita do Sapucaí - MG",
+      "description": "Atacado Santa Rita do Sapucaí, Distribuidora Santa Rita do Sapucaí, Fornecedor alimentos Santa Rita, Atacadista bebidas Santa Rita, Food service Santa Rita do Sapucaí"
+    },
+    {
+      "@type": "AdministrativeArea", 
+      "name": "Sul do Rio de Janeiro",
+      "description": "Atacado Sul do Rio de Janeiro, Distribuidora Sul do RJ, Fornecedor alimentos Sul do Rio, Atacadista bebidas Sul do RJ, Food service Sul do Rio"
+    },
+    {
+      "@type": "City",
+      "name": "Paraty - RJ",
+      "description": "Atacado Paraty, Distribuidora Paraty, Fornecedor alimentos Paraty, Atacadista bebidas Paraty, Food service Paraty RJ"
+    },
+    {
+      "@type": "City",
+      "name": "Volta Redonda - RJ",
+      "description": "Atacado Volta Redonda, Distribuidora Volta Redonda, Fornecedor alimentos Volta Redonda, Atacadista bebidas Volta Redonda, Food service Volta Redonda RJ"
+    },
+    {
+      "@type": "City", 
+      "name": "Resende - RJ",
+      "description": "Atacado Resende, Distribuidora Resende, Fornecedor alimentos Resende, Atacadista bebidas Resende, Food service Resende RJ"
+    },
+    {
+      "@type": "City",
+      "name": "Barra Mansa - RJ",
+      "description": "Atacado Barra Mansa, Distribuidora Barra Mansa, Fornecedor alimentos Barra Mansa, Atacadista bebidas Barra Mansa, Food service Barra Mansa RJ"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Estrada Ferreira Guedes, 784 - Potuverá",
+    "postalCode": "06885-150",
+    "addressLocality": "Itapecerica da Serra",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  }
+}
       }
     }
   ]
@@ -939,6 +1068,37 @@ const avaliacoes = [
     />
   </div>
 
+{/* BOTÃO VER FOTOS DA OPERAÇÃO - VERSÃO DISCRETA */}
+<Link href="/pmg-operacao" passHref legacyBehavior>
+  <a style={{
+    display: 'inline-block',
+    padding: isMobile ? '10px 20px' : '12px 24px',
+    backgroundColor: 'transparent',
+    color: '#095400',
+    textDecoration: 'none',
+    borderRadius: '30px',
+    fontSize: isMobile ? '0.85rem' : '0.9rem',
+    fontWeight: '500',
+    transition: 'all 0.3s ease',
+    border: '2px solid #095400',
+    margin: isMobile ? '10px auto 5px' : '15px auto 5px',
+    width: isMobile ? '90%' : 'auto',
+    maxWidth: '350px',
+    textAlign: 'center',
+  }}
+  onMouseOver={(e) => {
+    e.target.style.backgroundColor = '#095400';
+    e.target.style.color = '#fff';
+  }}
+  onMouseOut={(e) => {
+    e.target.style.backgroundColor = 'transparent';
+    e.target.style.color = '#095400';
+  }}
+  >
+    📸 Ver Fotos da Operação PMG
+  </a>
+</Link>
+
 {/* Texto descritivo para SEO - ESCONDIDO visualmente mas o Google lê */}
 <div style={{ 
   maxWidth: '800px',
@@ -1114,74 +1274,84 @@ const avaliacoes = [
         }
       }}
     >
-      {avaliacoes.map((avaliacao, index) => (
-        <div key={index} style={{
-          minWidth: isMobile ? '85vw' : '28vw',
-          maxWidth: isMobile ? '85vw' : '28vw',
-          padding: '20px',
-          background: '#fff',
-          borderRadius: '10px',
-          boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-          flexShrink: 0,
-          boxSizing: 'border-box'
+{avaliacoes.map((avaliacao, index) => (
+  <div key={index} style={{
+    minWidth: isMobile ? '85vw' : '28vw',
+    maxWidth: isMobile ? '85vw' : '28vw',
+    padding: '20px',
+    background: '#fff',
+    borderRadius: '10px',
+    boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+    flexShrink: 0,
+    boxSizing: 'border-box',
+    
+    // ⭐ BORDA DUPLA COMPLETA (2 linhas de 2 cores)
+    border: '3px solid #095400',      // linha verde externa
+    outline: '2px solid #ff0000',     // linha vermelha interna
+    outlineOffset: '-7px',            // distância entre as 2 linhas
+    
+    // 👇 CONTEÚDO CENTRALIZADO (opcional — você pediu)
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+  }}>
+    <div style={{ 
+      display: 'flex', 
+      alignItems: 'center', 
+      marginBottom: '12px',
+      flexWrap: 'wrap'
+    }}>
+      <img 
+        src={avaliacao.foto} 
+        alt={avaliacao.nome} 
+        style={{ 
+          width: '45px', 
+          height: '45px', 
+          borderRadius: '50%', 
+          objectFit: 'cover',
+          marginRight: '10px'
+        }} 
+      />
+      <div>
+        <h3 style={{ 
+          color: '#095400', 
+          fontSize: isMobile ? '0.95rem' : '1rem',
+          margin: '0 0 3px 0',
+          fontWeight: '600'
         }}>
-          <div style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            marginBottom: '12px',
-            flexWrap: 'wrap'
-          }}>
-            <img 
-              src={avaliacao.foto} 
-              alt={avaliacao.nome} 
+          {avaliacao.nome}
+        </h3>
+        <div style={{ 
+          display: 'flex',
+          gap: '2px'
+        }}>
+          {[...Array(5)].map((_, i) => (
+            <span 
+              key={i} 
               style={{ 
-                width: '45px', 
-                height: '45px', 
-                borderRadius: '50%', 
-                objectFit: 'cover',
-                marginRight: '10px'
-              }} 
-            />
-            <div>
-              <h3 style={{ 
-                color: '#095400', 
-                fontSize: isMobile ? '0.95rem' : '1rem',
-                margin: '0 0 3px 0',
-                fontWeight: '600'
-              }}>
-                {avaliacao.nome}
-              </h3>
-              <div style={{ 
-                display: 'flex',
-                gap: '2px'
-              }}>
-                {[...Array(5)].map((_, i) => (
-                  <span 
-                    key={i} 
-                    style={{ 
-                      color: i < avaliacao.estrelas ? '#FFD700' : '#e0e0e0',
-                      fontSize: isMobile ? '16px' : '18px',
-                      lineHeight: '1'
-                    }}
-                  >
-                    ★
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-          <p style={{ 
-            color: '#555', 
-            fontSize: isMobile ? '0.88rem' : '0.92rem',
-            lineHeight: '1.5',
-            margin: 0,
-            wordBreak: 'break-word',
-            hyphens: 'auto'
-          }}>
-            "{avaliacao.texto}"
-          </p>
+                color: i < avaliacao.estrelas ? '#FFD700' : '#e0e0e0',
+                fontSize: isMobile ? '16px' : '18px',
+                lineHeight: '1'
+              }}
+            >
+              ★
+            </span>
+          ))}
         </div>
-      ))}
+      </div>
+    </div>
+    <p style={{ 
+      color: '#555', 
+      fontSize: isMobile ? '0.88rem' : '0.92rem',
+      lineHeight: '1.5',
+      margin: 0,
+      wordBreak: 'break-word',
+      hyphens: 'auto'
+    }}>
+      "{avaliacao.texto}"
+    </p>
+  </div>
+))}
     </div>
 
     {/* Botões de Navegação - Estilo Melhorado */}
@@ -1559,24 +1729,46 @@ const avaliacoes = [
       </a>
     </div>
 
-    {/* Copyright e Endereço */}
-    <div style={{ textAlign: 'center' }}>
-      <p style={{ 
-        margin: '5px 0', 
-        fontSize: isMobile ? '0.8rem' : '0.85rem',
-        color: '#666'
-      }}>
-        © {new Date().getFullYear()} Marques Vendas PMG. Todos os direitos reservados.
-      </p>
-      <p style={{ 
-        margin: '5px 0', 
-        fontSize: isMobile ? '0.7rem' : '0.8rem', 
-        color: '#999',
-        lineHeight: '1.4'
-      }}>
-        • Endereço: Estrada Ferreira Guedes, 784 - Potuverá CEP: 06885-150 - Itapecerica da Serra - SP
-      </p>
-    </div>
+{/* Copyright, Texto SEO e Endereço */}
+<div style={{ textAlign: 'center' }}>
+  {/* TEXTO SEO VISÍVEL - ALINHADO COM PÁGINA PRODUTOS */}
+  <div style={{
+    maxWidth: '800px',
+    margin: '15px auto 20px auto',
+    padding: '0 15px'
+  }}>
+    <p style={{
+      color: '#666',
+      fontSize: isMobile ? '0.75rem' : '0.85rem',
+      lineHeight: '1.5',
+      textAlign: 'center',
+      fontStyle: 'italic',
+      margin: '0 0 15px 0'
+    }}>
+      <strong>PMG Atacadista</strong> - Seu fornecedor de confiança em <strong>São Paulo</strong>. 
+      Especializados em <strong>atacado food service</strong> para restaurantes, bares e mercados. 
+      Atendemos <strong>Itapecerica da Serra, Grande SP, Sul de Minas Gerais e Sul do Rio de Janeiro</strong>. 
+      Trabalhamos com as melhores marcas do mercado para garantir qualidade e satisfação aos nossos clientes.
+    </p>
+  </div>
+
+  <p style={{ 
+    margin: '5px 0', 
+    fontSize: isMobile ? '0.8rem' : '0.85rem',
+    color: '#666'
+  }}>
+    © {new Date().getFullYear()} Marques Vendas PMG. Todos os direitos reservados.
+  </p>
+  
+  <p style={{ 
+    margin: '5px 0', 
+    fontSize: isMobile ? '0.7rem' : '0.8rem', 
+    color: '#999',
+    lineHeight: '1.4'
+  }}>
+    • Endereço: Estrada Ferreira Guedes, 784 - Potuverá CEP: 06885-150 - Itapecerica da Serra - SP
+  </p>
+</div>
   </div>
 </footer>
 
