@@ -39,6 +39,14 @@ const OFERTA_RELAMPAGO_CART = {
 // ==============================================
 const PROMOCAO_QUINTA_ATIVA = false; // 👈 MUDE AQUI PRA ATIVAR/DESATIVAR
 
+// ==============================================
+// 🚚 CONFIGURAÇÃO: PAGAR FRETE (R$ 50) QUANDO ABAIXO DO MÍNIMO
+// - true  → ativa a opção de pagar frete quando abaixo do mínimo
+// - false → desativa (cliente precisa atingir o pedido mínimo)
+// ==============================================
+const FRETE_FIXO_ATIVO = false; // 👈 MUDE AQUI PRA ATIVAR/DESATIVAR
+const VALOR_FRETE_FIXO = 50;
+
 // ✅ Array com IDs dos produtos em oferta
 const PRODUTOS_EM_OFERTA = [52, 53, 3164, 896, 924, 711, 712, 1282, 1355, 1365];
 
@@ -256,6 +264,11 @@ const Cart = ({ cart, setCart, removeFromCart }) => {
   // ✅ ESTADO: PEDIDO MÍNIMO DINÂMICO
   // ==============================================
   const [pedidoMinimo, setPedidoMinimo] = useState(() => getPedidoMinimo());
+
+  // ==============================================
+  // ✅ ESTADO: PAGAR FRETE (R$ 50) QUANDO ABAIXO DO MÍNIMO
+  // ==============================================
+  const [freteFixoSelecionado, setFreteFixoSelecionado] = useState(false);
 
   // ==============================================
   // ✅ HOOKS
@@ -704,7 +717,16 @@ useEffect(() => {
     // 🔥 Recalcula o pedido mínimo no momento de finalizar
     const pedidoMinimoAtual = getPedidoMinimo();
     
-    if (totalComDesconto < pedidoMinimoAtual) {
+    // ✅ Total final: se frete selecionado, soma R$ 50
+    const totalFinal = freteFixoSelecionado
+      ? totalComDesconto + VALOR_FRETE_FIXO
+      : totalComDesconto;
+    
+    // ✅ Pedido é válido se: total >= mínimo OU (frete selecionado e disponível)
+    const pedidoValido = totalFinal >= pedidoMinimoAtual || 
+      (freteFixoSelecionado && FRETE_FIXO_ATIVO && totalComDesconto < pedidoMinimoAtual);
+    
+    if (!pedidoValido) {
       alert(`⚠️ O pedido mínimo é R$ ${pedidoMinimoAtual.toFixed(2)}. Seu pedido é R$ ${totalComDesconto.toFixed(2)}.`);
       return;
     }
@@ -750,11 +772,12 @@ useEffect(() => {
       const orderData = {
         user_id: currentUser.id,
         order_items: orderItems,
-        total_amount: totalComDesconto,
+        total_amount: totalFinal,
         payment_method: paymentMethod,
         cupom_applied: cupomAplicado?.nome || null,
         campanha_applied: campanhaAtiva ? (dadosDesconto?.nomeCampanha || 'McCain') : null,
         discount_amount: cupomAplicado?.desconto || (campanhaAtiva ? 2 : 0),
+        frete: freteFixoSelecionado ? VALOR_FRETE_FIXO : 0,
         status: 'completed'
       };
 
@@ -800,6 +823,10 @@ useEffect(() => {
       // 6️⃣ LIMPA O CARRINHO E O SUPABASE (EM SEGUNDO PLANO)
       setCart([]);
       localStorage.removeItem(CART_STORAGE_KEY);
+      
+      // 🐛 CORREÇÃO: limpa quantidades digitadas e frete selecionado
+      setInputQuantities({});
+      setFreteFixoSelecionado(false);
       
       supabase
         .from('user_carts')
@@ -1069,7 +1096,37 @@ useEffect(() => {
     totalComDesconto = totalSemDesconto - dadosCampanha.totalDesconto;
   }
 
-  const isTotalValid = totalComDesconto >= pedidoMinimo;
+  // ==============================================
+  // 🚚 LÓGICA DO PAGAR FRETE (R$ 50) QUANDO ABAIXO DO MÍNIMO
+  // ==============================================
+  const freteFixoDisponivel =
+    FRETE_FIXO_ATIVO &&
+    groupedCart.length > 0 &&
+    totalComDesconto < pedidoMinimo &&
+    totalComDesconto > 0;
+
+  // 🔥 CORREÇÃO: se FRETE_FIXO_ATIVO = false, força freteFixoSelecionado = false
+  const freteFixoEfetivo = FRETE_FIXO_ATIVO && freteFixoSelecionado && freteFixoDisponivel;
+
+  const totalComFreteFixo = freteFixoEfetivo
+    ? totalComDesconto + VALOR_FRETE_FIXO
+    : totalComDesconto;
+
+  const isTotalValid = totalComFreteFixo >= pedidoMinimo || freteFixoEfetivo;
+
+  // ✅ Reseta o frete se o pedido voltar a ficar acima do mínimo
+  useEffect(() => {
+    if (freteFixoSelecionado && totalComDesconto >= pedidoMinimo) {
+      setFreteFixoSelecionado(false);
+    }
+    if (groupedCart.length === 0 && freteFixoSelecionado) {
+      setFreteFixoSelecionado(false);
+    }
+    // 🔥 CORREÇÃO: se FRETE_FIXO_ATIVO = false, reseta também
+    if (!FRETE_FIXO_ATIVO && freteFixoSelecionado) {
+      setFreteFixoSelecionado(false);
+    }
+  }, [totalComDesconto, pedidoMinimo, groupedCart.length]);
 
   const getPrecoComDesconto = (productId, precoOriginal) => {
     if (!dadosDesconto || !dadosDesconto.itensComDesconto[productId]) {
@@ -1152,7 +1209,6 @@ useEffect(() => {
 
   // ==============================================
   // ✅ GERAR MENSAGEM DO WHATSAPP
-  // - Inclui aviso da promoção quinta (se aplicável)
   // ==============================================
   const generateWhatsAppMessage = (pedidoMinimoAtual) => {
     const itemsText = groupedCart.map(product => {
@@ -1183,6 +1239,14 @@ useEffect(() => {
       ? `\n *Campanha aplicada: ${dadosDesconto?.nomeCampanha || 'McCain'} (2% de desconto)*\n`
       : '';
 
+    const totalFinal = freteFixoEfetivo
+      ? totalComDesconto + VALOR_FRETE_FIXO
+      : totalComDesconto;
+
+    const freteText = freteFixoEfetivo
+      ? `\n🚚 *Frete: R$ ${VALOR_FRETE_FIXO.toFixed(2)}*\n`
+      : '';
+
     // 🎉 Aviso de promoção quinta-feira
     const promocaoQuintaText = pedidoMinimoAtual === 600
       ? `\n⚡ *PEDIDO MÍNIMO R$ 600* (válido até 11h de quinta)\n` +
@@ -1197,22 +1261,24 @@ useEffect(() => {
     if (isMobileDevice) {
       mensagemTexto = 
         `🛒 *PEDIDO* 🛒\n\n${itemsText}\n\n` +
-        `💰 *TOTAL: R$ ${totalComDesconto.toFixed(2)}*\n` +
+        `💰 *TOTAL: R$ ${totalFinal.toFixed(2)}*\n` +
         `${cupomText}` +
         `${campanhaText}` +
+        `${freteText}` +
         `${promocaoQuintaText}` +
         `💳 *Pagamento:* ${paymentMethod}\n` +
-        `📦 *Entrega:* Frete grátis\n\n` +
+        `📦 *Entrega:* ${freteFixoEfetivo ? `Frete R$ ${VALOR_FRETE_FIXO.toFixed(2)}` : 'Grátis'}\n\n` +
         `Por favor, confirme meu pedido!`;
     } else {
       mensagemTexto = 
         `*PEDIDO*\n\n${itemsText}\n\n` +
-        `*TOTAL: R$ ${totalComDesconto.toFixed(2)}*\n` +
+        `*TOTAL: R$ ${totalFinal.toFixed(2)}*\n` +
         `${cupomText}` +
         `${campanhaText}` +
+        `${freteText}` +
         `${promocaoQuintaText}` +
         `*Pagamento:* ${paymentMethod}\n` +
-        `*Entrega:* Frete grátis\n\n` +
+        `*Entrega:* ${freteFixoEfetivo ? `Frete R$ ${VALOR_FRETE_FIXO.toFixed(2)}` : 'Grátis'}\n\n` +
         `Por favor, confirme meu pedido!`;
     }
 
@@ -1425,20 +1491,30 @@ useEffect(() => {
           </button>
         </div>
 
-        {/* Banner de frete grátis */}
+        {/* 🚚 BANNER DE PEDIDO MÍNIMO DINÂMICO */}
         <div style={{
-          backgroundColor: '#E8F5E8',
-          color: '#27AE60',
+          backgroundColor: FRETE_FIXO_ATIVO ? '#FFF3E0' : '#E8F5E8',
+          color: FRETE_FIXO_ATIVO ? '#E65100' : '#27AE60',
           padding: isMobile ? '12px' : '10px',
           borderRadius: '8px',
           textAlign: 'center',
           marginBottom: '15px',
           fontSize: isMobile ? '13px' : '12px',
           fontWeight: 700,
-          border: '1px solid #C8E6C9',
+          border: `1px solid ${FRETE_FIXO_ATIVO ? '#FFE0B2' : '#C8E6C9'}`,
           lineHeight: '1.3'
         }}>
-          🚚 FRETE GRÁTIS • PEDIDO MÍNIMO R$ {pedidoMinimo.toFixed(2)}
+          {FRETE_FIXO_ATIVO ? (
+            <>
+              🚚 PEDIDO MÍNIMO R$ {pedidoMinimo.toFixed(2)}
+              <br />
+              <span style={{ fontSize: isMobile ? '12px' : '11px', fontWeight: 600 }}>
+                ABAIXO DISSO, PAGUE FRETE DE R$ {VALOR_FRETE_FIXO.toFixed(2)}
+              </span>
+            </>
+          ) : (
+            <>🚚 FRETE GRÁTIS • PEDIDO MÍNIMO R$ {pedidoMinimo.toFixed(2)}</>
+          )}
         </div>
 
 {/* 🎉 Aviso de promoção quinta-feira */}
@@ -1911,10 +1987,18 @@ useEffect(() => {
                 </div>
               )}
 
+              {/* 🔥 CAMPO FRETE ÚNICO: mostra Grátis OU R$ 50 */}
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
                 <span style={{ color: '#495057', fontSize: isMobile ? '14px' : '13px' }}>Frete:</span>
-                <span style={{ color: '#27AE60', fontWeight: 600, fontSize: isMobile ? '14px' : '13px' }}>Grátis</span>
+                <span style={{ 
+                  color: freteFixoEfetivo ? '#E65100' : '#27AE60', 
+                  fontWeight: 600, 
+                  fontSize: isMobile ? '14px' : '13px' 
+                }}>
+                  {freteFixoEfetivo ? `R$ ${VALOR_FRETE_FIXO.toFixed(2)}` : 'Grátis'}
+                </span>
               </div>
+
               <div style={{ 
                 display: 'flex', 
                 justifyContent: 'space-between', 
@@ -1927,7 +2011,7 @@ useEffect(() => {
                   color: (cupomAtivo || campanhaAtiva) ? '#27AE60' : '#E74C3C', 
                   fontSize: isMobile ? '16px' : '15px' 
                 }}>
-                  R$ {totalComDesconto.toFixed(2)}
+                  R$ {totalComFreteFixo.toFixed(2)}
                 </span>
               </div>
             </div>
@@ -2149,6 +2233,54 @@ useEffect(() => {
               ⚠️ Não aceitamos pagamento antecipado, pague no ato da entrega
             </div>
 
+            {/* 🚚 OPÇÃO DE PAGAR FRETE QUANDO ABAIXO DO MÍNIMO */}
+            {freteFixoDisponivel && (
+              <div style={{
+                backgroundColor: freteFixoSelecionado ? '#E8F5E8' : '#FFF3E0',
+                border: `2px solid ${freteFixoSelecionado ? '#66BB6A' : '#FFE0B2'}`,
+                borderRadius: '10px',
+                padding: isMobile ? '14px' : '12px',
+                marginBottom: '15px',
+                transition: 'all 0.2s'
+              }}>
+                <label style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '10px',
+                  cursor: 'pointer',
+                  fontSize: isMobile ? '13px' : '12px',
+                  color: '#2C3E50'
+                }}>
+                  <input
+                    type="checkbox"
+                    checked={freteFixoSelecionado}
+                    onChange={(e) => setFreteFixoSelecionado(e.target.checked)}
+                    style={{
+                      marginTop: '2px',
+                      accentColor: '#27AE60',
+                      width: isMobile ? '18px' : '16px',
+                      height: isMobile ? '18px' : '16px',
+                      flexShrink: 0
+                    }}
+                  />
+                  <div>
+                    <strong style={{ 
+                      display: 'block', 
+                      color: freteFixoSelecionado ? '#27AE60' : '#E65100',
+                      fontSize: isMobile ? '14px' : '13px',
+                      marginBottom: '4px'
+                    }}>
+                      🚚 Pagar frete de R$ {VALOR_FRETE_FIXO.toFixed(2)} e finalizar
+                    </strong>
+                    <span style={{ color: '#666', lineHeight: '1.3' }}>
+                      Seu pedido está abaixo do mínimo de R$ {pedidoMinimo.toFixed(2)}.
+                      Selecione esta opção para pagar o frete de R$ {VALOR_FRETE_FIXO.toFixed(2)} e finalizar mesmo assim.
+                    </span>
+                  </div>
+                </label>
+              </div>
+            )}
+
             {/* Seleção de pagamento */}
             <div style={{ marginBottom: '20px' }}>
               <h3 style={{ 
@@ -2201,17 +2333,40 @@ useEffect(() => {
               className="cart-finalizar-btn"
               style={{ 
                 padding: isMobile ? '16px' : '14px', 
-                fontSize: isMobile ? '15px' : '14px'
+                fontSize: isMobile ? '15px' : '14px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px'
               }}
             > 
               {finalizando ? (
                 '🔄 Finalizando...'
               ) : (
-                user ? '📲 FINALIZAR PEDIDO' : '🔑 FAZER LOGIN PARA FINALIZAR'
+                <>
+                  {user ? (
+                    <>
+                      <img
+                        src="/logofinalizar.png"
+                        alt="Finalizar"
+                        style={{
+                          width: isMobile ? '20px' : '18px',
+                          height: isMobile ? '20px' : '18px',
+                          objectFit: 'contain',
+                          display: 'inline-block',
+                          verticalAlign: 'middle'
+                        }}
+                      />
+                      FINALIZAR PEDIDO
+                    </>
+                  ) : (
+                    '🔑 FAZER LOGIN PARA FINALIZAR'
+                  )}
+                </>
               )}
             </button>
 
-            {!isTotalValid && (
+            {!isTotalValid && !freteFixoEfetivo && (
               <p style={{ 
                 color: '#E74C3C', 
                 textAlign: 'center', 
@@ -2232,6 +2387,18 @@ useEffect(() => {
                     ⚠️ Válido apenas para entregas na sexta-feira
                   </span>
                 )}
+              </p>
+            )}
+
+            {freteFixoEfetivo && (
+              <p style={{
+                color: '#27AE60',
+                textAlign: 'center',
+                marginTop: '12px',
+                fontSize: isMobile ? '12px' : '11px',
+                fontWeight: 600
+              }}>
+                ✅ Frete de R$ {VALOR_FRETE_FIXO.toFixed(2)} aplicado! Você pode finalizar o pedido.
               </p>
             )}
           </>
