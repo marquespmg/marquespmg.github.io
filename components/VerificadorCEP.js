@@ -12,11 +12,11 @@ const MODO_ALTA_TEMPORADA = true;
 
 // 🎄 BLOQUEIO DA SEMANA DO NATAL (21/12 a 25/12)
 // true = semana lotada, pula tudo dessa semana
-const BLOQUEAR_SEMANA_NATAL = false;
+const BLOQUEAR_SEMANA_NATAL = true;
 
 // 🎆 BLOQUEIO DA SEMANA DO ANO NOVO (28/12 a 01/01)
 // true = semana lotada, pula tudo dessa semana
-const BLOQUEAR_SEMANA_ANO_NOVO = false;
+const BLOQUEAR_SEMANA_ANO_NOVO = true;
 
 // 📅 Datas específicas sem entrega (feriados)
 const DATAS_BLOQUEADAS = [
