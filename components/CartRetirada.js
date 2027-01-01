@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { useRouter } from 'next/router';
+import { useProdutoIdPmg } from '../hook/useProdutoIdPmg'; // 👈 ADICIONADO
 
 // ==============================================
 // ⚡ CONFIGURAÇÃO DA OFERTA RELÂMPAGO (MANTIDA)
@@ -66,6 +67,8 @@ const CartRetirada = ({
   pedidoMinimo = PEDIDO_MINIMO_RETIRADA 
 }) => {
   const router = useRouter();
+  const { getIdPmg } = useProdutoIdPmg(); // 👈 ADICIONADO
+
   const [paymentMethod, setPaymentMethod] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -493,10 +496,13 @@ const CartRetirada = ({
     localStorage.setItem(CART_STORAGE_KEY_RETIRADA, JSON.stringify(newCart));
   };
 
-  // Gerar mensagem do WhatsApp
+  // ==============================================
+  // ✅ GERAR MENSAGEM DO WHATSAPP (COM ID PMG)
+  // ==============================================
   const generateWhatsAppMessage = () => {
     const itemsText = groupedCart.map(product => {
-      const baseText = `- ${product.name}`;
+      const idPMG = getIdPmg(product.id); // 👈 ADICIONADO
+      const baseText = `- (ID ${idPMG}) ${product.name}`; // 👈 ADICIONADO
       
       let linhaProduto;
       if (product.isBox && product.boxWeight) {
@@ -1192,7 +1198,7 @@ const CartRetirada = ({
               </div>
             </div>
 
-            {/* Botão finalizar - VERMELHO */}
+            {/* BOTÃO FINALIZAR — IGUAL AO ORIGINAL (imagem + texto, sem emoji) */}
             <button
               onClick={finalizarPedido}
               disabled={!isTotalValid || !paymentMethod || finalizando}
@@ -1207,25 +1213,48 @@ const CartRetirada = ({
                 fontSize: isMobile ? '15px' : '14px', 
                 cursor: isTotalValid && paymentMethod && !finalizando ? 'pointer' : 'not-allowed',
                 transition: 'all 0.3s',
-                boxShadow: isTotalValid && paymentMethod && !finalizando ? '0 4px 15px rgba(229, 57, 53, 0.3)' : 'none'
+                boxShadow: isTotalValid && paymentMethod && !finalizando ? '0 4px 15px rgba(229, 57, 53, 0.3)' : 'none',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px'
               }}
               onMouseOver={(e) => {
                 if (isTotalValid && paymentMethod && !finalizando) {
-                  e.target.style.background = '#c62828';
-                  e.target.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.background = '#c62828';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
                 }
               }}
               onMouseOut={(e) => {
                 if (isTotalValid && paymentMethod && !finalizando) {
-                  e.target.style.background = '#e53935';
-                  e.target.style.transform = 'translateY(0)';
+                  e.currentTarget.style.background = '#e53935';
+                  e.currentTarget.style.transform = 'translateY(0)';
                 }
               }}
             > 
               {finalizando ? (
                 '🔄 Finalizando...'
               ) : (
-                user ? '📲 FINALIZAR RETIRADA' : '🔑 FAZER LOGIN PARA FINALIZAR'
+                <>
+                  {user ? (
+                    <>
+                      <img
+                        src="/logofinalizar.png"
+                        alt="Finalizar"
+                        style={{
+                          width: isMobile ? '20px' : '18px',
+                          height: isMobile ? '20px' : '18px',
+                          objectFit: 'contain',
+                          display: 'inline-block',
+                          verticalAlign: 'middle'
+                        }}
+                      />
+                      FINALIZAR PEDIDO
+                    </>
+                  ) : (
+                    '🔑 FAZER LOGIN PARA FINALIZAR'
+                  )}
+                </>
               )}
             </button>
 
