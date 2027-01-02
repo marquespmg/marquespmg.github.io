@@ -142,16 +142,16 @@ sp: {
 
 // ========== PRODUTOS EM OFERTA ========== //
 const featuredProducts = [
-  { id: 52, name: 'ÁGUA MINERAL BUONAVITA COM GÁS 510 ML (PCT 12 UN)', category: 'Ofertas', price: 20.55, image: 'https://www.marquesvendaspmg.shop/images/agua-mineral-buonavita-com-gas-510-ml-pct-12-un-pmg-atacadista.jpg', gtin: '7898641870648' },
-  { id: 53, name: 'ÁGUA MINERAL BUONAVITA SEM GÁS 510 ML (PCT 12 UN)', category: 'Ofertas', price: 15.33, image: 'https://www.marquesvendaspmg.shop/images/agua-mineral-buonavita-sem-gas-510-ml-pct-12-un-pmg-atacadista.jpg', gtin: '7898641870228' },
-  { id: 3164, name: 'SUCO DE LARANJA INTEGRAL TUTTY 3 L', category: 'Ofertas', price: 27.15, image: 'https://www.marquesvendaspmg.shop/images/suco-de-laranja-integral-tutty-3-l-pct-4-un.webp', gtin: '7898945930512' },
-  { id: 896, name: 'REQUEIJÃO GALILEO COM AMIDO 1,5 KILO', category: 'Ofertas', price: 13.80, image: 'https://www.marquesvendaspmg.shop/images/requeijao-galileo-com-amido-15-kilo-pmg-atacadista.jpg', gtin: '7896728992528' },
-  { id: 924, name: 'REQUEIJÃO VALE DO PARDO COM AMIDO 1,8 KILO', category: 'Ofertas', price: 11.66, image: 'https://www.marquesvendaspmg.shop/images/requeijao-vale-do-pardo-com-amido-18-kilo-pmg-atacadista.jpg', gtin: '7896557222834' },
-  { id: 711, name: 'MISTURA DE REQUEIJÃO SABOR CHEDDAR ROSELI 1,2 KILO', category: 'Ofertas', price: 14.20, image: 'https://www.marquesvendaspmg.shop/images/mistura-de-requeijao-sabor-cheddar-roseli-12-kilo-pmg-atacadista.jpg', gtin: '7896825400124' },
-  { id: 712, name: 'MISTURA DE REQUEIJÃO SABOR CHEDDAR TOP CHEDDAR 1,2 KILO', category: 'Ofertas', price: 11.88, image: 'https://www.marquesvendaspmg.shop/images/mistura-de-requeijao-sabor-cheddar-top-cheddar-12-kilo-pmg-atacadista.jpg', gtin: '7896557222650' },
-  { id: 1282, name: 'GORDURA VEGETAL FRY 400 COAMO (BD 14,5 KILO)', category: 'Ofertas', price: 175.66, image: 'https://www.marquesvendaspmg.shop/images/gordura-vegetal-fry-400-coamo-bd-145-kilo-pmg-atacadista.jpg', gtin: '7896279602747' },
-  { id: 1355, name: 'ÓLEO DE ALGODÃO ELOGIATA FLOR DE ALGODÃO (BD 15,8 L)', category: 'Ofertas', price: 182.22, image: 'https://www.marquesvendaspmg.shop/images/oleo-de-algodao-elogiata-flor-de-algodao-bd-158-l-pmg-atacadista.jpg', gtin: '7898914796286' },
-  { id: 1365, name: 'ÓLEO DE SOJA VILA VELHA (GL 18 L)', category: 'Ofertas', price: 168.29, image: 'https://www.marquesvendaspmg.shop/images/oleo-de-soja-vila-velha-gl-18-l-pmg-atacadista.jpg', gtin: '7896223709430' },
+  { id: 3312, name: 'LEITE CONDENSADO BAG MÉDIO INTEGRAL MOÇA NESTLÉ 2,37 KILO', category: 'Ofertas', price: 57.33, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-bag-medio-integral-moca-nestle-237-kg-cx-5-bag.webp', gtin: '7891000418642' },
+  { id: 3313, name: 'LEITE CONDENSADO BAG PEQUENO INTEGRAL MOÇA NESTLÉ 1,18 KILO', category: 'Ofertas', price: 28.48, image: 'https://www.marquesvendaspmg.shop/images/leite-condensado-bag-pequeno-integral-moca-nestle-118-kg-cx-8-bag.webp', gtin: '7891000420850' },
+  { id: 3309, name: 'CREME DE LEITE LEVE 17% DE GORDURA HÉRCULES 200 G (CX 27 UN)', category: 'Ofertas', price: 92.99, image: 'https://www.marquesvendaspmg.shop/images/creme-de-leite-leve-17-de-gordura-hercules-200-g-cx-27-un.webp' },
+  { id: 3307, name: 'CORAÇÃO DE FRANGO CONGELADO SEARA 1 KILO (CX 12 BDJ)', category: 'Ofertas', price: 575.00, image: 'https://www.marquesvendaspmg.shop/images/coracao-de-frango-congelado-seara-1-kg-cx-12-bdj.webp', gtin: '7894904015429' },
+  { id: 3156, name: 'PEITO DE FRANGO CONGELADO COM OSSO CONFINA (CX 18 KILO)', category: 'Ofertas', price: 199.88, image: 'https://www.marquesvendaspmg.shop/images/peito-de-frango-congelado-com-osso-confina-cx-18-kg.webp', gtin: '7898272610705' },
+  { id: 105, name: 'CERVEJA HEINEKEN PURE MALT LAGER LONG NECK 330 ML (PCT 24 UN)', category: 'Ofertas', price: 175.00, image: 'https://www.marquesvendaspmg.shop/images/cerveja-heineken-pure-malt-lager-long-neck-330-ml-pct-24-un-pmg-atacadista.jpg', gtin: '7896045505371' },
+  { id: 107, name: 'CERVEJA HEINEKEN ZERO ÁLCOOL 0.0 PURE MALT LAGER LONG NECK 330 ML (PCT 24 UN)', category: 'Ofertas', price: 184.00, image: 'https://www.marquesvendaspmg.shop/images/cerveja-heineken-zero-alcool-00-pure-malt-lager-long-neck-330-ml-pct-24-un-pmg-atacadista.jpg', gtin: '7896045506057' },
+  { id: 100, name: 'CERVEJA BUDWEISER LONG NECK 330 ML (PCT 24 UN)', category: 'Ofertas', price: 148.99, image: 'https://www.marquesvendaspmg.shop/images/cerveja-budweiser-long-neck-330-ml-pct-24-un-pmg-atacadista.jpg', gtin: '7891991014779' },
+  { id: 101, name: 'CERVEJA CORONA LONG NECK 330 ML (CX 24 UN)', category: 'Ofertas', price: 198.55, image: 'https://www.marquesvendaspmg.shop/images/cerveja-corona-long-neck-330-ml-cx-24-un-pmg-atacadista.jpg', gtin: '7891149108718' },
+  { id: 123, name: 'CERVEJA STELLA ARTOIS LONG NECK 330 ML (PCT 24 UN)', category: 'Ofertas', price: 174.60, image: 'https://www.marquesvendaspmg.shop/images/cerveja-stella-artois-long-neck-330-ml-pct-24-un-pmg-atacadista.jpg', gtin: '7891991015462' },
 ];
 
 // ========== BANNERS ========== //
@@ -424,6 +424,45 @@ const checkIfNeedsExpand = (productId, element) => {
   const [selectedFifoItem, setSelectedFifoItem] = useState(null);
   const [showAddedFeedback, setShowAddedFeedback] = useState(false);
 
+  // ========== 👤 ÁREA DO CLIENTE (MESMO ESQUEMA DO PRODUTOS/RETIRADA) ========== //
+  const [showClientMenu, setShowClientMenu] = useState(false);
+  const [pedidosCount, setPedidosCount] = useState(0);
+
+  // Favoritos
+  const [showFavoritosModal, setShowFavoritosModal] = useState(false);
+  const [favoritos, setFavoritos] = useState([]);
+  const [itemAdicionado, setItemAdicionado] = useState(null);
+
+  // Modal Minha Conta
+  const [showAccountModal, setShowAccountModal] = useState(false);
+  const [accountData, setAccountData] = useState({
+    nome: '',
+    email: '',
+    telefone: '',
+    cpf_cnpj: ''
+  });
+  const [editandoNome, setEditandoNome] = useState(false);
+  const [novoNome, setNovoNome] = useState('');
+  const [loadingAccount, setLoadingAccount] = useState(false);
+  const [mensagemAccount, setMensagemAccount] = useState({ texto: '', tipo: '' });
+  const [editandoTelefone, setEditandoTelefone] = useState(false);
+  const [novoTelefone, setNovoTelefone] = useState('');
+  const [editandoCpfCnpj, setEditandoCpfCnpj] = useState(false);
+  const [novoCpfCnpj, setNovoCpfCnpj] = useState('');
+
+  // Senha
+  const [senhaAtual, setSenhaAtual] = useState('');
+  const [novaSenha, setNovaSenha] = useState('');
+  const [confirmarSenha, setConfirmarSenha] = useState('');
+  const [mostrarAlterarSenha, setMostrarAlterarSenha] = useState(false);
+  const [usuarioTemSenha, setUsuarioTemSenha] = useState(false);
+
+  // Exclusão de conta
+  const [showConfirmarExclusao, setShowConfirmarExclusao] = useState(false);
+  const [digitouConfirmacao, setDigitouConfirmacao] = useState('');
+  const [excluindoConta, setExcluindoConta] = useState(false);
+  const [erroExclusao, setErroExclusao] = useState('');
+
   // ✅ Efeito para verificar se o usuário voltou do login
   useEffect(() => {
     // Verifica se há uma mensagem de "login realizado com sucesso"
@@ -544,12 +583,444 @@ useEffect(() => {
   carregarDadosUsuario();
   
   // Listener para mudanças de autenticação (login/logout)
-  const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
-    carregarDadosUsuario();
+  const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_OUT') {
+      setUser(null);
+      setUserName('');
+      setUserAvatar('');
+      setPedidosCount(0);
+      setFavoritos([]);
+      setShowClientMenu(false);
+      setShowFavoritosModal(false);
+      setShowAccountModal(false);
+    } else {
+      carregarDadosUsuario();
+    }
   });
   
   return () => subscription?.unsubscribe();
 }, []);
+
+  // ==============================================
+  // 👤 FUNÇÕES DA ÁREA DO CLIENTE (IGUAL AO PRODUTOS/RETIRADA)
+  // ==============================================
+
+  // ========== CONTADOR DE PEDIDOS DO USUÁRIO ========== //
+  useEffect(() => {
+    const carregarQuantidadePedidos = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        const { count, error } = await supabase
+          .from('user_orders')
+          .select('*', { count: 'exact', head: true })
+          .eq('user_id', user.id);
+
+        if (!error && count !== null) {
+          setPedidosCount(count);
+        } else {
+          setPedidosCount(0);
+        }
+      } else {
+        setPedidosCount(0);
+      }
+    };
+
+    carregarQuantidadePedidos();
+
+    // Recarregar quando o usuário mudar
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+      carregarQuantidadePedidos();
+    });
+
+    return () => subscription?.unsubscribe();
+  }, []);
+
+  // ========== CARREGAR FAVORITOS (SUPABASE + LOCALSTORAGE) ========== //
+  useEffect(() => {
+    const carregarFavoritos = async () => {
+      try {
+        // 1. Tenta carregar do localStorage primeiro (rápido, funciona offline)
+        const local = localStorage.getItem('favoritos');
+        if (local) setFavoritos(JSON.parse(local));
+
+        // 2. Se tem usuário logado, busca do Supabase e sobrescreve
+        const { data: { user: u } } = await supabase.auth.getUser();
+        if (!u) return;
+
+        const { data, error } = await supabase
+          .from('favoritos')
+          .select('product_id')
+          .eq('user_id', u.id);
+
+        if (error) throw error;
+
+        if (data) {
+          const ids = data.map(f => f.product_id);
+          // Monta os objetos completos a partir do array de ofertas
+          const favoritosCompletos = ids
+            .map(id => featuredProducts.find(p => p.id === id))
+            .filter(Boolean);
+          setFavoritos(favoritosCompletos);
+          localStorage.setItem('favoritos', JSON.stringify(favoritosCompletos));
+        }
+      } catch (e) {
+        console.error('Erro ao carregar favoritos:', e);
+      }
+    };
+
+    carregarFavoritos();
+
+    // Recarrega quando o usuário logar/deslogar
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+      carregarFavoritos();
+    });
+    return () => subscription?.unsubscribe();
+  }, []);
+
+  // ========== TOGGLE FAVORITO (LOCALSTORAGE + SUPABASE) ========== //
+  const toggleFavorito = async (product) => {
+    const existe = favoritos.find(p => p.id === product.id);
+
+    // Atualiza estado local imediatamente (UI responsiva)
+    let novo;
+    if (existe) {
+      novo = favoritos.filter(p => p.id !== product.id);
+    } else {
+      novo = [...favoritos, {
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image
+      }];
+    }
+    setFavoritos(novo);
+    localStorage.setItem('favoritos', JSON.stringify(novo));
+
+    // Sincroniza com Supabase se estiver logado
+    try {
+      const { data: { user: u } } = await supabase.auth.getUser();
+      if (!u) return;
+
+      if (existe) {
+        await supabase
+          .from('favoritos')
+          .delete()
+          .eq('user_id', u.id)
+          .eq('product_id', product.id);
+      } else {
+        await supabase
+          .from('favoritos')
+          .insert({ user_id: u.id, product_id: product.id });
+      }
+    } catch (e) {
+      console.error('Erro ao sincronizar favorito:', e);
+    }
+  };
+
+  // ========== CARREGAR DADOS DO USUÁRIO (MODAL MINHA CONTA) ========== //
+  const carregarDadosConta = async () => {
+    if (!user) return;
+
+    setLoadingAccount(true);
+    try {
+      // Busca dados da tabela usuarios
+      const { data, error } = await supabase
+        .from('usuarios')
+        .select('nome, email, telefone, cpf_cnpj')
+        .eq('id', user.id)
+        .single();
+
+      if (error) throw error;
+
+      if (data) {
+        setAccountData({
+          nome: data.nome || '',
+          email: data.email || user.email || '',
+          telefone: data.telefone || '',
+          cpf_cnpj: data.cpf_cnpj || ''
+        });
+        setNovoNome(data.nome || '');
+
+        // ✅ ATUALIZA O userName para refletir o nome da tabela
+        if (data.nome) {
+          setUserName(data.nome);
+        }
+      }
+
+      // Verifica se o usuário tem senha cadastrada (login normal)
+      const { data: { user: authUser } } = await supabase.auth.getUser();
+      const temSenha = authUser?.identities?.some(
+        identity => identity.provider === 'email'
+      ) || false;
+      setUsuarioTemSenha(temSenha);
+
+    } catch (error) {
+      console.error('Erro ao carregar dados:', error);
+      setMensagemAccount({ texto: 'Erro ao carregar dados', tipo: 'erro' });
+    } finally {
+      setLoadingAccount(false);
+    }
+  };
+
+  // ========== FUNÇÃO PARA SALVAR NOME ========== //
+  const salvarNome = async () => {
+    if (!user || !novoNome.trim()) return;
+
+    setLoadingAccount(true);
+    try {
+      const { error } = await supabase
+        .from('usuarios')
+        .update({ nome: novoNome.trim() })
+        .eq('id', user.id);
+
+      if (error) throw error;
+
+      setAccountData(prev => ({ ...prev, nome: novoNome.trim() }));
+      setEditandoNome(false);
+
+      // ✅ ATUALIZA O userName para aparecer na mensagem "Olá"
+      setUserName(novoNome.trim());
+
+      setMensagemAccount({ texto: '✅ Nome atualizado com sucesso!', tipo: 'sucesso' });
+      setTimeout(() => setMensagemAccount({ texto: '', tipo: '' }), 3000);
+
+    } catch (error) {
+      console.error('Erro ao salvar nome:', error);
+      setMensagemAccount({ texto: '❌ Erro ao salvar nome', tipo: 'erro' });
+    } finally {
+      setLoadingAccount(false);
+    }
+  };
+
+  // ========== FUNÇÃO PARA SALVAR TELEFONE ========== //
+  const salvarTelefone = async () => {
+    if (!user || !novoTelefone.trim()) {
+      setMensagemAccount({ texto: '❌ Digite um telefone válido', tipo: 'erro' });
+      return;
+    }
+
+    setLoadingAccount(true);
+    try {
+      const { error } = await supabase
+        .from('usuarios')
+        .update({ telefone: novoTelefone.trim() })
+        .eq('id', user.id);
+
+      if (error) throw error;
+
+      setAccountData(prev => ({ ...prev, telefone: novoTelefone.trim() }));
+      setEditandoTelefone(false);
+      setMensagemAccount({ texto: '✅ Telefone adicionado com sucesso!', tipo: 'sucesso' });
+      setTimeout(() => setMensagemAccount({ texto: '', tipo: '' }), 3000);
+
+    } catch (error) {
+      console.error('Erro ao salvar telefone:', error);
+      setMensagemAccount({ texto: '❌ Erro ao salvar telefone', tipo: 'erro' });
+    } finally {
+      setLoadingAccount(false);
+    }
+  };
+
+  // ========== FUNÇÃO PARA SALVAR CPF/CNPJ ========== //
+  const salvarCpfCnpj = async () => {
+    if (!user || !novoCpfCnpj.trim()) {
+      setMensagemAccount({ texto: '❌ Digite um CPF/CNPJ válido', tipo: 'erro' });
+      return;
+    }
+
+    setLoadingAccount(true);
+    try {
+      const { error } = await supabase
+        .from('usuarios')
+        .update({ cpf_cnpj: novoCpfCnpj.trim() })
+        .eq('id', user.id);
+
+      if (error) throw error;
+
+      setAccountData(prev => ({ ...prev, cpf_cnpj: novoCpfCnpj.trim() }));
+      setEditandoCpfCnpj(false);
+      setMensagemAccount({ texto: '✅ CPF/CNPJ adicionado com sucesso!', tipo: 'sucesso' });
+      setTimeout(() => setMensagemAccount({ texto: '', tipo: '' }), 3000);
+
+    } catch (error) {
+      console.error('Erro ao salvar CPF/CNPJ:', error);
+      setMensagemAccount({ texto: '❌ Erro ao salvar CPF/CNPJ', tipo: 'erro' });
+    } finally {
+      setLoadingAccount(false);
+    }
+  };
+
+  // ========== FUNÇÃO PARA ALTERAR SENHA (LOGIN NORMAL) ========== //
+  const alterarSenha = async () => {
+    if (!novaSenha) {
+      setMensagemAccount({ texto: '❌ Digite a nova senha', tipo: 'erro' });
+      return;
+    }
+
+    if (novaSenha !== confirmarSenha) {
+      setMensagemAccount({ texto: '❌ As senhas não coincidem', tipo: 'erro' });
+      return;
+    }
+
+    if (novaSenha.length < 6) {
+      setMensagemAccount({ texto: '❌ A senha deve ter pelo menos 6 caracteres', tipo: 'erro' });
+      return;
+    }
+
+    setLoadingAccount(true);
+    try {
+      // Verifica a senha atual primeiro
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: accountData.email,
+        password: senhaAtual
+      });
+
+      if (signInError) {
+        setMensagemAccount({ texto: '❌ Senha atual incorreta', tipo: 'erro' });
+        setLoadingAccount(false);
+        return;
+      }
+
+      // Altera a senha
+      const { error } = await supabase.auth.updateUser({
+        password: novaSenha
+      });
+
+      if (error) throw error;
+
+      setMensagemAccount({ texto: '✅ Senha alterada com sucesso!', tipo: 'sucesso' });
+      setSenhaAtual('');
+      setNovaSenha('');
+      setConfirmarSenha('');
+      setMostrarAlterarSenha(false);
+      setTimeout(() => setMensagemAccount({ texto: '', tipo: '' }), 3000);
+
+    } catch (error) {
+      console.error('Erro ao alterar senha:', error);
+      setMensagemAccount({ texto: '❌ Erro ao alterar senha', tipo: 'erro' });
+    } finally {
+      setLoadingAccount(false);
+    }
+  };
+
+  // ========== FUNÇÃO PARA CADASTRAR SENHA (USUÁRIO DO GOOGLE) ========== //
+  const cadastrarSenha = async () => {
+    if (!novaSenha) {
+      setMensagemAccount({ texto: '❌ Digite a nova senha', tipo: 'erro' });
+      return;
+    }
+
+    if (novaSenha !== confirmarSenha) {
+      setMensagemAccount({ texto: '❌ As senhas não coincidem', tipo: 'erro' });
+      return;
+    }
+
+    if (novaSenha.length < 6) {
+      setMensagemAccount({ texto: '❌ A senha deve ter pelo menos 6 caracteres', tipo: 'erro' });
+      return;
+    }
+
+    setLoadingAccount(true);
+    try {
+      // Cadastra senha para usuário do Google
+      const { error } = await supabase.auth.updateUser({
+        password: novaSenha
+      });
+
+      if (error) throw error;
+
+      setMensagemAccount({ texto: '✅ Senha cadastrada com sucesso! Agora você pode entrar com email e senha.', tipo: 'sucesso' });
+      setUsuarioTemSenha(true);
+      setNovaSenha('');
+      setConfirmarSenha('');
+      setTimeout(() => setMensagemAccount({ texto: '', tipo: '' }), 4000);
+
+    } catch (error) {
+      console.error('Erro ao cadastrar senha:', error);
+      setMensagemAccount({ texto: '❌ Erro ao cadastrar senha', tipo: 'erro' });
+    } finally {
+      setLoadingAccount(false);
+    }
+  };
+
+  // ========== FUNÇÃO PARA ABRIR MODAL E CARREGAR DADOS ========== //
+  const abrirModalConta = async () => {
+    setShowAccountModal(true);
+    setEditandoNome(false);
+    setEditandoTelefone(false);
+    setEditandoCpfCnpj(false);
+    setMostrarAlterarSenha(false);
+    setSenhaAtual('');
+    setNovaSenha('');
+    setConfirmarSenha('');
+    setMensagemAccount({ texto: '', tipo: '' });
+    await carregarDadosConta();
+  };
+
+  // ============================================
+  // 🗑️ EXCLUIR CONTA
+  // ============================================
+  const excluirConta = async () => {
+    // Valida confirmação
+    if (digitouConfirmacao.trim().toUpperCase() !== 'EXCLUIR') {
+      setErroExclusao('Digite EXCLUIR (em maiúsculas) para confirmar.');
+      return;
+    }
+
+    setExcluindoConta(true);
+    setErroExclusao('');
+
+    try {
+      // Chama a função RPC do Supabase
+      const { data, error } = await supabase.rpc('excluir_conta_usuario');
+
+      if (error) throw error;
+
+      if (!data?.success) {
+        throw new Error(data?.error || 'Erro ao excluir conta');
+      }
+
+      // Sucesso! Faz logout e redireciona
+      await supabase.auth.signOut();
+
+      // Limpa tudo
+      setUser(null);
+      setUserName('');
+      setUserAvatar('');
+      setPedidosCount(0);
+      setFavoritos([]);
+      setShowClientMenu(false);
+      setShowFavoritosModal(false);
+      setShowAccountModal(false);
+      setShowConfirmarExclusao(false);
+      sessionStorage.clear();
+
+      // Mostra mensagem de sucesso (opcional, ou redireciona)
+      alert('✅ Conta excluída com sucesso. Sentiremos sua falta! 💚');
+
+      // Redireciona pra home
+      router.push('/');
+
+    } catch (err) {
+      console.error('Erro ao excluir conta:', err);
+      setErroExclusao(err.message || 'Erro ao excluir conta. Tente novamente.');
+    } finally {
+      setExcluindoConta(false);
+    }
+  };
+
+  // ========== SAIR DA CONTA ========== //
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    setUser(null);
+    setUserName('');
+    setUserAvatar('');
+    setPedidosCount(0);
+    setFavoritos([]);
+    setShowClientMenu(false);
+    setShowFavoritosModal(false);
+    setShowAccountModal(false);
+  };
 
   // Configuração de paginação
   const productsPerPage = 10;
@@ -1037,6 +1508,31 @@ useEffect(() => {
       textAlign: 'center',
       marginBottom: '15px',
       border: '1px solid #e0e0e0'
+    },
+    // ✅ ESTILOS DOS MODAIS DA ÁREA DO CLIENTE
+    authModal: {
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      backgroundColor: 'rgba(0,0,0,0.7)',
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      zIndex: 1000,
+      padding: isMobile ? '10px' : '0'
+    },
+    authBox: {
+      backgroundColor: '#fff',
+      borderRadius: '10px',
+      padding: isMobile ? '20px' : '30px',
+      width: '90%',
+      maxWidth: '400px',
+      boxShadow: '0 5px 20px rgba(0,0,0,0.2)',
+      position: 'relative',
+      maxHeight: '85vh',
+      overflowY: 'auto'
     }
   };
 
@@ -1059,13 +1555,6 @@ useEffect(() => {
         />
       ))}
 
-      {/* ✅ MENSAGEM DE BOAS-VINDAS SE USUÁRIO ESTIVER LOGADO (IGUAL AO [id].js) */}
-      {user && (
-        <div style={styles.welcomeMessage}>
-          Olá {userName || 'Cliente'}, seja bem-vindo(a)!
-        </div>
-      )}
-
       {/* ========== BARRA COM OS 3 BOTÕES - SEMPRE VISÍVEL ========== */}
       <div style={{
         backgroundColor: '#095400',
@@ -1078,17 +1567,37 @@ useEffect(() => {
         alignItems: 'flex-start',
         boxShadow: '0 2px 10px rgba(9, 84, 0, 0.2)'
       }}>
-        {/* Linha 1: Mensagem */}
-        <p style={{
-          fontSize: isMobile ? '16px' : '18px',
-          fontWeight: '600',
-          margin: 0,
+        {/* Linha 1: Mensagem — Olá [nome] quando logado, título quando não */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
           marginBottom: '10px',
-          textAlign: 'left',
           width: '100%'
         }}>
-          🎯 OFERTAS DA SEMANA - Marques Vendas PMG
-        </p>
+          {user && userAvatar && (
+            <img
+              src={userAvatar}
+              alt="Foto do usuário"
+              style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '50%',
+                objectFit: 'cover'
+              }}
+            />
+          )}
+          <p style={{
+            fontSize: isMobile ? '16px' : '18px',
+            fontWeight: '600',
+            margin: 0,
+            textAlign: 'left'
+          }}>
+            {user
+              ? `Olá ${userName || 'Cliente'}, seja bem-vindo(a)!`
+              : '🎯 OFERTAS DA SEMANA - Marques Vendas PMG'}
+          </p>
+        </div>
         
         {/* Linha 2: Botões */}
         <div style={{
@@ -1462,12 +1971,164 @@ useEffect(() => {
             )}
           </div>
           
-          {/* BOTÃO PERGUNTAS FREQUENTES */}
-          <Link href="/faq" legacyBehavior>
-            <a className="btn-top btn-top-primary">
-              ❓ Perguntas
-            </a>
-          </Link>
+          {/* ========== BOTÃO ÁREA DO CLIENTE COM SUBMENU (IGUAL AO PRODUTOS/RETIRADA) ========== */}
+          {user ? (
+            <div style={{ position: 'relative', display: 'inline-block' }}>
+              <button
+                onClick={() => setShowClientMenu(prev => !prev)}
+                className="btn-top btn-top-primary"
+                style={{ position: 'relative' }}
+              >
+                👤 Área do Cliente
+                <span style={{ fontSize: '10px', marginLeft: '4px' }}>
+                  {showClientMenu ? '▲' : '▼'}
+                </span>
+              </button>
+
+              {showClientMenu && (
+                <>
+                  {/* Overlay para fechar ao clicar fora */}
+                  <div
+                    style={{
+                      position: 'fixed', top: 0, left: 0,
+                      width: '100%', height: '100%',
+                      zIndex: 998, backgroundColor: 'transparent'
+                    }}
+                    onClick={() => setShowClientMenu(false)}
+                  />
+
+                  {/* Menu dropdown */}
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    style={{
+                      // 📱 No celular: menu fixo ocupando a tela (nunca corta)
+                      // 🖥️ No desktop: dropdown ancorado no botão
+                      position: isMobile ? 'fixed' : 'absolute',
+                      top: isMobile ? 'auto' : '100%',
+                      left: isMobile ? '10px' : 'auto',
+                      right: isMobile ? '10px' : 0,
+                      marginTop: '8px',
+                      backgroundColor: '#fff',
+                      borderRadius: '12px',
+                      boxShadow: '0 8px 30px rgba(0,0,0,0.2)',
+                      minWidth: isMobile ? 'unset' : '230px',
+                      padding: '8px',
+                      zIndex: 999, border: '1px solid #eee'
+                    }}
+                  >
+                    <button
+                      onClick={() => { setShowClientMenu(false); abrirModalConta(); }}
+                      style={{
+                        display: 'flex', alignItems: 'center', gap: '10px',
+                        width: '100%', padding: '10px 12px',
+                        backgroundColor: 'transparent', border: 'none',
+                        borderRadius: '8px', fontSize: '14px',
+                        fontWeight: '600', color: '#333',
+                        cursor: 'pointer', textAlign: 'left'
+                      }}
+                      onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f0f8f0'}
+                      onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                    >
+                      👤 Minha Conta
+                    </button>
+
+                    <button
+                      onClick={() => { setShowClientMenu(false); router.push('/meus-pedidos'); }}
+                      style={{
+                        display: 'flex', alignItems: 'center', gap: '10px',
+                        width: '100%', padding: '10px 12px',
+                        backgroundColor: 'transparent', border: 'none',
+                        borderRadius: '8px', fontSize: '14px',
+                        fontWeight: '600', color: '#333',
+                        cursor: 'pointer', textAlign: 'left'
+                      }}
+                      onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f0f8f0'}
+                      onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                    >
+                      📦 Meus Pedidos
+                      {pedidosCount > 0 && (
+                        <span style={{
+                          backgroundColor: '#e53935', color: 'white',
+                          borderRadius: '10px', padding: '1px 7px',
+                          fontSize: '11px', fontWeight: '700',
+                          marginLeft: 'auto'
+                        }}>
+                          {pedidosCount > 99 ? '99+' : pedidosCount}
+                        </span>
+                      )}
+                    </button>
+
+                    <button
+                      onClick={() => { setShowClientMenu(false); setShowFavoritosModal(true); }}
+                      style={{
+                        display: 'flex', alignItems: 'center', gap: '10px',
+                        width: '100%', padding: '10px 12px',
+                        backgroundColor: 'transparent', border: 'none',
+                        borderRadius: '8px', fontSize: '14px',
+                        fontWeight: '600', color: '#333',
+                        cursor: 'pointer', textAlign: 'left'
+                      }}
+                      onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f0f8f0'}
+                      onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                    >
+                      ❤️ Meus Favoritos
+                      {favoritos.length > 0 && (
+                        <span style={{
+                          backgroundColor: '#e53935', color: 'white',
+                          borderRadius: '10px', padding: '1px 7px',
+                          fontSize: '11px', fontWeight: '700',
+                          marginLeft: 'auto'
+                        }}>
+                          {favoritos.length}
+                        </span>
+                      )}
+                    </button>
+
+                    <button
+                      onClick={() => { setShowClientMenu(false); router.push('/faq'); }}
+                      style={{
+                        display: 'flex', alignItems: 'center', gap: '10px',
+                        width: '100%', padding: '10px 12px',
+                        backgroundColor: 'transparent', border: 'none',
+                        borderRadius: '8px', fontSize: '14px',
+                        fontWeight: '600', color: '#333',
+                        cursor: 'pointer', textAlign: 'left'
+                      }}
+                      onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f0f8f0'}
+                      onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                    >
+                      ❓ Perguntas Frequentes
+                    </button>
+
+                    <div style={{ height: '1px', backgroundColor: '#eee', margin: '6px 0' }} />
+
+                    <button
+                      onClick={() => { setShowClientMenu(false); handleLogout(); }}
+                      style={{
+                        display: 'flex', alignItems: 'center', gap: '10px',
+                        width: '100%', padding: '10px 12px',
+                        backgroundColor: 'transparent', border: 'none',
+                        borderRadius: '8px', fontSize: '14px',
+                        fontWeight: '600', color: '#e53935',
+                        cursor: 'pointer', textAlign: 'left'
+                      }}
+                      onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#fff0f0'}
+                      onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                    >
+                      🚪 Sair da Conta
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          ) : (
+            /* BOTÃO PERGUNTAS FREQUENTES (para quem não está logado) */
+            <Link href="/faq" legacyBehavior>
+              <a className="btn-top btn-top-primary">
+                ❓ Perguntas
+              </a>
+            </Link>
+          )}
         </div>
       </div>
 
@@ -1663,8 +2324,948 @@ useEffect(() => {
         </button>
       </div>
 
+      {/* ========== MODAL FAVORITOS (IGUAL AO PRODUTOS/RETIRADA) ========== */}
+      {showFavoritosModal && (
+        <div
+          style={styles.authModal}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowFavoritosModal(false);
+          }}
+        >
+          <div style={styles.authBox}>
+            <button
+              onClick={() => setShowFavoritosModal(false)}
+              style={{
+                position: 'absolute', top: '18px', right: '18px',
+                background: 'none', border: 'none', fontSize: '22px',
+                color: '#999', cursor: 'pointer', width: '32px', height: '32px',
+                borderRadius: '50%', display: 'flex', alignItems: 'center',
+                justifyContent: 'center'
+              }}
+            >
+              ×
+            </button>
+
+            <h2 style={{ color: '#095400', marginBottom: '20px', textAlign: 'center' }}>
+              ❤️ Meus Favoritos
+            </h2>
+
+            {favoritos.length === 0 ? (
+              <p style={{ color: '#666', textAlign: 'center', padding: '20px 0' }}>
+                Você ainda não tem favoritos. Clique no 🤍 dos produtos para salvar aqui!
+              </p>
+            ) : (
+              favoritos
+                .filter(fav => featuredProducts.some(p => p.id === fav.id)) // 👈 remove órfãos
+                .map(fav => (
+                  <div key={fav.id} style={{
+                    display: 'flex', gap: '12px', padding: '10px 0',
+                    borderBottom: '1px solid #eee', alignItems: 'center'
+                  }}>
+                    <img
+                      src={fav.image}
+                      alt={fav.name}
+                      style={{
+                        width: '60px', height: '60px',
+                        objectFit: 'cover', borderRadius: '8px'
+                      }}
+                    />
+                    <div style={{ flex: 1 }}>
+                      <p style={{ margin: 0, fontWeight: '600', fontSize: '14px' }}>
+                        {fav.name}
+                      </p>
+                      <p style={{ margin: '4px 0 0', color: '#e53935', fontWeight: '700' }}>
+                        R$ {fav.price?.toFixed(2)}
+                      </p>
+                    </div>
+
+                    {/* BOTÃO ADICIONAR AO CARRINHO */}
+                    <button
+                      onClick={() => {
+                        addToCart(fav);
+                        setItemAdicionado(fav.id);
+                        setTimeout(() => setItemAdicionado(null), 1500);
+                      }}
+                      disabled={itemAdicionado === fav.id}
+                      style={{
+                        background: itemAdicionado === fav.id ? '#2ECC71' : '#095400',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '8px',
+                        padding: '8px 10px',
+                        cursor: itemAdicionado === fav.id ? 'default' : 'pointer',
+                        fontSize: '14px',
+                        fontWeight: '700',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        transition: 'all 0.2s',
+                        whiteSpace: 'nowrap'
+                      }}
+                      title="Adicionar ao carrinho"
+                    >
+                      {itemAdicionado === fav.id ? '✅' : '🛒'}
+                    </button>
+
+                    {/* BOTÃO REMOVER DOS FAVORITOS */}
+                    <button
+                      onClick={() => toggleFavorito(fav)}
+                      style={{
+                        background: 'none', border: 'none',
+                        cursor: 'pointer', fontSize: '18px'
+                      }}
+                      title="Remover dos favoritos"
+                    >
+                      🗑️
+                    </button>
+                  </div>
+                ))
+            )}
+
+            <button
+              onClick={() => setShowFavoritosModal(false)}
+              style={{
+                width: '100%',
+                padding: '12px',
+                backgroundColor: '#095400',
+                color: 'white',
+                border: 'none',
+                borderRadius: '8px',
+                fontSize: '14px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                marginTop: '20px'
+              }}
+            >
+              Fechar
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ========== MODAL MINHA CONTA (IGUAL AO PRODUTOS/RETIRADA) ========== */}
+      {showAccountModal && (
+        <>
+          {/* OVERLAY */}
+          <div
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: 'rgba(0,0,0,0.6)',
+              backdropFilter: 'blur(3px)',
+              zIndex: 2000,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: isMobile ? '10px' : '20px'
+            }}
+            onClick={() => setShowAccountModal(false)}
+          />
+
+          {/* CONTEÚDO DO MODAL */}
+          <div style={{
+            position: 'fixed',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            backgroundColor: '#fff',
+            borderRadius: '16px',
+            width: isMobile ? 'calc(100% - 40px)' : '500px',
+            maxWidth: '500px',
+            maxHeight: '85vh',
+            overflowY: 'auto',
+            zIndex: 2001,
+            boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
+            padding: isMobile ? '20px' : '25px'
+          }}>
+
+            {/* HEADER DO MODAL */}
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              borderBottom: '2px solid #095400',
+              paddingBottom: '15px',
+              marginBottom: '20px'
+            }}>
+              <h2 style={{
+                margin: 0,
+                color: '#095400',
+                fontSize: isMobile ? '20px' : '22px',
+                fontWeight: '700',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}>
+                <span>👨‍🍳</span> Minha Conta
+              </h2>
+              <button
+                onClick={() => setShowAccountModal(false)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  fontSize: '24px',
+                  cursor: 'pointer',
+                  color: '#666',
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  transition: 'all 0.2s'
+                }}
+                onMouseOver={(e) => {
+                  e.target.style.backgroundColor = '#f0f0f0';
+                  e.target.style.color = '#e53935';
+                }}
+                onMouseOut={(e) => {
+                  e.target.style.backgroundColor = 'transparent';
+                  e.target.style.color = '#666';
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            {/* MENSAGEM DE FEEDBACK */}
+            {mensagemAccount.texto && (
+              <div style={{
+                padding: '12px',
+                borderRadius: '8px',
+                marginBottom: '20px',
+                backgroundColor: mensagemAccount.tipo === 'sucesso' ? '#E8F5E8' : '#FFEBEE',
+                color: mensagemAccount.tipo === 'sucesso' ? '#27AE60' : '#E74C3C',
+                border: `1px solid ${mensagemAccount.tipo === 'sucesso' ? '#C8E6C9' : '#FFCDD2'}`,
+                fontSize: '14px',
+                textAlign: 'center'
+              }}>
+                {mensagemAccount.texto}
+              </div>
+            )}
+
+            {/* LOADING */}
+            {loadingAccount && (
+              <div style={{
+                textAlign: 'center',
+                padding: '20px',
+                color: '#095400'
+              }}>
+                Carregando...
+              </div>
+            )}
+
+            {/* DADOS DO USUÁRIO */}
+            {!loadingAccount && (
+              <>
+                {/* NOME (EDITÁVEL) */}
+                <div style={{ marginBottom: '20px' }}>
+                  <label style={{
+                    display: 'block',
+                    fontWeight: '600',
+                    color: '#333',
+                    marginBottom: '5px',
+                    fontSize: '14px'
+                  }}>
+                    Nome completo
+                  </label>
+                  {editandoNome ? (
+                    <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                      <input
+                        type="text"
+                        value={novoNome}
+                        onChange={(e) => setNovoNome(e.target.value)}
+                        style={{
+                          flex: 1,
+                          padding: '12px',
+                          border: '2px solid #095400',
+                          borderRadius: '8px',
+                          fontSize: '14px',
+                          outline: 'none'
+                        }}
+                        placeholder="Seu nome"
+                      />
+                      <button
+                        onClick={salvarNome}
+                        style={{
+                          backgroundColor: '#095400',
+                          color: 'white',
+                          border: 'none',
+                          padding: '10px 15px',
+                          borderRadius: '8px',
+                          cursor: 'pointer',
+                          fontWeight: '600'
+                        }}
+                      >
+                        Salvar
+                      </button>
+                      <button
+                        onClick={() => {
+                          setEditandoNome(false);
+                          setNovoNome(accountData.nome);
+                        }}
+                        style={{
+                          backgroundColor: '#95a5a6',
+                          color: 'white',
+                          border: 'none',
+                          padding: '10px 15px',
+                          borderRadius: '8px',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  ) : (
+                    <div style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '12px',
+                      backgroundColor: '#f8f9fa',
+                      borderRadius: '8px',
+                      border: '1px solid #e9ecef'
+                    }}>
+                      <span style={{ color: '#333', fontSize: '15px' }}>{accountData.nome || 'Não informado'}</span>
+                      <button
+                        onClick={() => setEditandoNome(true)}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: '#095400',
+                          cursor: 'pointer',
+                          fontSize: '14px',
+                          fontWeight: '600'
+                        }}
+                      >
+                        ✏️ Editar
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* EMAIL (NÃO EDITÁVEL) */}
+                <div style={{ marginBottom: '15px' }}>
+                  <label style={{
+                    display: 'block',
+                    fontWeight: '600',
+                    color: '#333',
+                    marginBottom: '5px',
+                    fontSize: '14px'
+                  }}>
+                    E-mail
+                  </label>
+                  <div style={{
+                    padding: '12px',
+                    backgroundColor: '#f8f9fa',
+                    borderRadius: '8px',
+                    border: '1px solid #e9ecef',
+                    color: '#666',
+                    fontSize: '15px'
+                  }}>
+                    {accountData.email}
+                  </div>
+                </div>
+
+                {/* TELEFONE (EDITÁVEL APENAS SE ESTIVER VAZIO) */}
+                <div style={{ marginBottom: '15px' }}>
+                  <label style={{
+                    display: 'block',
+                    fontWeight: '600',
+                    color: '#333',
+                    marginBottom: '5px',
+                    fontSize: '14px'
+                  }}>
+                    Telefone
+                  </label>
+                  {editandoTelefone ? (
+                    <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                      <input
+                        type="tel"
+                        value={novoTelefone}
+                        onChange={(e) => setNovoTelefone(e.target.value)}
+                        placeholder="(11) 99999-9999"
+                        style={{
+                          flex: 1,
+                          padding: '12px',
+                          border: '2px solid #095400',
+                          borderRadius: '8px',
+                          fontSize: '14px',
+                          outline: 'none'
+                        }}
+                      />
+                      <button
+                        onClick={salvarTelefone}
+                        style={{
+                          backgroundColor: '#095400',
+                          color: 'white',
+                          border: 'none',
+                          padding: '10px 15px',
+                          borderRadius: '8px',
+                          cursor: 'pointer',
+                          fontWeight: '600'
+                        }}
+                      >
+                        Salvar
+                      </button>
+                      <button
+                        onClick={() => {
+                          setEditandoTelefone(false);
+                          setNovoTelefone(accountData.telefone);
+                        }}
+                        style={{
+                          backgroundColor: '#95a5a6',
+                          color: 'white',
+                          border: 'none',
+                          padding: '10px 15px',
+                          borderRadius: '8px',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  ) : (
+                    <div style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '12px',
+                      backgroundColor: '#f8f9fa',
+                      borderRadius: '8px',
+                      border: '1px solid #e9ecef'
+                    }}>
+                      <span style={{ color: '#333', fontSize: '15px' }}>
+                        {accountData.telefone || 'Não informado'}
+                      </span>
+                      {(!accountData.telefone || accountData.telefone === '') && (
+                        <button
+                          onClick={() => {
+                            setEditandoTelefone(true);
+                            setNovoTelefone(accountData.telefone);
+                          }}
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            color: '#095400',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            fontWeight: '600'
+                          }}
+                        >
+                          ✏️ Adicionar
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* CPF/CNPJ (EDITÁVEL APENAS SE ESTIVER VAZIO) */}
+                <div style={{ marginBottom: '20px' }}>
+                  <label style={{
+                    display: 'block',
+                    fontWeight: '600',
+                    color: '#333',
+                    marginBottom: '5px',
+                    fontSize: '14px'
+                  }}>
+                    CPF / CNPJ
+                  </label>
+                  {editandoCpfCnpj ? (
+                    <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                      <input
+                        type="text"
+                        value={novoCpfCnpj}
+                        onChange={(e) => setNovoCpfCnpj(e.target.value)}
+                        placeholder="000.000.000-00 ou 00.000.000/0000-00"
+                        style={{
+                          flex: 1,
+                          padding: '12px',
+                          border: '2px solid #095400',
+                          borderRadius: '8px',
+                          fontSize: '14px',
+                          outline: 'none'
+                        }}
+                      />
+                      <button
+                        onClick={salvarCpfCnpj}
+                        style={{
+                          backgroundColor: '#095400',
+                          color: 'white',
+                          border: 'none',
+                          padding: '10px 15px',
+                          borderRadius: '8px',
+                          cursor: 'pointer',
+                          fontWeight: '600'
+                        }}
+                      >
+                        Salvar
+                      </button>
+                      <button
+                        onClick={() => {
+                          setEditandoCpfCnpj(false);
+                          setNovoCpfCnpj(accountData.cpf_cnpj);
+                        }}
+                        style={{
+                          backgroundColor: '#95a5a6',
+                          color: 'white',
+                          border: 'none',
+                          padding: '10px 15px',
+                          borderRadius: '8px',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  ) : (
+                    <div style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '12px',
+                      backgroundColor: '#f8f9fa',
+                      borderRadius: '8px',
+                      border: '1px solid #e9ecef'
+                    }}>
+                      <span style={{ color: '#333', fontSize: '15px' }}>
+                        {accountData.cpf_cnpj || 'Não informado'}
+                      </span>
+                      {(!accountData.cpf_cnpj || accountData.cpf_cnpj === '') && (
+                        <button
+                          onClick={() => {
+                            setEditandoCpfCnpj(true);
+                            setNovoCpfCnpj(accountData.cpf_cnpj);
+                          }}
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            color: '#095400',
+                            cursor: 'pointer',
+                            fontSize: '14px',
+                            fontWeight: '600'
+                          }}
+                        >
+                          ✏️ Adicionar
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* DIVISOR */}
+                <div style={{
+                  height: '1px',
+                  backgroundColor: '#e9ecef',
+                  margin: '15px 0'
+                }} />
+
+                {/* SEÇÃO DE SENHA */}
+                <div style={{ marginBottom: '10px' }}>
+                  <button
+                    onClick={() => setMostrarAlterarSenha(!mostrarAlterarSenha)}
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      backgroundColor: '#f8f9fa',
+                      border: '1px solid #e9ecef',
+                      borderRadius: '8px',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      fontSize: '14px',
+                      fontWeight: '600',
+                      color: '#095400'
+                    }}
+                  >
+                    <span>🔐 {usuarioTemSenha ? 'Alterar Senha' : 'Cadastrar Senha'}</span>
+                    <span style={{ transform: mostrarAlterarSenha ? 'rotate(180deg)' : 'rotate(0deg)' }}>▼</span>
+                  </button>
+
+                  {mostrarAlterarSenha && (
+                    <div style={{
+                      marginTop: '15px',
+                      padding: '15px',
+                      backgroundColor: '#f8f9fa',
+                      borderRadius: '8px'
+                    }}>
+                      {usuarioTemSenha && (
+                        <input
+                          type="password"
+                          placeholder="Senha atual"
+                          value={senhaAtual}
+                          onChange={(e) => setSenhaAtual(e.target.value)}
+                          style={{
+                            width: '100%',
+                            padding: '12px',
+                            border: '1px solid #ddd',
+                            borderRadius: '8px',
+                            fontSize: '14px',
+                            marginBottom: '12px',
+                            outline: 'none',
+                            transition: 'border 0.2s'
+                          }}
+                          onFocus={(e) => e.target.style.borderColor = '#095400'}
+                          onBlur={(e) => e.target.style.borderColor = '#ddd'}
+                        />
+                      )}
+
+                      <input
+                        type="password"
+                        placeholder={usuarioTemSenha ? "Nova senha" : "Digite sua nova senha"}
+                        value={novaSenha}
+                        onChange={(e) => setNovaSenha(e.target.value)}
+                        style={{
+                          width: '100%',
+                          padding: '12px',
+                          border: '1px solid #ddd',
+                          borderRadius: '8px',
+                          fontSize: '14px',
+                          marginBottom: '12px',
+                          outline: 'none',
+                          transition: 'border 0.2s'
+                        }}
+                        onFocus={(e) => e.target.style.borderColor = '#095400'}
+                        onBlur={(e) => e.target.style.borderColor = '#ddd'}
+                      />
+
+                      <input
+                        type="password"
+                        placeholder="Confirmar senha"
+                        value={confirmarSenha}
+                        onChange={(e) => setConfirmarSenha(e.target.value)}
+                        style={{
+                          width: '100%',
+                          padding: '12px',
+                          border: '1px solid #ddd',
+                          borderRadius: '8px',
+                          fontSize: '14px',
+                          marginBottom: '15px',
+                          outline: 'none',
+                          transition: 'border 0.2s'
+                        }}
+                        onFocus={(e) => e.target.style.borderColor = '#095400'}
+                        onBlur={(e) => e.target.style.borderColor = '#ddd'}
+                      />
+
+                      <button
+                        onClick={usuarioTemSenha ? alterarSenha : cadastrarSenha}
+                        style={{
+                          width: '100%',
+                          padding: '12px',
+                          backgroundColor: '#095400',
+                          color: 'white',
+                          border: 'none',
+                          borderRadius: '8px',
+                          fontSize: '14px',
+                          fontWeight: '600',
+                          cursor: 'pointer',
+                          transition: 'all 0.3s'
+                        }}
+                        onMouseOver={(e) => e.target.style.backgroundColor = '#0a6d00'}
+                        onMouseOut={(e) => e.target.style.backgroundColor = '#095400'}
+                      >
+                        {usuarioTemSenha ? 'ALTERAR SENHA' : 'CADASTRAR SENHA'}
+                      </button>
+
+                      {!usuarioTemSenha && (
+                        <p style={{
+                          fontSize: '12px',
+                          color: '#666',
+                          textAlign: 'center',
+                          marginTop: '12px',
+                          marginBottom: 0
+                        }}>
+                          ⚡ Cadastre uma senha para poder entrar com e-mail senha também
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* ============================================ */}
+                {/* 🗑️ ZONA DE PERIGO — EXCLUSÃO DE CONTA       */}
+                {/* ============================================ */}
+                <div style={{
+                  marginTop: '25px',
+                  paddingTop: '20px',
+                  borderTop: '2px solid #ffebee'
+                }}>
+                  <p style={{
+                    color: '#999',
+                    fontSize: '11px',
+                    textAlign: 'center',
+                    marginBottom: '10px',
+                    fontWeight: '600',
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase'
+                  }}>
+                    Zona de Perigo
+                  </p>
+                  <button
+                    onClick={() => {
+                      setShowConfirmarExclusao(true);
+                      setDigitouConfirmacao('');
+                      setErroExclusao('');
+                    }}
+                    style={{
+                      background: 'transparent',
+                      border: '2px solid #e53935',
+                      color: '#e53935',
+                      padding: '12px 24px',
+                      borderRadius: '8px',
+                      fontSize: '14px',
+                      fontWeight: '600',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s ease',
+                      width: '100%'
+                    }}
+                    onMouseOver={(e) => {
+                      e.currentTarget.style.background = '#e53935';
+                      e.currentTarget.style.color = 'white';
+                    }}
+                    onMouseOut={(e) => {
+                      e.currentTarget.style.background = 'transparent';
+                      e.currentTarget.style.color = '#e53935';
+                    }}
+                  >
+                    🗑️ Excluir minha conta
+                  </button>
+                  <p style={{
+                    color: '#999',
+                    fontSize: '11px',
+                    marginTop: '8px',
+                    textAlign: 'center',
+                    lineHeight: '1.4'
+                  }}>
+                    Esta ação é permanente e não pode ser desfeita.
+                  </p>
+                </div>
+
+                {/* BOTÃO FECHAR */}
+                <button
+                  onClick={() => setShowAccountModal(false)}
+                  style={{
+                    width: '100%',
+                    padding: '12px',
+                    backgroundColor: '#e9ecef',
+                    color: '#666',
+                    border: 'none',
+                    borderRadius: '8px',
+                    fontSize: '14px',
+                    fontWeight: '600',
+                    cursor: 'pointer',
+                    marginTop: '20px',
+                    transition: 'all 0.3s'
+                  }}
+                  onMouseOver={(e) => {
+                    e.target.style.backgroundColor = '#dee2e6';
+                    e.target.style.color = '#333';
+                  }}
+                  onMouseOut={(e) => {
+                    e.target.style.backgroundColor = '#e9ecef';
+                    e.target.style.color = '#666';
+                  }}
+                >
+                  Fechar
+                </button>
+              </>
+            )}
+          </div>
+        </>
+      )}
+
+      {/* ============================================ */}
+      {/* 🗑️ MODAL DE CONFIRMAÇÃO DE EXCLUSÃO          */}
+      {/* ============================================ */}
+      {showConfirmarExclusao && (
+        <>
+          {/* Overlay do modal de exclusão (por cima do modal de conta) */}
+          <div
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: 'rgba(0,0,0,0.8)',
+              zIndex: 3000
+            }}
+            onClick={() => !excluindoConta && setShowConfirmarExclusao(false)}
+          />
+
+          {/* Modal de confirmação */}
+          <div style={{
+            position: 'fixed',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            backgroundColor: '#fff',
+            borderRadius: '16px',
+            padding: '30px',
+            width: isMobile ? 'calc(100% - 40px)' : '480px',
+            maxWidth: '480px',
+            maxHeight: '90vh',
+            overflowY: 'auto',
+            zIndex: 3001,
+            boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
+            textAlign: 'center'
+          }}>
+            {/* Ícone */}
+            <div style={{
+              fontSize: '60px',
+              marginBottom: '15px',
+              lineHeight: 1
+            }}>
+              ⚠️
+            </div>
+
+            {/* Título */}
+            <h2 style={{
+              color: '#e53935',
+              fontSize: '22px',
+              fontWeight: '700',
+              marginBottom: '15px',
+              lineHeight: '1.3'
+            }}>
+              Excluir conta permanentemente?
+            </h2>
+
+            {/* Aviso */}
+            <div style={{
+              background: '#ffebee',
+              border: '1px solid #ffcdd2',
+              borderRadius: '8px',
+              padding: '15px',
+              marginBottom: '20px',
+              textAlign: 'left'
+            }}>
+              <p style={{
+                color: '#c62828',
+                fontSize: '13px',
+                margin: 0,
+                lineHeight: '1.6',
+                fontWeight: '600'
+              }}>
+                ⚠️ O que vai acontecer:
+              </p>
+              <ul style={{
+                color: '#555',
+                fontSize: '13px',
+                margin: '8px 0 0 0',
+                paddingLeft: '20px',
+                lineHeight: '1.6'
+              }}>
+                <li>Seus dados pessoais serão <strong>apagados</strong></li>
+                <li>Você será <strong>deslogado</strong> imediatamente</li>
+                <li>Não será possível <strong>recuperar</strong> a conta</li>
+                <li>Pedidos anteriores serão mantidos (obrigação fiscal)</li>
+                <li>Se você estiver bloqueado, <strong>continuará bloqueado</strong></li>
+              </ul>
+            </div>
+
+            {/* Instrução */}
+            <p style={{
+              color: '#333',
+              fontSize: '14px',
+              marginBottom: '10px',
+              fontWeight: '600'
+            }}>
+              Para confirmar, digite <strong style={{ color: '#e53935' }}>EXCLUIR</strong>:
+            </p>
+
+            {/* Input de confirmação */}
+            <input
+              type="text"
+              value={digitouConfirmacao}
+              onChange={(e) => setDigitouConfirmacao(e.target.value)}
+              placeholder="Digite EXCLUIR"
+              disabled={excluindoConta}
+              style={{
+                width: '100%',
+                padding: '12px',
+                border: '2px solid #ddd',
+                borderRadius: '8px',
+                fontSize: '15px',
+                textAlign: 'center',
+                outline: 'none',
+                marginBottom: '15px',
+                fontWeight: '600',
+                letterSpacing: '2px',
+                boxSizing: 'border-box'
+              }}
+              onFocus={(e) => e.target.style.borderColor = '#e53935'}
+              onBlur={(e) => e.target.style.borderColor = '#ddd'}
+            />
+
+            {/* Erro */}
+            {erroExclusao && (
+              <div style={{
+                background: '#ffebee',
+                color: '#c62828',
+                padding: '10px',
+                borderRadius: '6px',
+                fontSize: '13px',
+                marginBottom: '15px',
+                textAlign: 'left'
+              }}>
+                {erroExclusao}
+              </div>
+            )}
+
+            {/* Botões */}
+            <div style={{
+              display: 'flex',
+              gap: '10px'
+            }}>
+              <button
+                onClick={() => setShowConfirmarExclusao(false)}
+                disabled={excluindoConta}
+                style={{
+                  flex: 1,
+                  padding: '12px',
+                  backgroundColor: '#e0e0e0',
+                  color: '#333',
+                  border: 'none',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  cursor: excluindoConta ? 'not-allowed' : 'pointer',
+                  opacity: excluindoConta ? 0.6 : 1
+                }}
+              >
+                Cancelar
+              </button>
+
+              <button
+                onClick={excluirConta}
+                disabled={excluindoConta || digitouConfirmacao.trim().toUpperCase() !== 'EXCLUIR'}
+                style={{
+                  flex: 1,
+                  padding: '12px',
+                  backgroundColor: digitouConfirmacao.trim().toUpperCase() === 'EXCLUIR' ? '#e53935' : '#ffcdd2',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  fontWeight: '700',
+                  cursor: (excluindoConta || digitouConfirmacao.trim().toUpperCase() !== 'EXCLUIR') ? 'not-allowed' : 'pointer',
+                  transition: 'background 0.2s'
+                }}
+              >
+                {excluindoConta ? 'Excluindo...' : 'Excluir'}
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
       {/* ✅ CARRINHO GLOBAL - usa as mesmas props */}
-      <Cart 
+      <Cart
         cart={cart} 
         setCart={setCart} 
         removeFromCart={removeFromCart} 
