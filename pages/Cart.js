@@ -48,7 +48,7 @@ const FRETE_FIXO_ATIVO = false; // 👈 MUDE AQUI PRA ATIVAR/DESATIVAR
 const VALOR_FRETE_FIXO = 50;
 
 // ✅ Array com IDs dos produtos em oferta
-const PRODUTOS_EM_OFERTA = [52, 53, 3164, 896, 924, 711, 712, 1282, 1355, 1365];
+const PRODUTOS_EM_OFERTA = [3312, 3313, 3309, 3307, 3156, 105, 107, 100, 101, 123];
 
 // ⭐ NOVO: Array com IDs da Oferta Relâmpago
 const PRODUTOS_OFERTA_RELAMPAGO = OFERTA_RELAMPAGO_CART.ids;
