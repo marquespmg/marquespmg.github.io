@@ -8,15 +8,15 @@ const HORA_CORTE = 11;
 const LS_KEY = 'pmg_cep_salvo';
 
 // 🚨 LIGA/DESLIGA OS AVISOS DE ALTA TEMPORADA
-const MODO_ALTA_TEMPORADA = true;
+const MODO_ALTA_TEMPORADA = false;
 
 // 🎄 BLOQUEIO DA SEMANA DO NATAL (21/12 a 25/12)
 // true = semana lotada, pula tudo dessa semana
-const BLOQUEAR_SEMANA_NATAL = true;
+const BLOQUEAR_SEMANA_NATAL = false;
 
 // 🎆 BLOQUEIO DA SEMANA DO ANO NOVO (28/12 a 01/01)
 // true = semana lotada, pula tudo dessa semana
-const BLOQUEAR_SEMANA_ANO_NOVO = true;
+const BLOQUEAR_SEMANA_ANO_NOVO = false;
 
 // 📅 Datas específicas sem entrega (feriados)
 const DATAS_BLOQUEADAS = [
